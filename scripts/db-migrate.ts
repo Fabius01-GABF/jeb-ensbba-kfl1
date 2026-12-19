@@ -1,4 +1,6 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+dotenv.config({ path: ".env.local" });
+dotenv.config();
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -25,7 +27,14 @@ async function main() {
 
   console.log("DATABASE_URL absent : tentative via Supabase CLI (supabase db push)…");
   try {
-    execFileSync("supabase", ["db", "push"], { stdio: "inherit" });
+    try {
+      execFileSync("supabase", ["db", "push"], { stdio: "inherit" });
+    } catch {
+      execFileSync("pnpm.cmd", ["dlx", "supabase", "db", "push"], {
+        stdio: "inherit",
+        shell: true,
+      });
+    }
     console.log("Migration Supabase appliquée avec succès.");
   } catch {
     console.error(
