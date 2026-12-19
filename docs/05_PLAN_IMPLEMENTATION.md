@@ -28,11 +28,11 @@ Aujourd'hui : 18 déc. 2026 · Événement : 5 fév. 2027 → **≈ 7 semaines**
 **Fin de phase :** site vide stylé en ligne en preview, CI verte.
 
 ## P1 — Lancement J'y serai (21–25 déc) ⭐
-- [ ] Composants UI : Button, Badge, Card, SectionHeader, Countdown, Tabs, Accordion
-- [ ] **Accueil complet** (sections 0→11 de `03_SITE_FLOW.md`) avec contenu de `08_CONTENU_EDITORIAL.md`
+- [x] Composants UI : Button, Badge, Card, SectionHeader, Countdown, Tabs, Accordion
+- [x] **Accueil complet** (sections 0→11 de `03_SITE_FLOW.md`) avec contenu de `08_CONTENU_EDITORIAL.md`
 - [ ] **Générateur J'y serai** (cf. `06_SPEC_JY_SERAI.md`) : upload, EXIF, cadrage, 4 gabarits, 2 formats, export PNG, partage
 - [ ] Compteur anonyme `/api/jys/count` + affichage « X affiches créées »
-- [ ] OG image dynamique + métadonnées + favicon
+- [x] OG image dynamique + métadonnées + favicon
 - [ ] Analytics sans cookie
 - [ ] Tests : cadrage, rendu texte long (noms longs), HEIC, orientation EXIF
 - [ ] **Mise en ligne publique + annonce** (statut WhatsApp du BSFE)
