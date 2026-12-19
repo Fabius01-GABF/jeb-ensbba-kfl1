@@ -12,27 +12,27 @@ interface RevealProps {
 const HIDDEN_STYLE: Record<NonNullable<RevealProps["variant"]>, React.CSSProperties> = {
   up: {},
   down: {},
-  left: { clipPath: "inset(0 18% 0 0)" },
-  right: { clipPath: "inset(0 0 0 18%)" },
+  left: { clipPath: "inset(0 22% 0 0)" },
+  right: { clipPath: "inset(0 0 0 22%)" },
   scale: {},
-  curtain: { clipPath: "inset(0 0 28% 0)" },
-  deck: { clipPath: "inset(10% 0 0 0 round 20px)" },
+  curtain: { clipPath: "inset(0 0 32% 0)" },
+  deck: { clipPath: "inset(14% 0 0 0 round 20px)" },
 };
 
 const HIDDEN_CLASSES: Record<NonNullable<RevealProps["variant"]>, string> = {
-  up: "translate-y-6 opacity-0",
-  down: "-translate-y-6 opacity-0",
-  left: "translate-y-2 scale-[0.98] opacity-0",
-  right: "translate-y-2 scale-[0.98] opacity-0",
-  scale: "translate-y-4 scale-[0.96] opacity-0",
-  curtain: "translate-y-5 opacity-0",
-  deck: "translate-y-7 scale-[0.965] opacity-0",
+  up: "translate-y-10 opacity-0",
+  down: "-translate-y-10 opacity-0",
+  left: "translate-y-4 scale-[0.97] opacity-0",
+  right: "translate-y-4 scale-[0.97] opacity-0",
+  scale: "translate-y-8 scale-[0.93] opacity-0",
+  curtain: "translate-y-8 opacity-0",
+  deck: "translate-y-12 scale-[0.94] opacity-0",
 };
 
 /**
- * Révélation fluide au défilement (haut, bas, gauche/droite, rideau éditorial, cascade de cartes).
- * Courbe éditoriale `cubic-bezier(0.22, 1, 0.36, 1)` inspirée d'un défilement par sections.
- * Respecte strictement `prefers-reduced-motion` et reste visible sans blocage.
+ * Révélation fluide au défilement inspirée d'un défilement éditorial :
+ * fondu d'opacité + translation verticale + léger zoom/rideau en cascade.
+ * Respecte strictement `prefers-reduced-motion` et ne déborde jamais horizontalement.
  */
 export function Reveal({ children, className = "", delayMs = 0, variant = "up" }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -49,7 +49,7 @@ export function Reveal({ children, className = "", delayMs = 0, variant = "up" }
     }
 
     const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.94) {
+    if (rect.top < window.innerHeight * 0.92) {
       setVisible(true);
       return;
     }
@@ -60,11 +60,13 @@ export function Reveal({ children, className = "", delayMs = 0, variant = "up" }
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setVisible(true);
-            observer.disconnect();
+          } else if (entry.boundingClientRect.top > window.innerHeight) {
+            // Permet de rejouer l'animation si l'utilisateur remonte puis redescend
+            setVisible(false);
           }
         }
       },
-      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" },
+      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
     );
     observer.observe(node);
 
@@ -72,7 +74,7 @@ export function Reveal({ children, className = "", delayMs = 0, variant = "up" }
   }, []);
 
   const computedStyle: React.CSSProperties = {
-    ...(delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : {}),
+    ...(visible && delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : {}),
     ...(!visible
       ? HIDDEN_STYLE[variant]
       : variant === "left" || variant === "right" || variant === "curtain" || variant === "deck"
@@ -84,7 +86,7 @@ export function Reveal({ children, className = "", delayMs = 0, variant = "up" }
     <div
       ref={ref}
       style={computedStyle}
-      className={`min-w-0 transition-[transform,clip-path] duration-[760ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none ${
+      className={`min-w-0 transition-[opacity,transform,clip-path] duration-[820ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none ${
         visible ? "translate-y-0 scale-100 opacity-100" : HIDDEN_CLASSES[variant]
       } ${className}`}
     >

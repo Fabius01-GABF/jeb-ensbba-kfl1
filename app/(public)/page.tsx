@@ -274,7 +274,9 @@ export default async function HomePage() {
           </div>
 
           <div className="min-w-0 lg:col-span-5">
-            <HeroBiotechStage filieres={data.filieres} />
+            <ScrollParallax offsetY={-24} scaleEnd={0.97}>
+              <HeroBiotechStage filieres={data.filieres} />
+            </ScrollParallax>
           </div>
         </div>
       </section>
@@ -403,7 +405,7 @@ export default async function HomePage() {
               const dayItems = data.programItems.filter((item) => item.daySlug === day.slug);
 
               return (
-                <Reveal key={day.slug} delayMs={dayIdx * 110} variant="deck">
+                <Reveal key={day.slug} delayMs={dayIdx * 130} variant="deck">
                   <Card
                     interactive
                     className={`flex h-full flex-col gap-3.5 ${
@@ -489,7 +491,7 @@ export default async function HomePage() {
               const waMessage = `Bonjour l'équipe JEB 2027, je souhaite réserver : ${product.name} (${formatFcfa(product.priceFcfa)}).`;
 
               return (
-                <Reveal key={product.sku} delayMs={prodIdx * 110} variant="deck">
+                <Reveal key={product.sku} delayMs={prodIdx * 130} variant="deck">
                   <Card
                     interactive
                     className={`flex h-full flex-col justify-between gap-5 ${
