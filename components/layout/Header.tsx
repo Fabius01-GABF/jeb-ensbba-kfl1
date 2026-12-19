@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { MessageCircle, X } from "lucide-react";
 import { JebLogo } from "@/components/brand/Logos";
 import { ButtonLink } from "@/components/ui/Button";
 import { MAIN_NAV_LINKS, SITE_CONFIG } from "@/lib/site";
@@ -36,10 +36,10 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 h-[var(--header-h)] border-b transition-[box-shadow,background-color] duration-[var(--dur-fast)] ${
+      className={`sticky top-0 z-40 h-[var(--header-h)] border-b transition-[box-shadow,background-color,border-color] duration-[var(--dur-fast)] ${
         scrolled
-          ? "border-[var(--border)] bg-[rgba(243,246,252,0.92)] shadow-[var(--shadow-sm)] backdrop-blur-md"
-          : "border-transparent bg-[rgba(243,246,252,0.8)] backdrop-blur-sm"
+          ? "border-[var(--border)] bg-[rgba(246,247,244,0.92)] shadow-[var(--shadow-sm)] backdrop-blur-md"
+          : "border-[rgba(226,229,220,0.55)] bg-[rgba(246,247,244,0.82)] backdrop-blur-md"
       }`}
     >
       <div className="container-jeb flex h-full items-center justify-between gap-2 min-[360px]:gap-3">
@@ -48,7 +48,10 @@ export function Header() {
           <span className="sr-only"> — Retour à l&apos;accueil</span>
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
+        <nav
+          aria-label="Navigation principale"
+          className="hidden items-center gap-1 rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg-elevated)] p-1 shadow-[var(--shadow-sm)] lg:flex"
+        >
           {MAIN_NAV_LINKS.map((link) => {
             const active = pathname === link.href;
             return (
@@ -56,10 +59,10 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-[var(--radius-pill)] px-3.5 py-2 text-[length:var(--text-sm)] font-bold transition duration-[var(--dur-fast)] ${
+                className={`rounded-[var(--radius-pill)] px-3.5 py-1.5 text-[length:var(--text-sm)] font-semibold transition duration-[var(--dur-fast)] ${
                   active
-                    ? "bg-[var(--jeb-blue-100)] text-[var(--primary)]"
-                    : "text-[var(--text)] hover:bg-[var(--jeb-blue-100)] hover:text-[var(--primary)]"
+                    ? "bg-[#121512] text-[#FFFFFF]"
+                    : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
                 }`}
               >
                 {link.label}
@@ -83,7 +86,7 @@ export function Header() {
             href="/billetterie"
             variant="primary"
             size="md"
-            className="!min-h-[44px] !px-2.5 text-xs whitespace-nowrap min-[360px]:!px-3.5 sm:!px-4 sm:text-[length:var(--text-sm)]"
+            className="!min-h-[44px] !px-3 text-xs whitespace-nowrap min-[360px]:!px-4 sm:text-[length:var(--text-sm)]"
           >
             Billetterie
           </ButtonLink>
@@ -93,9 +96,16 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] lg:hidden"
+            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] shadow-[var(--shadow-sm)] transition hover:border-[var(--border-strong)] lg:hidden"
           >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {menuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <span className="flex w-4 flex-col gap-1.5" aria-hidden="true">
+                <span className="block h-[2px] w-full rounded-full bg-current" />
+                <span className="block h-[2px] w-3 rounded-full bg-current" />
+              </span>
+            )}
           </button>
         </div>
       </div>
@@ -115,10 +125,10 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`flex min-h-[44px] items-center rounded-[var(--radius-md)] px-4 text-[length:var(--text-base)] font-bold ${
+                  className={`flex min-h-[44px] items-center rounded-[var(--radius-pill)] px-4 text-[length:var(--text-base)] font-semibold ${
                     active
-                      ? "bg-[var(--jeb-blue-100)] text-[var(--primary)]"
-                      : "text-[var(--text)] hover:bg-[var(--jeb-ice-50)]"
+                      ? "bg-[#121512] text-[#FFFFFF]"
+                      : "text-[var(--text)] hover:bg-[var(--bg-subtle)]"
                   }`}
                 >
                   {link.label}
@@ -127,13 +137,13 @@ export function Header() {
             })}
             <Link
               href="/mes-billets"
-              className="flex min-h-[44px] items-center rounded-[var(--radius-md)] px-4 text-[length:var(--text-base)] font-bold text-[var(--text)] hover:bg-[var(--jeb-ice-50)]"
+              className="flex min-h-[44px] items-center rounded-[var(--radius-pill)] px-4 text-[length:var(--text-base)] font-semibold text-[var(--text)] hover:bg-[var(--bg-subtle)]"
             >
               Mes billets
             </Link>
             <Link
               href="/contact"
-              className="flex min-h-[44px] items-center rounded-[var(--radius-md)] px-4 text-[length:var(--text-base)] font-bold text-[var(--text)] hover:bg-[var(--jeb-ice-50)]"
+              className="flex min-h-[44px] items-center rounded-[var(--radius-pill)] px-4 text-[length:var(--text-base)] font-semibold text-[var(--text)] hover:bg-[var(--bg-subtle)]"
             >
               Contact
             </Link>

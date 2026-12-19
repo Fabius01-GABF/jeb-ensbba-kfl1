@@ -17,7 +17,7 @@ export function Card({
     <div
       className={`relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5 shadow-[var(--shadow-sm)] sm:p-6 ${
         interactive
-          ? "transition duration-[var(--dur)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] motion-reduce:hover:translate-y-0"
+          ? "transition duration-[var(--dur)] ease-[var(--ease-out)] hover:-translate-y-0.5 hover:border-[#C5CBBF] hover:shadow-[var(--shadow-md)] motion-reduce:hover:translate-y-0"
           : ""
       } ${className}`}
       style={style}
@@ -26,7 +26,7 @@ export function Card({
       {accentColor && (
         <span
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1.5"
+          className="absolute inset-x-0 top-0 h-1"
           style={{ backgroundColor: accentColor }}
         />
       )}

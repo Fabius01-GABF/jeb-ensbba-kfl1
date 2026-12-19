@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import React from "react";
-import Image from "next/image";
 import {
   ArrowRight,
+  ArrowUpRight,
   Award,
   BookOpen,
   Calendar,
@@ -15,23 +15,21 @@ import {
   MapPin,
   MessageCircle,
   ShieldCheck,
-  Sparkles,
   Ticket,
   Trophy,
   Users,
   Utensils,
 } from "lucide-react";
 import { InstitutionalLogoPlaceholder } from "@/components/brand/Logos";
-import {
-  DnaHelixDecor,
-  HeroBiotechIllustration,
-  HexGridDecor,
-  WaveDivider,
-} from "@/components/brand/Motifs";
 import { AnnouncementBar } from "@/components/sections/AnnouncementBar";
 import { Countdown } from "@/components/sections/Countdown";
 import { EventLiveBanner } from "@/components/sections/EventLiveBanner";
 import { JysPreviewTeaser } from "@/components/sections/JysPreviewTeaser";
+import {
+  FiliereImpactBars,
+  HeroBiotechStage,
+  JySeraiModelAccordion,
+} from "@/components/sections/VonicsShowcaseSections";
 import { TshirtPreviewCard } from "@/components/tickets/TshirtPreviewCard";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
@@ -77,23 +75,26 @@ function formatSectionNumber(index: number): string {
   return index.toString().padStart(2, "0");
 }
 
-const DAY_CARD_META: Record<string, { badge: string; summary: string; accent: string }> = {
+const DAY_CARD_META: Record<
+  string,
+  { badge: string; summary: string; badgeVariant: "neutral" | "amber" | "green" }
+> = {
   "pre-jeb": {
     badge: "En amont · Dates à confirmer",
     summary:
       "Les promotions s'affrontent sur le terrain avant les deux grands jours. Fair-play obligatoire.",
-    accent: "var(--jeb-amber-400)",
+    badgeVariant: "amber",
   },
   vendredi: {
     badge: "Vendredi 5 février",
     summary:
       "Panel, présentations des filières, concours scientifiques, distinction des meilleurs étudiants. Collation offerte.",
-    accent: "var(--jeb-blue-700)",
+    badgeVariant: "green",
   },
   samedi: {
     badge: "Samedi 6 février",
     summary: "Pique-nique, jeux, compétitions inter-filières et prestations culturelles.",
-    accent: "var(--jeb-green-700)",
+    badgeVariant: "neutral",
   },
 };
 
@@ -166,65 +167,70 @@ export default async function HomePage() {
         items={data.programItems}
       />
 
-      {/* 1. Hero avec fond photo biotechnologie + dégradé blanc */}
-      <section className="relative isolate overflow-hidden bg-[var(--jeb-white)] pt-8 pb-10 text-[var(--text)] sm:pt-14 sm:pb-16">
-        <Image
-          src="/images/hero-biotech-lab.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          aria-hidden="true"
-          className="-z-20 object-cover object-[85%_48%] opacity-85"
-        />
+      {/* 1. Hero éditorial épuré style Vonics */}
+      <section className="relative overflow-x-clip bg-[var(--bg)] pt-8 pb-12 sm:pt-14 sm:pb-20">
+        {/* Halo menthe doux à l'arrière de la scène laboratoire */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[rgba(255,255,255,0.96)] via-[rgba(255,255,255,0.86)] to-[rgba(255,255,255,0.45)]"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[440px] max-w-[1180px] rounded-full opacity-55 blur-3xl"
+          style={{
+            background:
+              "radial-gradient(circle at 75% 35%, rgba(166,236,193,0.55) 0%, rgba(228,252,86,0.2) 45%, transparent 72%)",
+          }}
         />
-        <DnaHelixDecor className="pointer-events-none absolute top-6 right-0 hidden h-80 text-[var(--primary)] opacity-25 lg:block" />
-        <div className="container-jeb grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="min-w-0 space-y-5 lg:col-span-7">
-            <Badge variant="neutral">1ʳᵉ ÉDITION · 5 &amp; 6 FÉVRIER 2027</Badge>
+
+        <div className="container-jeb grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="min-w-0 space-y-6 lg:col-span-7">
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg-elevated)] py-1.5 pr-3.5 pl-2 shadow-[var(--shadow-sm)]">
+              <span className="rounded-[var(--radius-pill)] bg-[#E4FC56] px-2.5 py-0.5 text-[11px] font-extrabold text-[#121512]">
+                1ʳᵉ ÉDITION
+              </span>
+              <span className="text-[11px] font-bold tracking-[0.04em] text-[var(--text)] uppercase sm:text-xs">
+                5 &amp; 6 février 2027 · Dassa-Zoumè
+              </span>
+            </div>
 
             <h1
-              className="text-[clamp(1.75rem,4.8vw,4rem)] leading-[1.06] font-extrabold tracking-tight text-[var(--text)]"
+              className="text-[clamp(1.9rem,4.9vw,4.1rem)] leading-[1.04] font-extrabold tracking-[-0.035em] text-[var(--text)]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Journée des Étudiants{" "}
-              <span className="font-display-flyer mt-1.5 max-w-full rounded-[var(--radius-md)] bg-[var(--jeb-red-600)] px-2.5 py-1 text-[clamp(1.2rem,5.1vw,3.35rem)] text-[var(--jeb-white)] uppercase shadow-[var(--shadow-sm)] sm:px-3.5">
+              <span className="mt-1.5 inline-block max-w-full rounded-[var(--radius-lg)] bg-[#E4FC56] px-3 py-0.5 text-[clamp(1.4rem,4.6vw,3.35rem)] text-[#121512] shadow-[var(--shadow-sm)] sm:px-4">
                 Biotechnologues
               </span>
             </h1>
 
             <p
-              className="text-[length:var(--text-2xl)] font-semibold sm:text-[length:var(--text-3xl)]"
-              style={{ fontFamily: "var(--font-script)", color: "var(--jeb-red-600)" }}
+              className="text-[length:var(--text-2xl)] font-semibold text-[var(--secondary)] sm:text-[length:var(--text-3xl)]"
+              style={{ fontFamily: "var(--font-script)" }}
             >
               Sciences au service de l&apos;Homme
             </p>
 
-            <p className="max-w-xl text-[length:var(--text-base)] text-[var(--text)] opacity-85 sm:text-[length:var(--text-lg)]">
+            <p className="max-w-xl text-[length:var(--text-base)] leading-relaxed text-[var(--text-muted)] sm:text-[length:var(--text-lg)]">
               Deux jours pour apprendre, partager, célébrer l&apos;excellence et faire corps :
-              conférence, concours, distinctions, pique-nique, culture et bonne humeur.
+              conférence, concours scientifiques, distinctions, pique-nique et culture à
+              l&apos;ENSBBA.
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[length:var(--text-sm)] font-bold text-[var(--text)]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[length:var(--text-sm)] font-semibold text-[var(--text)]">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[var(--jeb-red-600)]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[var(--secondary)]" aria-hidden="true" />
                 ENSBBA · Centre universitaire de Dassa-Zoumè
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[var(--text)] opacity-85">
-                <Calendar className="h-4 w-4 text-[var(--primary)]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
+                <Calendar className="h-4 w-4 text-[var(--text)]" aria-hidden="true" />
                 Dès 09h00
               </span>
             </div>
 
             <Countdown startsAtIso={data.settings.startsAt} endsAtIso={data.settings.endsAt} />
 
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
               <ButtonLink href="/billetterie" variant="primary" size="lg">
                 <Ticket className="h-4 w-4" aria-hidden="true" />
                 Prendre mon pass
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
               <ButtonLink href="/j-y-serai" variant="secondary" size="lg">
                 <Camera className="h-4 w-4" aria-hidden="true" />
@@ -234,12 +240,12 @@ export default async function HomePage() {
           </div>
 
           <div className="min-w-0 lg:col-span-5">
-            <HeroBiotechIllustration />
+            <HeroBiotechStage filieres={data.filieres} />
           </div>
         </div>
       </section>
 
-      {/* 2. Bandeau identité */}
+      {/* 2. Bandeau identité institutionnelle */}
       <section
         aria-label="Organisateurs et devise"
         className="border-y border-[var(--border)] bg-[var(--bg-elevated)] py-6"
@@ -251,7 +257,7 @@ export default async function HomePage() {
             <InstitutionalLogoPlaceholder org="UNSTIM" tone="light" />
           </div>
           <p
-            className="text-[length:var(--text-xl)] font-semibold text-[var(--primary)]"
+            className="text-[length:var(--text-xl)] font-semibold text-[var(--secondary)]"
             style={{ fontFamily: "var(--font-script)" }}
           >
             « Ensemble pour la science et l&apos;excellence »
@@ -259,45 +265,63 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. 01 À propos */}
+      {/* 3. 01 À propos + Jauges interactives Vonics */}
       <section id="a-propos" className="container-jeb py-16 sm:py-24">
         <Reveal>
-          <div className="grid gap-10 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-6">
+          <div className="grid items-start gap-10 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-6">
               <SectionHeader
                 number={secAbout}
+                eyebrow="Vision JEB"
                 title="Une première, faite pour devenir une tradition"
-                subtitle="La JEB est la première grande journée qui réunit toutes les filières de l'ENSBBA autour de la science, de l'excellence et de la fraternité. Étudiants, enseignants, anciens, professionnels et habitants de Dassa-Zoumè : tout le monde est invité à découvrir ce que les biosciences et les biotechnologies font pour les gens."
+                subtitle="La JEB est la première grande journée qui réunit toutes les filières de l'ENSBBA autour de la science, de l'excellence et de la fraternité. Étudiants, enseignants, professionnels et habitants de Dassa-Zoumè : tout le monde est invité."
               />
 
-              <div className="grid grid-cols-3 gap-3 pt-2">
+              <div className="grid gap-3.5 sm:grid-cols-2">
                 {[
-                  { value: "2", label: "jours" },
-                  { value: "5", label: "filières" },
                   {
-                    value: `+${data.settings.expectedParticipants}`,
-                    label: "participants attendus",
+                    icon: FlaskConical,
+                    title: "Valoriser nos filières",
+                    desc: "Mettre en lumière le savoir-faire des cinq filières biotechnologiques et bioscientifiques.",
                   },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 text-center shadow-[var(--shadow-sm)]"
-                  >
-                    <div
-                      className="text-[length:var(--text-2xl)] font-extrabold text-[var(--primary)]"
-                      style={{ fontFamily: "var(--font-display)" }}
-                    >
-                      {stat.value}
-                    </div>
-                    <div className="mt-0.5 text-xs font-semibold text-[var(--text-muted)]">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
+                  {
+                    icon: BookOpen,
+                    title: "Partager le savoir",
+                    desc: "Conférence, panel et présentations accessibles aux étudiants comme au grand public.",
+                  },
+                  {
+                    icon: Award,
+                    title: "Récompenser l'excellence",
+                    desc: "Cérémonie de distinction des meilleurs étudiants et concours scientifiques.",
+                  },
+                  {
+                    icon: Trophy,
+                    title: "Faire corps",
+                    desc: "Tournoi pré-JEB, pique-nique convivial, jeux collectifs et prestations culturelles.",
+                  },
+                ].map((goal) => {
+                  const Icon = goal.icon;
+                  return (
+                    <Card key={goal.title} interactive className="space-y-2.5 p-5">
+                      <div
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--jeb-mint-100)] text-[#121512]"
+                        aria-hidden="true"
+                      >
+                        <Icon className="h-4 w-4 text-[#157A42]" />
+                      </div>
+                      <h3 className="text-[length:var(--text-base)] font-bold text-[var(--text)]">
+                        {goal.title}
+                      </h3>
+                      <p className="text-[length:var(--text-xs)] leading-relaxed text-[var(--text-muted)]">
+                        {goal.desc}
+                      </p>
+                    </Card>
+                  );
+                })}
               </div>
 
-              <Card className="border-dashed bg-[var(--jeb-ice-50)]">
-                <div className="flex items-center justify-between gap-2">
+              <Card className="border-dashed bg-[var(--bg-subtle)]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
                     Mot du comité d&apos;organisation
                   </span>
@@ -309,66 +333,24 @@ export default async function HomePage() {
               </Card>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
-              {[
-                {
-                  icon: FlaskConical,
-                  title: "Valoriser nos filières",
-                  desc: "Mettre en lumière le savoir-faire des cinq filières biotechnologiques et bioscientifiques de l'ENSBBA.",
-                  color: "var(--jeb-blue-700)",
-                },
-                {
-                  icon: BookOpen,
-                  title: "Partager le savoir",
-                  desc: "Conférence, panel et présentations croisées accessibles aux étudiants comme au grand public.",
-                  color: "var(--jeb-green-700)",
-                },
-                {
-                  icon: Award,
-                  title: "Récompenser l'excellence",
-                  desc: "Cérémonie de distinction des meilleurs étudiants et concours scientifiques stimulants.",
-                  color: "var(--jeb-amber-400)",
-                },
-                {
-                  icon: Trophy,
-                  title: "Faire corps",
-                  desc: "Sport (tournoi pré-JEB), pique-nique convivial, jeux collectifs et prestations culturelles.",
-                  color: "var(--jeb-red-600)",
-                },
-              ].map((goal) => {
-                const Icon = goal.icon;
-                return (
-                  <Card
-                    key={goal.title}
-                    interactive
-                    accentColor={goal.color}
-                    className="space-y-2.5"
-                  >
-                    <div
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] bg-[var(--jeb-ice-50)] text-[var(--primary)]"
-                      aria-hidden="true"
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <h3 className="text-[length:var(--text-lg)] font-bold">{goal.title}</h3>
-                    <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-                      {goal.desc}
-                    </p>
-                  </Card>
-                );
-              })}
+            <div className="lg:col-span-6">
+              <FiliereImpactBars expectedParticipants={data.settings.expectedParticipants} />
             </div>
           </div>
         </Reveal>
       </section>
 
       {/* 4. 02 Programme */}
-      <section id="programme" className="bg-[var(--bg-elevated)] py-16 sm:py-24">
-        <div className="container-jeb space-y-8">
+      <section
+        id="programme"
+        className="border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 sm:py-24"
+      >
+        <div className="container-jeb space-y-10">
           <Reveal>
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <SectionHeader
                 number={secProgram}
+                eyebrow="Calendrier"
                 title="Un programme entre science, terrain et cohésion"
                 subtitle="Les horaires précis seront affinés et publiés ici dès validation."
               />
@@ -384,7 +366,7 @@ export default async function HomePage() {
               const meta = DAY_CARD_META[day.slug] ?? {
                 badge: day.label,
                 summary: "",
-                accent: "var(--primary)",
+                badgeVariant: "neutral" as const,
               };
               const dayItems = data.programItems.filter((item) => item.daySlug === day.slug);
 
@@ -392,20 +374,28 @@ export default async function HomePage() {
                 <Reveal key={day.slug}>
                   <Card
                     interactive
-                    accentColor={meta.accent}
-                    className="flex h-full flex-col gap-3"
+                    className={`flex h-full flex-col gap-3.5 ${
+                      day.slug === "vendredi" ? "bg-vonics-mint-soft border-[var(--secondary)]" : ""
+                    }`}
                   >
-                    <Badge variant="neutral">{meta.badge}</Badge>
-                    <h3 className="text-[length:var(--text-xl)] font-bold">{day.label}</h3>
-                    <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge variant={meta.badgeVariant}>{meta.badge}</Badge>
+                    </div>
+                    <h3
+                      className="text-[length:var(--text-xl)] font-bold text-[#121512]"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {day.label}
+                    </h3>
+                    <p className="text-[length:var(--text-sm)] leading-relaxed text-[#121512]/80">
                       {meta.summary}
                     </p>
                     {dayItems.length > 0 && (
-                      <ul className="mt-auto space-y-1.5 border-t border-[var(--border)] pt-3 text-[length:var(--text-xs)] font-semibold text-[var(--text)]">
+                      <ul className="mt-auto space-y-2 border-t border-[rgba(18,21,18,0.1)] pt-3.5 text-[length:var(--text-xs)] font-semibold text-[#121512]">
                         {dayItems.slice(0, 4).map((item) => (
                           <li key={item.id} className="flex items-start justify-between gap-2">
                             <span>• {item.title}</span>
-                            <span className="shrink-0 text-[var(--text-muted)]">
+                            <span className="shrink-0 rounded-[var(--radius-pill)] bg-[rgba(255,255,255,0.8)] px-2 py-0.5 text-[11px] font-bold text-[var(--text-muted)]">
                               {item.isTimeConfirmed ? item.timeLabel : "À confirmer"}
                             </span>
                           </li>
@@ -420,82 +410,47 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. 03 J'y serai */}
+      {/* 5. 03 J'y serai — Accordéon vert menthe interactif + aperçu affiche */}
       <section id="j-y-serai" className="container-jeb py-16 sm:py-24">
         <Reveal>
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-6">
+          <div className="grid items-start gap-10 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-7">
               <SectionHeader
                 number={secJys}
+                eyebrow="Notre parcours"
                 title="Montre que tu y seras"
-                subtitle="Ajoute ta photo, ton nom, ta filière : ton affiche personnalisée est prête en moins d'une minute. Ta photo reste sur ton téléphone — elle n'est jamais envoyée."
+                subtitle="Trois étapes simples : crée ton affiche personnalisée, commande ton pass sur WhatsApp et récupère ton billet QR."
               />
 
-              <ol className="space-y-3">
-                {[
-                  {
-                    step: "1",
-                    label: "Ta photo",
-                    desc: "Importe depuis ta galerie ou prends un selfie.",
-                  },
-                  {
-                    step: "2",
-                    label: "Ton cadrage",
-                    desc: "Zoome, ajuste et recentre directement en direct.",
-                  },
-                  {
-                    step: "3",
-                    label: "Ton nom & ton style",
-                    desc: "Choisis ton gabarit (Royal, Science, Nuit, Filière), télécharge, partage et tague tes potes.",
-                  },
-                ].map((s) => (
-                  <li
-                    key={s.step}
-                    className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 shadow-[var(--shadow-sm)]"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-sm font-extrabold text-[var(--jeb-white)]">
-                      {s.step}
-                    </span>
-                    <div>
-                      <p className="text-[length:var(--text-sm)] font-bold">{s.label}</p>
-                      <p className="text-[length:var(--text-xs)] text-[var(--text-muted)]">
-                        {s.desc}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="pt-1">
-                <ButtonLink href="/j-y-serai" variant="accent" size="lg">
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
-                  Créer mon affiche
-                </ButtonLink>
-              </div>
+              <JySeraiModelAccordion />
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-5">
               <JysPreviewTeaser />
             </div>
           </div>
         </Reveal>
       </section>
 
-      {/* 6. 04 Billetterie */}
+      {/* 6. 04 Billetterie — Comparatif épuré clair + Pack JEB menthe émeraude */}
       <section
         id="billetterie"
-        className="relative overflow-hidden py-16 text-[var(--text-inverse)] sm:py-24"
-        style={{ backgroundColor: "var(--bg-inverse)" }}
+        className="border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 sm:py-24"
       >
-        <HexGridDecor className="pointer-events-none absolute top-10 left-0 hidden h-48 text-[var(--jeb-amber-400)] md:block" />
         <div className="container-jeb space-y-10">
           <Reveal>
-            <SectionHeader
-              number={secTickets}
-              inverse
-              title="Prends ton pass, enfile le tee-shirt"
-              subtitle="Un pass = deux jours + restauration. Le Pack inclut le tee-shirt officiel JEB."
-            />
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <SectionHeader
+                number={secTickets}
+                eyebrow="Pass & Tee-shirt"
+                title="Prends ton pass, enfile le tee-shirt"
+                subtitle="Un pass = deux jours + restauration. Le Pack inclut le tee-shirt officiel JEB. Commande directe sur WhatsApp, sans paiement en ligne."
+              />
+              <ButtonLink href="/billetterie" variant="primary" size="md">
+                Configurer ma commande
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </ButtonLink>
+            </div>
           </Reveal>
 
           <div className="grid gap-5 md:grid-cols-3">
@@ -507,8 +462,11 @@ export default async function HomePage() {
                 <Reveal key={product.sku}>
                   <Card
                     interactive
-                    accentColor={isPack ? "var(--jeb-amber-400)" : "var(--jeb-blue-500)"}
-                    className="flex h-full flex-col justify-between gap-4 text-[var(--text)]"
+                    className={`flex h-full flex-col justify-between gap-5 ${
+                      isPack
+                        ? "bg-vonics-mint border-[var(--secondary)] shadow-[var(--shadow-md)]"
+                        : ""
+                    }`}
                   >
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -518,28 +476,33 @@ export default async function HomePage() {
                         {product.tbc && <Badge variant="neutral">À confirmer</Badge>}
                       </div>
 
-                      <h3 className="text-[length:var(--text-xl)] font-bold">{product.name}</h3>
-                      <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
+                      <h3
+                        className="text-[length:var(--text-xl)] font-bold text-[#121512]"
+                        style={{ fontFamily: "var(--font-display)" }}
+                      >
+                        {product.name}
+                      </h3>
+                      <p className="text-[length:var(--text-sm)] leading-relaxed text-[#121512]/80">
                         {product.description}
                       </p>
 
                       {product.variants.length > 0 && (
-                        <p className="text-xs font-semibold text-[var(--text-muted)]">
+                        <p className="text-xs font-semibold text-[#121512]/75">
                           Tailles disponibles : {product.variants.join(" · ")}
                         </p>
                       )}
                     </div>
 
-                    <div className="space-y-3 border-t border-[var(--border)] pt-4">
+                    <div className="space-y-3.5 border-t border-[rgba(18,21,18,0.12)] pt-4">
                       <p
-                        className="text-[length:var(--text-2xl)] font-extrabold text-[var(--primary)]"
+                        className="text-[length:var(--text-3xl)] font-extrabold tracking-tight text-[#121512] tabular-nums"
                         style={{ fontFamily: "var(--font-display)" }}
                       >
                         {formatFcfa(product.priceFcfa)}
                       </p>
                       <ButtonLink
                         href={buildWhatsAppUrl(data.settings.whatsappPrimary, waMessage)}
-                        variant="whatsapp"
+                        variant={isPack ? "primary" : "whatsapp"}
                         size="md"
                         external
                         className="w-full"
@@ -554,53 +517,55 @@ export default async function HomePage() {
             })}
           </div>
 
-          <TshirtPreviewCard variant="showcase" dark />
+          <TshirtPreviewCard variant="showcase" />
 
-          <div className="rounded-[var(--radius-lg)] border border-[rgba(255,255,255,0.16)] bg-[rgba(255,255,255,0.06)] p-6">
-            <h3 className="text-[length:var(--text-lg)] font-bold text-[var(--jeb-amber-400)]">
-              Du clic au billet
-            </h3>
+          {/* Règle d'étape Vonics en pied de billetterie */}
+          <div className="rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--bg)] p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3
+                className="text-[length:var(--text-lg)] font-bold text-[var(--text)]"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Du clic au billet
+              </h3>
+              <Badge variant="amber">100 % WhatsApp · 0 F de frais en ligne</Badge>
+            </div>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {[
                 { n: "1", text: "Choisis ton pack et ta taille" },
                 { n: "2", text: "Confirme ta commande sur WhatsApp auprès du BSFE" },
                 { n: "3", text: "Reçois ton billet QR à présenter à l'accueil" },
               ].map((step) => (
-                <div key={step.n} className="flex items-start gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--jeb-amber-400)] text-xs font-extrabold text-[var(--jeb-ink-900)]">
+                <div
+                  key={step.n}
+                  className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5"
+                >
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#121512] text-xs font-extrabold text-[#E4FC56]">
                     {step.n}
                   </span>
-                  <p className="text-[length:var(--text-sm)] opacity-90">{step.text}</p>
+                  <p className="text-[length:var(--text-sm)] font-medium text-[var(--text)]">
+                    {step.text}
+                  </p>
                 </div>
               ))}
             </div>
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-[rgba(255,255,255,0.14)] pt-4 text-xs opacity-85">
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-[var(--border)] pt-4 text-xs font-semibold text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2
-                  className="h-3.5 w-3.5 text-[var(--jeb-green-500)]"
-                  aria-hidden="true"
-                />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[var(--secondary)]" aria-hidden="true" />
                 Prix affichés en F CFA
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2
-                  className="h-3.5 w-3.5 text-[var(--jeb-green-500)]"
-                  aria-hidden="true"
-                />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[var(--secondary)]" aria-hidden="true" />
                 Billet nominatif
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2
-                  className="h-3.5 w-3.5 text-[var(--jeb-green-500)]"
-                  aria-hidden="true"
-                />
+                <CheckCircle2 className="h-3.5 w-3.5 text-[var(--secondary)]" aria-hidden="true" />
                 Retrait du tee-shirt à l&apos;accueil sur présentation du QR
               </span>
             </div>
           </div>
         </div>
       </section>
-      <WaveDivider fill="var(--bg)" flip className="-mt-1 bg-[var(--bg-inverse)]" />
 
       {/* 7. 05 Filières */}
       <section id="filieres" className="container-jeb py-16 sm:py-24">
@@ -608,6 +573,7 @@ export default async function HomePage() {
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <SectionHeader
               number={secFilieres}
+              eyebrow="ENSBBA"
               title="Cinq filières, une même famille"
               subtitle="Chaque filière présente ses savoir-faire le vendredi et anime la cohésion le samedi."
             />
@@ -621,41 +587,55 @@ export default async function HomePage() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {data.filieres.map((filiere) => (
             <Reveal key={filiere.code}>
-              <div
-                className="flex h-full flex-col justify-between rounded-[var(--radius-lg)] p-5 shadow-[var(--shadow-sm)] transition duration-[var(--dur)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] motion-reduce:hover:translate-y-0"
-                style={{
-                  backgroundColor: filiere.accent,
-                  color: filiere.useDarkText ? "#0E1330" : "#FFFFFF",
-                }}
+              <Card
+                interactive
+                className="flex h-full flex-col justify-between gap-4 border-[var(--border)] bg-[var(--bg-elevated)] p-5"
               >
                 <div>
-                  <span
-                    className="inline-block text-[length:var(--text-3xl)] leading-none font-extrabold"
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className="inline-flex items-center rounded-[var(--radius-pill)] px-3 py-1 text-xs font-extrabold tracking-wide"
+                      style={{
+                        backgroundColor: filiere.accent,
+                        color: filiere.useDarkText ? "#121512" : "#FFFFFF",
+                      }}
+                    >
+                      {filiere.code}
+                    </span>
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: filiere.accent }}
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <h3
+                    className="mt-4 text-[length:var(--text-base)] leading-snug font-bold text-[var(--text)]"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
-                    {filiere.code}
-                  </span>
-                  <h3 className="mt-2 text-[length:var(--text-base)] leading-snug font-bold">
                     {filiere.name}
                   </h3>
                 </div>
-                <p className="mt-3 text-[length:var(--text-xs)] font-medium opacity-90">
+                <p className="text-[length:var(--text-xs)] leading-relaxed text-[var(--text-muted)]">
                   {filiere.shortDesc}
                 </p>
-              </div>
+              </Card>
             </Reveal>
           ))}
         </div>
       </section>
 
       {/* 8. 06 Partenaires */}
-      <section id="partenaires" className="bg-[var(--bg-elevated)] py-16 sm:py-24">
+      <section
+        id="partenaires"
+        className="border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 sm:py-24"
+      >
         <div className="container-jeb space-y-8">
           <Reveal>
             <div className="grid gap-8 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-6">
                 <SectionHeader
                   number={secPartners}
+                  eyebrow="Sponsoring"
                   title="Devenez partenaire de la 1ʳᵉ JEB"
                   subtitle="+700 participants attendus : étudiants, enseignants, professionnels et habitants des Collines. Soutenez la science et la jeunesse en vous associant à l'événement."
                 />
@@ -694,8 +674,8 @@ export default async function HomePage() {
                     desc: "Couverture, diffusion et mise en avant de l'événement.",
                   },
                 ].map((tier) => (
-                  <Card key={tier.title} className="bg-[var(--jeb-ice-50)]">
-                    <h3 className="text-[length:var(--text-base)] font-bold text-[var(--primary)]">
+                  <Card key={tier.title} className="bg-[var(--bg)]">
+                    <h3 className="text-[length:var(--text-base)] font-bold text-[var(--text)]">
                       {tier.title}
                     </h3>
                     <p className="mt-1.5 text-[length:var(--text-xs)] text-[var(--text-muted)]">
@@ -707,9 +687,9 @@ export default async function HomePage() {
             </div>
           </Reveal>
 
-          <Card className="border-dashed">
+          <Card className="border-dashed bg-[var(--bg)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-[length:var(--text-base)] font-bold">
+              <h3 className="text-[length:var(--text-base)] font-bold text-[var(--text)]">
                 Mur des partenaires confirmés
               </h3>
               <Badge variant="neutral">Dossier sponsoring : à confirmer</Badge>
@@ -719,7 +699,7 @@ export default async function HomePage() {
                 {data.partners.map((partner) => (
                   <div
                     key={partner.id}
-                    className="flex min-h-[64px] items-center justify-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--jeb-ice-50)] px-3 py-2 text-center text-sm font-bold"
+                    className="flex min-h-[64px] items-center justify-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-center text-sm font-bold text-[var(--text)]"
                   >
                     {partner.name}
                   </div>
@@ -741,6 +721,7 @@ export default async function HomePage() {
             <div className="space-y-6 lg:col-span-5">
               <SectionHeader
                 number={secInfosFaq}
+                eyebrow="FAQ & Accès"
                 title="Infos pratiques & questions fréquentes"
                 subtitle="Tout ce qu'il faut pour préparer ta venue à Dassa-Zoumè."
               />
@@ -773,17 +754,18 @@ export default async function HomePage() {
                   return (
                     <div
                       key={info.label}
-                      className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5"
+                      className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 shadow-[var(--shadow-sm)]"
                     >
-                      <Icon
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary)]"
-                        aria-hidden="true"
-                      />
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--jeb-mint-100)] text-[var(--secondary)]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
                       <div>
                         <p className="text-xs font-bold tracking-wide text-[var(--text-muted)] uppercase">
                           {info.label}
                         </p>
-                        <p className="text-[length:var(--text-sm)] font-semibold">{info.value}</p>
+                        <p className="text-[length:var(--text-sm)] font-semibold text-[var(--text)]">
+                          {info.value}
+                        </p>
                       </div>
                     </div>
                   );
@@ -816,13 +798,17 @@ export default async function HomePage() {
       </section>
 
       {/* 10. 08 Contact */}
-      <section id="contact" className="bg-[var(--bg-elevated)] py-16 sm:py-20">
+      <section
+        id="contact"
+        className="border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 sm:py-20"
+      >
         <div className="container-jeb">
           <Reveal>
             <div className="grid items-center gap-8 lg:grid-cols-12">
               <div className="space-y-3 lg:col-span-6">
                 <SectionHeader
                   number={secContact}
+                  eyebrow="Assistance"
                   title="Une question ? On te répond vite sur WhatsApp."
                   subtitle="Contacte directement l'équipe d'organisation ou laisse un message via la page Contact."
                 />
@@ -863,22 +849,22 @@ export default async function HomePage() {
       </section>
 
       {/* 11. Clôture */}
-      <section className="container-jeb py-16 text-center sm:py-24">
+      <section className="container-jeb py-16 text-center sm:py-20">
         <Reveal>
-          <div className="mx-auto max-w-2xl space-y-6 rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--bg-elevated)] p-8 shadow-[var(--shadow-md)] sm:p-12">
+          <div className="bg-vonics-mint-soft mx-auto max-w-2xl space-y-6 rounded-[var(--radius-xl)] border border-[var(--secondary)] p-8 shadow-[var(--shadow-md)] sm:p-12">
             <p
-              className="text-[length:var(--text-3xl)] leading-tight font-extrabold text-[var(--text)]"
+              className="text-[length:var(--text-3xl)] leading-tight font-extrabold text-[#121512]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               On y va ?{" "}
               <span
-                className="font-semibold text-[var(--jeb-red-600)]"
+                className="font-semibold text-[var(--secondary)]"
                 style={{ fontFamily: "var(--font-script)" }}
               >
                 J&apos;y serai.
               </span>
             </p>
-            <p className="text-[length:var(--text-base)] text-[var(--text-muted)]">
+            <p className="text-[length:var(--text-base)] font-medium text-[#121512]/80">
               Rendez-vous les 5 &amp; 6 février 2027 à l&apos;ENSBBA de Dassa-Zoumè.
             </p>
             <div className="flex flex-col justify-center gap-3 sm:flex-row">

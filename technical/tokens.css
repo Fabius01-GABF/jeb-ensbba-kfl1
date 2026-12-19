@@ -1,74 +1,77 @@
-/* JEB 2027 — Design tokens. Source de vérité : docs/04_DESIGN_SYSTEM.md */
+/* JEB 2027 — Design tokens (Direction artistique Vonics Biotech Lab + JEB ENSBBA). */
 :root {
-  /* Marque (dérivée des logos ENSBBA / BSFE et des flyers) */
-  --jeb-navy-950: #070F3A;
-  --jeb-navy-900: #0B1B5C;
-  --jeb-blue-700: #1B3FB8;   /* bleu royal principal */
-  --jeb-blue-600: #2450D6;
-  --jeb-blue-500: #3F6BEA;
-  --jeb-blue-100: #E3EAFB;
-  --jeb-ice-50:   #F3F6FC;   /* fond clair des flyers */
-  --jeb-green-700:#1F7A3A;   /* vert BSFE */
-  --jeb-green-500:#2FA24F;
-  --jeb-green-100:#DDF3E4;
-  --jeb-red-600:  #D42B2B;   /* bandeau « BIOTECHNOLOGUES » */
-  --jeb-red-100:  #FBE1E1;
-  --jeb-amber-400:#F5B83D;   /* distinction / accent rare */
-  --jeb-ink-900:  #0E1330;
-  --jeb-ink-600:  #475072;
-  --jeb-ink-300:  #AEB5CE;
-  --jeb-white:    #FFFFFF;
+  /* Palette laboratoire éditoriale */
+  --jeb-navy-950: #0c0e0c;
+  --jeb-navy-900: #121512;   /* obsidienne profonde */
+  --jeb-blue-700: #157a42;   /* émeraude foncé (contraste AA avec texte blanc) */
+  --jeb-blue-600: #1d9654;
+  --jeb-blue-500: #22b463;
+  --jeb-blue-100: #eaede7;   /* pierre claire pour survols / pilules neutres */
+  --jeb-ice-50:   #f6f7f4;   /* fond studio off-white */
+  --jeb-green-700:#157a42;   /* émeraude BSFE */
+  --jeb-green-500:#22b463;   /* vert menthe lumineux */
+  --jeb-green-100:#dff6e8;   /* menthe douce */
+  --jeb-mint-100: #dff6e8;   /* alias menthe laboratoire */
+  --jeb-red-600:  #d42b2b;   /* accent JEB / danger */
+  --jeb-red-100:  #fbe1e1;
+  --jeb-amber-400:#e4fc56;   /* citron acide signature (contraste AAA avec #121512) */
+  --jeb-ink-900:  #121512;
+  --jeb-ink-600:  #4e554e;
+  --jeb-ink-300:  #9ca39b;
+  --jeb-white:    #ffffff;
 
   /* Sémantique */
   --bg: var(--jeb-ice-50);
+  --bg-subtle: #eff2eb;
   --bg-elevated: var(--jeb-white);
   --bg-inverse: var(--jeb-navy-900);
   --text: var(--jeb-ink-900);
   --text-muted: var(--jeb-ink-600);
   --text-inverse: var(--jeb-white);
-  --primary: var(--jeb-blue-700);
-  --primary-hover: var(--jeb-blue-600);
+  --primary: var(--jeb-navy-900);
+  --primary-hover: #242924;
   --secondary: var(--jeb-green-700);
   --danger: var(--jeb-red-600);
   --accent: var(--jeb-amber-400);
-  --border: #D9DFF0;
-  --focus: #FFB400;
+  --border: #e2e5dc;
+  --border-strong: #c8cec0;
+  --focus: #157a42;
   --success: var(--jeb-green-700);
-  --warning: #B7791F;
+  --warning: #9a6410;
 
   /* Accents par filière */
-  --filiere-bm:  #D42B2B;  /* Biotechnologie Médicale */
-  --filiere-bp:  #7B3FE4;  /* Biotechnologie Pharmaceutique */
-  --filiere-gba: #1B3FB8;  /* Génétique, Biotech & Applications */
-  --filiere-gbb: #E07B12;  /* Génie Biologique & Bioprocédés */
-  --filiere-dn:  #1F7A3A;  /* Diététique & Nutrition */
+  --filiere-bm:  #d42b2b;
+  --filiere-bp:  #7b3fe4;
+  --filiere-gba: #1b3fb8;
+  --filiere-gbb: #e07b12;
+  --filiere-dn:  #157a42;
 
   /* Typo */
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   --font-script: "Caveat", "Segoe Script", cursive;
   --text-xs: .75rem; --text-sm: .875rem; --text-base: 1rem; --text-lg: 1.125rem;
   --text-xl: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
-  --text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  --text-3xl: clamp(1.9rem, 1.4rem + 2.2vw, 3rem);
-  --text-hero: clamp(2.4rem, 1.6rem + 4.5vw, 5rem);
+  --text-2xl: clamp(1.6rem, 1.25rem + 1.4vw, 2.25rem);
+  --text-3xl: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);
+  --text-hero: clamp(2.25rem, 1.5rem + 4vw, 4.25rem);
 
   /* Espacement (base 4) */
   --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.5rem;
   --space-6: 2rem; --space-8: 3rem; --space-10: 4rem; --space-12: 6rem;
 
-  /* Rayons, ombres */
-  --radius-sm: 8px; --radius-md: 14px; --radius-lg: 24px; --radius-xl: 36px; --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(11,27,92,.08);
-  --shadow-md: 0 8px 24px rgba(11,27,92,.12);
-  --shadow-lg: 0 20px 48px rgba(11,27,92,.18);
+  /* Rayons, ombres éditoriales légères */
+  --radius-sm: 10px; --radius-md: 16px; --radius-lg: 22px; --radius-xl: 32px; --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(18,21,18,.04);
+  --shadow-md: 0 8px 24px rgba(18,21,18,.07);
+  --shadow-lg: 0 20px 44px rgba(18,21,18,.12);
 
   /* Layout */
   --container: 1180px; --header-h: 64px; --tap: 44px;
 
   /* Motion */
   --ease-out: cubic-bezier(.2,.8,.2,1);
-  --dur-fast: 120ms; --dur: 240ms; --dur-slow: 500ms;
+  --dur-fast: 140ms; --dur: 280ms; --dur-slow: 520ms;
 }
 @media (prefers-reduced-motion: reduce) { :root { --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; } }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

@@ -62,3 +62,16 @@
   transform: skewX(-6deg);
   display: inline-block;
 }
+
+.bg-vonics-mint {
+  background: linear-gradient(180deg, #ffffff 0%, #c0f2d2 46%, #2cc072 100%);
+}
+
+.bg-vonics-mint-soft {
+  background: linear-gradient(180deg, #ffffff 0%, #e1f8ea 52%, #a6ecc1 100%);
+}
+
+.bg-vonics-obsidian {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(34, 180, 99, 0.24) 0%, rgba(18, 21, 18, 0) 60%), #121512;
+}

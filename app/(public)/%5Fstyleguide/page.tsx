@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 };
 
 const BRAND_COLORS = [
-  { name: "Bleu Royal (--jeb-blue-700)", hex: "#1B3FB8", text: "#FFFFFF" },
-  { name: "Navy (--jeb-navy-900)", hex: "#0B1B5C", text: "#FFFFFF" },
-  { name: "Vert BSFE (--jeb-green-700)", hex: "#1F7A3A", text: "#FFFFFF" },
-  { name: "Rouge Accent (--jeb-red-600)", hex: "#D42B2B", text: "#FFFFFF" },
-  { name: "Ambre (--jeb-amber-400)", hex: "#F5B83D", text: "#0E1330" },
-  { name: "Fond Ice (--jeb-ice-50)", hex: "#F3F6FC", text: "#0E1330" },
-  { name: "Encre (--jeb-ink-900)", hex: "#0E1330", text: "#FFFFFF" },
-  { name: "Encre atténuée (--jeb-ink-600)", hex: "#475072", text: "#FFFFFF" },
+  { name: "Obsidienne (--jeb-navy-900 / --primary)", hex: "#121512", text: "#FFFFFF" },
+  { name: "Émeraude BSFE (--jeb-green-700 / --secondary)", hex: "#157A42", text: "#FFFFFF" },
+  { name: "Vert Menthe (--jeb-green-500)", hex: "#22B463", text: "#121512" },
+  { name: "Citron Acide (--jeb-amber-400 / --accent)", hex: "#E4FC56", text: "#121512" },
+  { name: "Fond Laboratoire (--jeb-ice-50 / --bg)", hex: "#F6F7F4", text: "#121512" },
+  { name: "Surface Pure (--jeb-white)", hex: "#FFFFFF", text: "#121512" },
+  { name: "Bordure Pierre (--border)", hex: "#E2E5DC", text: "#121512" },
+  { name: "Encre atténuée (--jeb-ink-600)", hex: "#4E554E", text: "#FFFFFF" },
 ];
 
 const FILIERE_COLORS = [

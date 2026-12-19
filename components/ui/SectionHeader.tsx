@@ -2,6 +2,7 @@ import React from "react";
 
 export interface SectionHeaderProps {
   number?: string;
+  eyebrow?: string;
   title: string;
   subtitle?: string;
   align?: "left" | "center";
@@ -10,28 +11,30 @@ export interface SectionHeaderProps {
 
 export function SectionHeader({
   number,
+  eyebrow,
   title,
   subtitle,
   align = "left",
   inverse = false,
 }: SectionHeaderProps) {
   const alignment = align === "center" ? "text-center mx-auto" : "text-left";
+  const pillText = [number, eyebrow].filter(Boolean).join(" · ");
 
   return (
     <div className={`max-w-2xl ${alignment}`}>
-      {number && (
+      {pillText && (
         <span
-          className="block text-[length:var(--text-2xl)] leading-none font-semibold"
-          style={{
-            fontFamily: "var(--font-script)",
-            color: inverse ? "var(--jeb-amber-400)" : "var(--jeb-red-600)",
-          }}
+          className={`inline-flex items-center rounded-[var(--radius-pill)] border px-3 py-1 text-[length:var(--text-xs)] font-semibold tracking-tight ${
+            inverse
+              ? "border-[rgba(255,255,255,0.22)] bg-[rgba(255,255,255,0.08)] text-[var(--jeb-amber-400)]"
+              : "border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-muted)]"
+          }`}
         >
-          {number}
+          {pillText}
         </span>
       )}
       <h2
-        className="mt-1 font-extrabold tracking-tight"
+        className="mt-3 leading-[1.08] font-bold tracking-[-0.03em]"
         style={{
           fontFamily: "var(--font-display)",
           fontSize: "var(--text-2xl)",
@@ -42,9 +45,9 @@ export function SectionHeader({
       </h2>
       {subtitle && (
         <p
-          className="mt-2 text-[length:var(--text-base)]"
+          className="mt-2.5 text-[length:var(--text-base)] leading-relaxed"
           style={{
-            color: inverse ? "rgba(255,255,255,0.84)" : "var(--text-muted)",
+            color: inverse ? "rgba(255,255,255,0.8)" : "var(--text-muted)",
           }}
         >
           {subtitle}

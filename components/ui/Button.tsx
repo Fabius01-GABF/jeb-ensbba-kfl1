@@ -8,9 +8,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     "bg-[var(--primary)] text-[var(--jeb-white)] hover:bg-[var(--primary-hover)] shadow-[var(--shadow-sm)]",
   secondary:
-    "border-2 border-[var(--primary)] bg-[var(--bg-elevated)] text-[var(--primary)] hover:bg-[var(--jeb-blue-100)]",
+    "border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] hover:bg-[var(--jeb-blue-100)]",
   accent:
-    "bg-[var(--jeb-red-600)] text-[var(--jeb-white)] hover:opacity-95 shadow-[var(--shadow-sm)]",
+    "bg-[var(--jeb-amber-400)] text-[var(--jeb-ink-900)] hover:brightness-95 shadow-[var(--shadow-sm)]",
   ghost: "bg-transparent text-[var(--text)] hover:bg-[var(--jeb-blue-100)]",
   whatsapp: "bg-[#25D366] text-[#052E16] hover:brightness-95 shadow-[var(--shadow-sm)]",
 };
