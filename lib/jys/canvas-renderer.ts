@@ -10,6 +10,7 @@ import {
 interface BrandLogos {
   ensbba: HTMLImageElement | null;
   bsfe: HTMLImageElement | null;
+  unstim?: HTMLImageElement | null;
 }
 
 let logosPromise: Promise<BrandLogos> | null = null;
@@ -27,9 +28,10 @@ function loadImageSafe(src: string): Promise<HTMLImageElement | null> {
 export function preloadBrandAssets(): Promise<BrandLogos> {
   if (!logosPromise) {
     logosPromise = Promise.all([
-      loadImageSafe("/brand/ensbba-placeholder.svg"),
-      loadImageSafe("/brand/bsfe-placeholder.svg"),
-    ]).then(([ensbba, bsfe]) => ({ ensbba, bsfe }));
+      loadImageSafe("/brand/ensbba.jpg"),
+      loadImageSafe("/brand/bsfe.jpg"),
+      loadImageSafe("/brand/unstim.png"),
+    ]).then(([ensbba, bsfe, unstim]) => ({ ensbba, bsfe, unstim }));
   }
   return logosPromise;
 }
@@ -339,22 +341,36 @@ export function renderPosterToCanvas({
   const safeTop = isStory ? 250 : margin;
   const safeBottom = isStory ? h - 250 : h - margin;
 
-  // 3. En-tête (logos + titre + bandeau rouge + thème)
-  const logoH = 44;
-  if (logos?.ensbba) {
-    ctx.drawImage(logos.ensbba, margin, safeTop, 120, logoH);
-  }
-  if (logos?.bsfe) {
-    ctx.drawImage(logos.bsfe, margin + 132, safeTop, 112, logoH);
-  }
+  // 3. En-tête (logos institutionnels carrés sur pastilles blanches)
+  const logoBadgeSize = 54;
+  const logoPad = 5;
+  const drawLogoBadge = (img: HTMLImageElement | null | undefined, x: number, y: number) => {
+    if (!img) return;
+    ctx.save();
+    drawRoundedRectPath(ctx, x, y, logoBadgeSize, logoBadgeSize, 12);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fill();
+    ctx.drawImage(
+      img,
+      x + logoPad,
+      y + logoPad,
+      logoBadgeSize - logoPad * 2,
+      logoBadgeSize - logoPad * 2,
+    );
+    ctx.restore();
+  };
+
+  drawLogoBadge(logos?.ensbba, margin, safeTop);
+  drawLogoBadge(logos?.bsfe, margin + 66, safeTop);
+  drawLogoBadge(logos?.unstim, margin + 132, safeTop);
 
   ctx.textAlign = "right";
   ctx.textBaseline = "middle";
   ctx.fillStyle = isDarkBg ? "rgba(255,255,255,0.88)" : "#475072";
   ctx.font = `700 22px ${bodyFont}`;
-  ctx.fillText("1ʳᵉ ÉDITION", w - margin, safeTop + logoH / 2);
+  ctx.fillText("1ʳᵉ ÉDITION", w - margin, safeTop + logoBadgeSize / 2);
 
-  const titleTop = safeTop + logoH + 26;
+  const titleTop = safeTop + logoBadgeSize + 24;
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
   ctx.fillStyle = isDarkBg ? "#FFFFFF" : "#0E1330";

@@ -1,8 +1,9 @@
 const CACHE_NAME = "jeb2027-pwa-v2";
 const PRECACHE_URLS = [
   "/j-y-serai",
-  "/brand/ensbba-placeholder.svg",
-  "/brand/bsfe-placeholder.svg",
+  "/brand/ensbba.jpg",
+  "/brand/bsfe.jpg",
+  "/brand/unstim.png",
   "/icon.svg",
 ];
 

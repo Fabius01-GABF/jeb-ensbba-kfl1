@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 interface LogoProps {
   className?: string;
@@ -51,15 +52,32 @@ interface PartnerPlaceholderProps {
   tone?: "light" | "dark";
 }
 
-const ORG_LABELS: Record<PartnerPlaceholderProps["org"], { title: string; subtitle: string }> = {
-  ENSBBA: { title: "ENSBBA", subtitle: "Logo à intégrer" },
-  BSFE: { title: "BSFE", subtitle: "Logo à intégrer" },
-  UNSTIM: { title: "UNSTIM", subtitle: "Logo à intégrer" },
+const ORG_LABELS: Record<
+  PartnerPlaceholderProps["org"],
+  { title: string; subtitle: string; src: string; alt: string }
+> = {
+  ENSBBA: {
+    title: "ENSBBA",
+    subtitle: "Dassa-Zoumè",
+    src: "/brand/ensbba.jpg",
+    alt: "Logo officiel de l'ENSBBA Dassa-Zoumè",
+  },
+  BSFE: {
+    title: "BSFE ENSBBA",
+    subtitle: "Bureau des étudiants",
+    src: "/brand/bsfe.jpg",
+    alt: "Logo officiel du BSFE ENSBBA",
+  },
+  UNSTIM: {
+    title: "UNSTIM",
+    subtitle: "Abomey",
+    src: "/brand/unstim.png",
+    alt: "Logo officiel de l'UNSTIM Abomey",
+  },
 };
 
 /**
- * Emplacement placeholder dédié aux logos institutionnels officiels (ENSBBA, BSFE, UNSTIM)
- * en attendant les fichiers vectoriels/HD définitifs.
+ * Badge institutionnel affichant le logo officiel (ENSBBA, BSFE ENSBBA, UNSTIM).
  */
 export function InstitutionalLogoPlaceholder({ org, tone = "dark" }: PartnerPlaceholderProps) {
   const info = ORG_LABELS[org];
@@ -67,28 +85,25 @@ export function InstitutionalLogoPlaceholder({ org, tone = "dark" }: PartnerPlac
 
   return (
     <div
-      role="img"
-      aria-label={`Emplacement réservé pour le logo ${info.title}`}
-      className="inline-flex min-h-[44px] items-center gap-2.5 rounded-[var(--radius-md)] border border-dashed px-3.5 py-2"
+      className="inline-flex min-h-[48px] items-center gap-2.5 rounded-[var(--radius-md)] border px-3 py-1.5"
       style={{
-        borderColor: isLightOnDark ? "rgba(255,255,255,0.35)" : "var(--border)",
-        backgroundColor: isLightOnDark ? "rgba(255,255,255,0.06)" : "var(--bg-elevated)",
+        borderColor: isLightOnDark ? "rgba(255,255,255,0.24)" : "var(--border)",
+        backgroundColor: isLightOnDark ? "rgba(255,255,255,0.08)" : "var(--bg-elevated)",
         color: isLightOnDark ? "var(--text-inverse)" : "var(--text)",
       }}
     >
-      <span
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-[11px] font-bold"
-        style={{
-          backgroundColor: isLightOnDark ? "rgba(255,255,255,0.14)" : "var(--jeb-blue-100)",
-          color: isLightOnDark ? "var(--jeb-white)" : "var(--jeb-blue-700)",
-        }}
-        aria-hidden="true"
-      >
-        {info.title.slice(0, 2)}
+      <span className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[var(--radius-sm)] bg-[var(--jeb-white)] p-0.5 shadow-[var(--shadow-sm)]">
+        <Image
+          src={info.src}
+          alt={info.alt}
+          width={36}
+          height={36}
+          className="h-full w-full object-contain"
+        />
       </span>
       <span className="flex flex-col leading-tight">
         <span className="text-xs font-bold tracking-wide">{info.title}</span>
-        <span className="text-[11px] opacity-75">{info.subtitle}</span>
+        <span className="text-[11px] opacity-80">{info.subtitle}</span>
       </span>
     </div>
   );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
+import Image from "next/image";
 import {
   ArrowRight,
   Award,
@@ -165,8 +166,21 @@ export default async function HomePage() {
         items={data.programItems}
       />
 
-      {/* 1. Hero */}
-      <section className="relative overflow-hidden pt-8 pb-10 sm:pt-14 sm:pb-16">
+      {/* 1. Hero avec fond photo laboratoire biotechnologique */}
+      <section className="relative isolate overflow-hidden pt-8 pb-10 sm:pt-14 sm:pb-16">
+        <Image
+          src="/images/hero-biotech-lab.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          aria-hidden="true"
+          className="-z-20 object-cover object-center opacity-35"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-[rgba(243,246,252,0.92)] via-[rgba(243,246,252,0.82)] to-[rgba(227,234,251,0.72)]"
+        />
         <DnaHelixDecor className="pointer-events-none absolute top-6 -right-4 hidden h-80 text-[var(--primary)] lg:block" />
         <div className="container-jeb grid items-center gap-10 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-7">
