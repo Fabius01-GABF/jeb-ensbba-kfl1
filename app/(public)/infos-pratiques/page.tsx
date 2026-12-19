@@ -111,8 +111,8 @@ export default function InfosPratiquesPage() {
             Tenue conseillée
           </span>
           <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-            Tee-shirt officiel JEB conseillé (retrait sur place sur présentation de ta référence ou
-            ton QR), tenue confortable et chaussures adaptées au sport le samedi.
+            Tee-shirt officiel JEB conseillé (retrait sur place auprès du BSFE ou livraison à
+            Dassa-Zoumè), tenue confortable et chaussures adaptées au sport le samedi.
           </p>
         </Card>
 

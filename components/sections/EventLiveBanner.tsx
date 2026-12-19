@@ -95,8 +95,8 @@ export function EventLiveBanner({
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <ButtonLink href="/mes-billets" variant="secondary" size="md" className="!min-h-[40px]">
-              Mon billet QR
+            <ButtonLink href="/billetterie" variant="secondary" size="md" className="!min-h-[40px]">
+              Billetterie
             </ButtonLink>
             {!compact && (
               <ButtonLink href="/programme" variant="primary" size="md" className="!min-h-[40px]">

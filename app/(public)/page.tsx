@@ -468,7 +468,7 @@ export default async function HomePage() {
                 number={secJys}
                 eyebrow="Notre parcours"
                 title="Montre que tu y seras"
-                subtitle="Trois étapes simples : crée ton affiche personnalisée, commande ton pass sur WhatsApp et récupère ton billet QR."
+                subtitle="Trois étapes simples : crée ton affiche personnalisée, commande ton pass sur WhatsApp et retire ton tee-shirt au campus."
               />
 
               <JySeraiModelAccordion />
@@ -583,7 +583,7 @@ export default async function HomePage() {
               {[
                 { n: "1", text: "Choisis ton pack et ta taille" },
                 { n: "2", text: "Confirme ta commande sur WhatsApp auprès du BSFE" },
-                { n: "3", text: "Reçois ton billet QR à présenter à l'accueil" },
+                { n: "3", text: "Valide avec le comité et retire ton pass ou tee-shirt" },
               ].map((step) => (
                 <div
                   key={step.n}
@@ -609,7 +609,7 @@ export default async function HomePage() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-3.5 w-3.5 text-[var(--secondary)]" aria-hidden="true" />
-                Retrait du tee-shirt à l&apos;accueil sur présentation du QR
+                Retrait au campus ENSBBA ou livraison à Dassa-Zoumè
               </span>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
-import { CalendarPlus, Camera, Download, FileText, QrCode } from "lucide-react";
+import { CalendarPlus, Camera, Download, FileText, Ticket } from "lucide-react";
 import { Breadcrumb } from "@/components/sections/Breadcrumb";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
@@ -11,7 +11,7 @@ import { buildWhatsAppUrl } from "@/lib/format/whatsapp";
 export const metadata: Metadata = {
   title: "Téléchargements — JEB 2027",
   description:
-    "Calendrier .ics, affiche personnalisée J'y serai, accès billets QR et informations dossier sponsoring JEB 2027.",
+    "Calendrier .ics, affiche personnalisée J'y serai, billetterie WhatsApp et informations dossier sponsoring JEB 2027.",
 };
 
 export default function TelechargementsPage() {
@@ -80,17 +80,20 @@ export default function TelechargementsPage() {
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--jeb-mint-100)] text-[var(--secondary)]">
-                <QrCode className="h-5 w-5" aria-hidden="true" />
+                <Ticket className="h-5 w-5" aria-hidden="true" />
               </span>
-              <Badge variant="neutral">Billet nominatif</Badge>
+              <Badge variant="neutral">Commande WhatsApp</Badge>
             </div>
-            <h2 className="text-[length:var(--text-lg)] font-bold">Mon billet QR officiel</h2>
+            <h2 className="text-[length:var(--text-lg)] font-bold">
+              Pass &amp; tee-shirt JEB 2027
+            </h2>
             <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-              Retrouve tes billets validés avec ta référence de commande et ton numéro WhatsApp.
+              Sélectionne ton Pack JEB, ton pass ou ton tee-shirt et confirme ta commande
+              directement sur WhatsApp avec le BSFE.
             </p>
           </div>
-          <ButtonLink href="/mes-billets" variant="secondary" size="md">
-            Retrouver mon billet
+          <ButtonLink href="/billetterie" variant="secondary" size="md">
+            Accéder à la billetterie
           </ButtonLink>
         </Card>
 

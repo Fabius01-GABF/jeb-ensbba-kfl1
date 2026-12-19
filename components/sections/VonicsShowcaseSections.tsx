@@ -354,11 +354,11 @@ export function JySeraiModelAccordion() {
     },
     {
       num: "03",
-      title: "Reçois ton QR & retire ton tee-shirt",
-      tag: "Billet nominatif vérifié",
-      desc: "Après validation par le BSFE, tu obtiens ton billet QR nominatif accessible à tout moment depuis « Mes billets » pour l'accueil et le retrait sur le campus.",
-      ctaHref: "/mes-billets",
-      ctaLabel: "Retrouver mes billets",
+      title: "Valide & retire ton pass",
+      tag: "Retrait ou livraison",
+      desc: "Après confirmation avec le comité sur WhatsApp, règle par Mobile Money ou en espèces et retire ton pass ou ton tee-shirt au campus (ou en livraison à Dassa-Zoumè).",
+      ctaHref: "/billetterie",
+      ctaLabel: "Accéder à la billetterie",
       showDNAVisual: false,
     },
   ];

@@ -1,14 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
-import { TurnstileField } from "@/components/security/TurnstileField";
+import { CheckCircle2, MessageCircle, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { SelectField, TextInput } from "@/components/ui/FormFields";
 import { formatFcfa } from "@/lib/format/fcfa";
+import { buildWhatsAppUrl } from "@/lib/format/whatsapp";
+import { SITE_CONFIG } from "@/lib/site";
 import {
   type CartItem,
   computeCartTotalFcfa,
@@ -18,27 +17,25 @@ import {
   updateCartItemQty,
 } from "@/lib/tickets/cart";
 
-function makeIdempotencyKey(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
-  }
-  return `jeb-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-}
-
 export function CartCheckoutClient() {
-  const router = useRouter();
   const [cart, setCart] = useState<CartItem[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [buyerName, setBuyerName] = useState("");
   const [buyerPhone, setBuyerPhone] = useState("+229 ");
   const [buyerFiliere, setBuyerFiliere] = useState("");
   const [buyerStatus, setBuyerStatus] = useState("Étudiant·e");
-  const [holderOverrides, setHolderOverrides] = useState<Record<string, string>>({});
-  const [acceptTerms, setAcceptTerms] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState("");
-  const [idempotencyKey] = useState<string>(() => makeIdempotencyKey());
-  const [submitting, setSubmitting] = useState(false);
+  const [deliveryMode, setDeliveryMode] = useState<"Retrait sur place (ENSBBA)" | "Livraison">(
+    "Retrait sur place (ENSBBA)",
+  );
+  const [deliveryAddress, setDeliveryAddress] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("Mobile Money (MTN / Moov / Celtiis)");
   const [error, setError] = useState<string | null>(null);
+  const [confirmed, setConfirmed] = useState<{
+    items: CartItem[];
+    totalFcfa: number;
+    deliveryText: string;
+    waUrl: string;
+  } | null>(null);
 
   useEffect(() => {
     setCart(loadCartFromStorage());
@@ -52,66 +49,120 @@ export function CartCheckoutClient() {
     saveCartToStorage(next);
   }
 
-  async function handleCheckout(e: React.FormEvent) {
+  function buildOrderWhatsAppMessage(items: CartItem[], total: number): string {
+    const lines = [
+      "Bonjour le comité JEB 2027 (ENSBBA),",
+      "",
+      "Je souhaite commander pour la 1ʳᵉ édition :",
+      "",
+      "Articles choisis :",
+      ...items.map((item) => {
+        const sizeLabel = item.size !== "Standard" ? ` (Taille ${item.size})` : "";
+        return `- ${item.name}${sizeLabel} × ${item.qty} : ${formatFcfa(item.unitPriceFcfa * item.qty)}`;
+      }),
+      `Total : ${formatFcfa(total)}`,
+      `Mode de réception souhaité : ${deliveryMode}${
+        deliveryMode === "Livraison" && deliveryAddress.trim() ? ` (${deliveryAddress.trim()})` : ""
+      }`,
+      `Moyen de règlement souhaité : ${paymentMethod}`,
+      "",
+      "Mes informations :",
+      `- Nom complet : ${buyerName.trim()}`,
+      `- Téléphone : ${buyerPhone.trim()}`,
+      `- Statut : ${buyerStatus}`,
+    ];
+    if (buyerFiliere.trim()) {
+      lines.push(`- Filière / établissement : ${buyerFiliere.trim()}`);
+    }
+    lines.push(
+      "",
+      "Merci de me confirmer le règlement et les modalités de retrait ou de livraison.",
+    );
+    return lines.join("\n");
+  }
+
+  function handleCheckout(e: React.FormEvent) {
     e.preventDefault();
     if (cart.length === 0) return;
 
     setError(null);
-    setSubmitting(true);
 
-    try {
-      const payload = {
-        items: cart.map((item) => ({
-          productSku: item.sku,
-          size: item.size,
-          qty: item.qty,
-          holderNames: Array.from({ length: item.qty }, (_, idx) => {
-            const key = `${item.sku}:${item.size}:${idx}`;
-            return holderOverrides[key]?.trim() || buyerName.trim();
-          }),
-        })),
-        buyer: {
-          fullName: buyerName,
-          phone: buyerPhone,
-          filiere: buyerFiliere || undefined,
-          status: buyerStatus || undefined,
-        },
-        acceptTerms,
-        idempotencyKey,
-        turnstileToken,
-      };
-
-      const res = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      const json = (await res.json()) as {
-        ok?: boolean;
-        data?: { reference: string };
-        error?: { message?: string };
-      };
-
-      if (!res.ok || !json.ok || !json.data) {
-        setError(json.error?.message ?? "Impossible de créer la commande.");
-        return;
-      }
-
-      saveCartToStorage([]);
-      setCart([]);
-      router.push(`/billetterie/paiement/${encodeURIComponent(json.data.reference)}`);
-    } catch {
-      setError("Erreur réseau. Réessaie ou contacte le BSFE sur WhatsApp.");
-    } finally {
-      setSubmitting(false);
+    if (!buyerName.trim() || buyerPhone.trim().length < 8) {
+      setError("Merci de renseigner ton nom complet et ton numéro WhatsApp.");
+      return;
     }
+    if (deliveryMode === "Livraison" && !deliveryAddress.trim()) {
+      setError("Merci d'indiquer le lieu ou l'adresse souhaitée pour la livraison.");
+      return;
+    }
+
+    const itemsSnapshot = [...cart];
+    const totalSnapshot = totalFcfa;
+    const message = buildOrderWhatsAppMessage(itemsSnapshot, totalSnapshot);
+    const waUrl = buildWhatsAppUrl(SITE_CONFIG.whatsappPrimary, message);
+    const deliveryText =
+      deliveryMode === "Livraison" && deliveryAddress.trim()
+        ? `${deliveryMode} — ${deliveryAddress.trim()}`
+        : deliveryMode;
+
+    saveCartToStorage([]);
+    setCart([]);
+    setConfirmed({
+      items: itemsSnapshot,
+      totalFcfa: totalSnapshot,
+      deliveryText,
+      waUrl,
+    });
+    window.location.assign(waUrl);
   }
 
   if (!hydrated) {
     return (
       <Card>
         <p className="text-sm text-[var(--text-muted)]">Chargement du panier…</p>
+      </Card>
+    );
+  }
+
+  if (confirmed) {
+    return (
+      <Card className="mx-auto max-w-2xl space-y-5 border-[var(--jeb-green-500)] bg-[var(--jeb-green-100)]">
+        <div className="flex items-center gap-2.5 text-lg font-extrabold text-[var(--jeb-green-700)]">
+          <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
+          <span>Commande prête — redirection vers WhatsApp</span>
+        </div>
+        <p className="text-sm text-[var(--jeb-ink-900)]">
+          Ton récapitulatif a été formulé pour le BSFE. Si WhatsApp ne s&apos;est pas ouvert
+          automatiquement, clique sur le bouton ci-dessous pour envoyer ta commande.
+        </p>
+
+        <div className="space-y-2 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 text-sm">
+          <p>
+            <strong>Réception :</strong> {confirmed.deliveryText}
+          </p>
+          <p>
+            <strong>Total :</strong> {formatFcfa(confirmed.totalFcfa)}
+          </p>
+          <ul className="list-disc space-y-1 pl-5 text-[var(--text-muted)]">
+            {confirmed.items.map((i) => (
+              <li key={`${i.sku}-${i.size}`}>
+                {i.name}
+                {i.size !== "Standard" ? ` (${i.size})` : ""} × {i.qty} —{" "}
+                {formatFcfa(i.unitPriceFcfa * i.qty)}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href={confirmed.waUrl} variant="whatsapp" size="lg" external>
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Ouvrir WhatsApp
+          </ButtonLink>
+          <ButtonLink href="/billetterie" variant="secondary" size="lg">
+            Retour à la billetterie
+          </ButtonLink>
+        </div>
       </Card>
     );
   }
@@ -158,15 +209,15 @@ export function CartCheckoutClient() {
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center rounded-[var(--radius-md)] border border-[var(--border)]">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)]">
                     <button
                       type="button"
                       aria-label={`Diminuer ${item.name}`}
                       onClick={() =>
                         updateCart(updateCartItemQty(cart, item.sku, item.size, item.qty - 1))
                       }
-                      className="flex h-9 w-9 items-center justify-center"
+                      className="flex h-9 w-9 items-center justify-center hover:bg-[var(--jeb-ice-50)]"
                     >
                       <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -177,21 +228,21 @@ export function CartCheckoutClient() {
                       onClick={() =>
                         updateCart(updateCartItemQty(cart, item.sku, item.size, item.qty + 1))
                       }
-                      className="flex h-9 w-9 items-center justify-center"
+                      className="flex h-9 w-9 items-center justify-center hover:bg-[var(--jeb-ice-50)]"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
-                  <span className="font-extrabold text-[var(--primary)]">
+                  <p className="font-extrabold text-[var(--primary)]">
                     {formatFcfa(item.unitPriceFcfa * item.qty)}
-                  </span>
+                  </p>
                 </div>
               </li>
             ))}
           </ul>
 
           <div className="flex items-center justify-between border-t border-[var(--border)] pt-4">
-            <span className="font-bold">Total indicatif</span>
+            <span className="font-bold">Total</span>
             <span
               className="text-[length:var(--text-2xl)] font-extrabold text-[var(--primary)]"
               style={{ fontFamily: "var(--font-display)" }}
@@ -199,18 +250,22 @@ export function CartCheckoutClient() {
               {formatFcfa(totalFcfa)}
             </span>
           </div>
+          <p className="text-xs text-[var(--text-muted)]">
+            Aucun paiement en ligne : tu envoies ta demande sur WhatsApp puis tu valides le retrait
+            ou la livraison avec le BSFE.
+          </p>
         </Card>
       </div>
 
-      {/* Infos acheteur + titulaires */}
+      {/* Formulaire de commande WhatsApp */}
       <div className="lg:col-span-7">
         <Card>
-          <form onSubmit={(e) => void handleCheckout(e)} className="space-y-5">
-            <h2 className="text-[length:var(--text-xl)] font-bold">Tes coordonnées</h2>
+          <form onSubmit={handleCheckout} className="space-y-4">
+            <h2 className="text-[length:var(--text-xl)] font-bold">Tes informations</h2>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <TextInput
-                id="cart-buyer-name"
+                id="buyer-name"
                 label="Nom complet"
                 placeholder="Ex. Aïcha Bello"
                 required
@@ -218,7 +273,7 @@ export function CartCheckoutClient() {
                 onChange={(e) => setBuyerName(e.target.value)}
               />
               <TextInput
-                id="cart-buyer-phone"
+                id="buyer-phone"
                 label="Téléphone WhatsApp"
                 placeholder="+229 01 92 85 34 50"
                 required
@@ -229,87 +284,64 @@ export function CartCheckoutClient() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <SelectField
-                id="cart-buyer-filiere"
-                label="Filière (optionnel)"
-                value={buyerFiliere}
-                onChange={(e) => setBuyerFiliere(e.target.value)}
-                options={[
-                  { value: "", label: "Non précisée / Externe" },
-                  { value: "BM", label: "BM — Biotechnologie Médicale" },
-                  { value: "BP", label: "BP — Biotechnologie Pharmaceutique" },
-                  { value: "GBA", label: "GBA — Génétique, Biotech & Applications" },
-                  { value: "GBB", label: "GBB — Génie Biologique & Bioprocédés" },
-                  { value: "DN", label: "DN — Diététique et Nutrition" },
-                ]}
-              />
-              <SelectField
-                id="cart-buyer-status"
+                id="buyer-status"
                 label="Statut"
                 value={buyerStatus}
                 onChange={(e) => setBuyerStatus(e.target.value)}
                 options={[
                   { value: "Étudiant·e", label: "Étudiant·e" },
-                  { value: "Enseignant·e", label: "Enseignant·e" },
-                  { value: "Ancien·ne", label: "Ancien·ne" },
+                  { value: "Enseignant·e / Chercheur", label: "Enseignant·e / Chercheur" },
+                  { value: "Professionnel·le", label: "Professionnel·le" },
                   { value: "Invité·e", label: "Invité·e" },
-                  { value: "Partenaire", label: "Partenaire" },
+                ]}
+              />
+              <TextInput
+                id="buyer-filiere"
+                label="Filière ou établissement (optionnel)"
+                placeholder="Ex. BM, BP, GBA, GBB, DN…"
+                value={buyerFiliere}
+                onChange={(e) => setBuyerFiliere(e.target.value)}
+              />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <SelectField
+                id="delivery-mode"
+                label="Mode de réception souhaité"
+                value={deliveryMode}
+                onChange={(e) =>
+                  setDeliveryMode(e.target.value as "Retrait sur place (ENSBBA)" | "Livraison")
+                }
+                options={[
+                  { value: "Retrait sur place (ENSBBA)", label: "Retrait au campus ENSBBA" },
+                  { value: "Livraison", label: "Livraison à Dassa-Zoumè" },
+                ]}
+              />
+              <SelectField
+                id="payment-method"
+                label="Moyen de règlement souhaité"
+                value={paymentMethod}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+                options={[
+                  {
+                    value: "Mobile Money (MTN / Moov / Celtiis)",
+                    label: "Mobile Money (MTN / Moov / Celtiis)",
+                  },
+                  { value: "Espèces à la remise", label: "Espèces à la remise" },
                 ]}
               />
             </div>
 
-            {/* Titulaires si plusieurs unités */}
-            {cart.some((i) => i.qty > 1) && (
-              <div className="space-y-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--jeb-ice-50)] p-4">
-                <p className="text-xs font-bold tracking-wide text-[var(--text-muted)] uppercase">
-                  Nom des titulaires (optionnel — par défaut ton nom)
-                </p>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {cart.flatMap((item) =>
-                    Array.from({ length: item.qty }, (_, idx) => {
-                      const key = `${item.sku}:${item.size}:${idx}`;
-                      return (
-                        <TextInput
-                          key={key}
-                          id={`holder-${key}`}
-                          label={`${item.name} #${idx + 1}`}
-                          placeholder={buyerName || "Titulaire"}
-                          value={holderOverrides[key] ?? ""}
-                          onChange={(e) =>
-                            setHolderOverrides((prev) => ({ ...prev, [key]: e.target.value }))
-                          }
-                        />
-                      );
-                    }),
-                  )}
-                </div>
-              </div>
-            )}
-
-            <label className="flex min-h-[44px] cursor-pointer items-start gap-2.5 text-xs text-[var(--text-muted)]">
-              <input
-                type="checkbox"
-                checked={acceptTerms}
-                onChange={(e) => setAcceptTerms(e.target.checked)}
-                className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--primary)]"
+            {deliveryMode === "Livraison" && (
+              <TextInput
+                id="delivery-address"
+                label="Adresse ou repère de livraison"
+                placeholder="Ex. Quartier, résidence ou repère à Dassa-Zoumè"
                 required
+                value={deliveryAddress}
+                onChange={(e) => setDeliveryAddress(e.target.value)}
               />
-              <span>
-                J&apos;accepte les{" "}
-                <Link href="/legal/cgv" className="font-bold text-[var(--primary)] underline">
-                  CGV
-                </Link>{" "}
-                et la{" "}
-                <Link
-                  href="/legal/confidentialite"
-                  className="font-bold text-[var(--primary)] underline"
-                >
-                  politique de confidentialité
-                </Link>
-                .
-              </span>
-            </label>
-
-            <TurnstileField onToken={setTurnstileToken} />
+            )}
 
             {error && (
               <p role="alert" className="text-xs font-bold text-[var(--danger)]">
@@ -317,14 +349,9 @@ export function CartCheckoutClient() {
               </p>
             )}
 
-            <Button
-              type="submit"
-              variant="primary"
-              size="lg"
-              loading={submitting}
-              className="w-full"
-            >
-              Valider la commande ({formatFcfa(totalFcfa)})
+            <Button type="submit" variant="primary" size="lg" className="w-full">
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Envoyer ma commande sur WhatsApp ({formatFcfa(totalFcfa)})
             </Button>
           </form>
         </Card>

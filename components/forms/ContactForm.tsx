@@ -1,71 +1,92 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Send } from "lucide-react";
-import { TurnstileField } from "@/components/security/TurnstileField";
-import { Button } from "@/components/ui/Button";
+import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { SelectField, TextareaField, TextInput } from "@/components/ui/FormFields";
+import { buildWhatsAppUrl } from "@/lib/format/whatsapp";
+import { SITE_CONFIG } from "@/lib/site";
+
+type ContactSubject =
+  "Information générale" | "Billetterie" | "Partenariat" | "Programme" | "Autre";
 
 export function ContactForm() {
   const [name, setName] = useState("");
-  const [contact, setContact] = useState("");
-  const [subject, setSubject] = useState<"Billetterie" | "Partenariat" | "Programme" | "Autre">(
-    "Autre",
-  );
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState<ContactSubject>("Information générale");
   const [message, setMessage] = useState("");
-  const [turnstileToken, setTurnstileToken] = useState("");
-  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [sent, setSent] = useState(false);
+  const [waUrl, setWaUrl] = useState<string | null>(null);
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setSubmitting(true);
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, contact, subject, message, turnstileToken }),
-      });
-      const json = (await res.json()) as { ok?: boolean; error?: { message?: string } };
-      if (!res.ok || !json.ok) {
-        setError(json.error?.message ?? "Erreur lors de l'envoi.");
-        return;
-      }
-      setSent(true);
-      setName("");
-      setContact("");
-      setMessage("");
-    } catch {
-      setError("Erreur réseau. Réessaie ou écris-nous sur WhatsApp.");
-    } finally {
-      setSubmitting(false);
+  function buildContactWhatsAppMessage(): string {
+    const lines = [
+      "Bonjour le comité JEB 2027 (ENSBBA),",
+      "",
+      "Nouveau message depuis le formulaire de contact :",
+      `- Nom complet : ${name.trim()}`,
+      `- Téléphone : ${phone.trim()}`,
+    ];
+    if (email.trim()) {
+      lines.push(`- E-mail : ${email.trim()}`);
     }
+    lines.push(`- Sujet : ${subject}`, "", "Message :", message.trim());
+    return lines.join("\n");
   }
 
-  if (sent) {
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+
+    if (!name.trim() || !phone.trim() || message.trim().length < 10) {
+      setError(
+        "Merci de renseigner ton nom, ton numéro WhatsApp et un message (min. 10 caractères).",
+      );
+      return;
+    }
+
+    const url = buildWhatsAppUrl(SITE_CONFIG.whatsappPrimary, buildContactWhatsAppMessage());
+    setWaUrl(url);
+    window.location.assign(url);
+  }
+
+  if (waUrl) {
     return (
-      <Card className="space-y-3 border-[var(--jeb-green-500)] bg-[var(--jeb-green-100)]">
+      <Card className="space-y-4 border-[var(--jeb-green-500)] bg-[var(--jeb-green-100)]">
         <div className="flex items-center gap-2 font-bold text-[var(--jeb-green-700)]">
           <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-          <span>Message envoyé !</span>
+          <span>Redirection vers WhatsApp…</span>
         </div>
         <p className="text-[length:var(--text-sm)] text-[var(--jeb-ink-900)]">
-          Merci ! L&apos;équipe BSFE a bien reçu ton message et te répondra rapidement.
+          Ton message a été préparé pour l&apos;équipe BSFE. Si WhatsApp ne s&apos;est pas ouvert
+          automatiquement, clique sur le bouton ci-dessous.
         </p>
-        <Button variant="secondary" onClick={() => setSent(false)}>
-          Envoyer un autre message
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href={waUrl} variant="whatsapp" size="md" external>
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            Ouvrir WhatsApp
+          </ButtonLink>
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setWaUrl(null);
+              setName("");
+              setPhone("");
+              setEmail("");
+              setMessage("");
+            }}
+          >
+            Envoyer un autre message
+          </Button>
+        </div>
       </Card>
     );
   }
 
   return (
     <Card>
-      <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <TextInput
             id="contact-name"
@@ -76,29 +97,38 @@ export function ContactForm() {
             onChange={(e) => setName(e.target.value)}
           />
           <TextInput
-            id="contact-channel"
-            label="Téléphone WhatsApp ou e-mail"
+            id="contact-phone"
+            label="Téléphone WhatsApp"
             placeholder="Ex. +229 01 92 85 34 50"
             required
-            value={contact}
-            onChange={(e) => setContact(e.target.value)}
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
           />
         </div>
 
-        <SelectField
-          id="contact-subject"
-          label="Sujet"
-          value={subject}
-          onChange={(e) =>
-            setSubject(e.target.value as "Billetterie" | "Partenariat" | "Programme" | "Autre")
-          }
-          options={[
-            { value: "Billetterie", label: "Billetterie" },
-            { value: "Partenariat", label: "Partenariat" },
-            { value: "Programme", label: "Programme" },
-            { value: "Autre", label: "Autre" },
-          ]}
-        />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextInput
+            id="contact-email"
+            type="email"
+            label="E-mail (optionnel)"
+            placeholder="Ex. kossi@exemple.bj"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <SelectField
+            id="contact-subject"
+            label="Sujet"
+            value={subject}
+            onChange={(e) => setSubject(e.target.value as ContactSubject)}
+            options={[
+              { value: "Information générale", label: "Information générale" },
+              { value: "Billetterie", label: "Billetterie" },
+              { value: "Partenariat", label: "Sponsoring et partenariat" },
+              { value: "Programme", label: "Programme" },
+              { value: "Autre", label: "Autre" },
+            ]}
+          />
+        </div>
 
         <TextareaField
           id="contact-message"
@@ -110,17 +140,15 @@ export function ContactForm() {
           onChange={(e) => setMessage(e.target.value)}
         />
 
-        <TurnstileField onToken={setTurnstileToken} />
-
         {error && (
           <p role="alert" className="text-xs font-bold text-[var(--danger)]">
             {error}
           </p>
         )}
 
-        <Button type="submit" variant="primary" size="lg" loading={submitting}>
+        <Button type="submit" variant="primary" size="lg">
           <Send className="h-4 w-4" aria-hidden="true" />
-          Envoyer le message
+          Envoyer sur WhatsApp
         </Button>
       </form>
     </Card>

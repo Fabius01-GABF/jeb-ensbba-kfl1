@@ -167,12 +167,6 @@ export function Header() {
               );
             })}
             <Link
-              href="/mes-billets"
-              className="flex min-h-[44px] items-center rounded-[var(--radius-pill)] px-4 text-[length:var(--text-base)] font-semibold text-[var(--text)] hover:bg-[var(--bg-subtle)]"
-            >
-              Mes billets
-            </Link>
-            <Link
               href="/contact"
               className="flex min-h-[44px] items-center rounded-[var(--radius-pill)] px-4 text-[length:var(--text-base)] font-semibold text-[var(--text)] hover:bg-[var(--bg-subtle)]"
             >
