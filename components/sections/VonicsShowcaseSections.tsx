@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Minus, Plus, Sparkles } from "lucide-react";
@@ -160,6 +160,42 @@ export function HeroBiotechStage({ filieres }: { filieres: HeroFiliereItem[] }) 
  */
 export function FiliereImpactBars({ expectedParticipants }: { expectedParticipants: number }) {
   const [expandedMode, setExpandedMode] = useState(true);
+  const [inView, setInView] = useState(true);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = cardRef.current;
+    if (!node) return;
+
+    const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      setInView(true);
+      return;
+    }
+
+    setInView(false);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setInView(true);
+          } else if (entry.boundingClientRect.top > window.innerHeight) {
+            setInView(false);
+          }
+        }
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -40px 0px" },
+    );
+    observer.observe(node);
+
+    return () => observer.disconnect();
+  }, []);
 
   const metrics = [
     {
@@ -193,7 +229,12 @@ export function FiliereImpactBars({ expectedParticipants }: { expectedParticipan
   ];
 
   return (
-    <div className="rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5 shadow-[var(--shadow-md)] sm:p-7">
+    <div
+      ref={cardRef}
+      className={`rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5 shadow-[var(--shadow-md)] transition-[opacity,transform] duration-[760ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7 ${
+        inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+      }`}
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] bg-[var(--jeb-mint-100)] px-3 py-1 text-[11px] font-bold text-[#121512]">
@@ -212,24 +253,46 @@ export function FiliereImpactBars({ expectedParticipants }: { expectedParticipan
         </span>
       </div>
 
-      {/* 4 colonnes verticales à dégradé émeraude */}
+      {/* 4 colonnes verticales à dégradé émeraude + onde de chargement vert/blanc */}
       <div className="mt-6 grid grid-cols-4 items-end gap-2.5 sm:gap-4">
-        {metrics.map((metric) => {
-          const heightPct = expandedMode ? metric.pctOn : metric.pctOff;
+        {metrics.map((metric, idx) => {
+          const targetPct = expandedMode ? metric.pctOn : metric.pctOff;
+          const heightPct = inView ? targetPct : 14;
           return (
-            <div key={metric.label} className="flex flex-col items-center gap-2">
+            <div
+              key={metric.label}
+              style={{ transitionDelay: inView ? `${idx * 90}ms` : "0ms" }}
+              className={`flex flex-col items-center gap-2 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none ${
+                inView ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+              }`}
+            >
               <div className="relative flex h-44 w-full items-end overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-subtle)] p-1.5 sm:h-52">
                 <div
-                  className="bg-vonics-mint flex w-full flex-col justify-between rounded-[calc(var(--radius-lg)-6px)] px-2 py-2.5 text-[#121512] transition-all duration-500 motion-reduce:transition-none"
-                  style={{ height: `${heightPct}%` }}
+                  className="bg-vonics-mint relative flex w-full flex-col justify-between overflow-hidden rounded-[calc(var(--radius-lg)-6px)] px-2 py-2.5 text-[#121512] transition-all duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                  style={{
+                    height: `${heightPct}%`,
+                    transitionDelay: inView ? `${120 + idx * 110}ms` : "0ms",
+                  }}
                 >
+                  {/* Onde de chargement vert/blanc montante à l'intérieur du tube */}
+                  <div
+                    aria-hidden="true"
+                    style={{ animationDelay: `${idx * 260}ms` }}
+                    className="animate-jeb-tube-load pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.72)_45%,rgba(34,180,99,0.28)_75%,rgba(255,255,255,0)_100%)]"
+                  />
+                  {/* Ménisque lumineux en haut du liquide */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#FFFFFF]/80 via-[#E4FC56]/70 to-[#FFFFFF]/80"
+                  />
+
                   <span
-                    className="text-[clamp(0.95rem,2.4vw,1.35rem)] leading-none font-extrabold tracking-tight"
+                    className="relative z-10 text-[clamp(0.95rem,2.4vw,1.35rem)] leading-none font-extrabold tracking-tight"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     {metric.value}
                   </span>
-                  <span className="truncate text-[10px] font-bold tracking-wide uppercase opacity-80 sm:text-[11px]">
+                  <span className="relative z-10 truncate text-[10px] font-bold tracking-wide uppercase opacity-80 sm:text-[11px]">
                     {metric.sub}
                   </span>
                 </div>

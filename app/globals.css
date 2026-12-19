@@ -302,6 +302,24 @@
   }
 }
 
+@keyframes jeb-tube-load {
+  0% {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0.25;
+  }
+  45% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, -110%, 0);
+    opacity: 0.15;
+  }
+}
+
+.animate-jeb-tube-load {
+  animation: jeb-tube-load 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
 .animate-jeb-stage-rtl {
   animation: jeb-stage-rtl 920ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
 }
@@ -359,6 +377,7 @@
   .animate-jeb-splash-bar,
   .animate-jeb-splash-ring,
   .animate-jeb-stage-rtl,
+  .animate-jeb-tube-load,
   .animate-jeb-wobble {
     animation: none !important;
     opacity: 1 !important;
