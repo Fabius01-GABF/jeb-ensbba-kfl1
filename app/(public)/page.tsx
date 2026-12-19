@@ -166,8 +166,8 @@ export default async function HomePage() {
         items={data.programItems}
       />
 
-      {/* 1. Hero avec fond photo biotechnologie */}
-      <section className="relative isolate overflow-hidden bg-[#0F2838] pt-8 pb-10 text-[var(--jeb-white)] sm:pt-14 sm:pb-16">
+      {/* 1. Hero avec fond photo biotechnologie + dégradé blanc */}
+      <section className="relative isolate overflow-hidden bg-[var(--jeb-white)] pt-8 pb-10 text-[var(--text)] sm:pt-14 sm:pb-16">
         <Image
           src="/images/hero-biotech-lab.jpg"
           alt=""
@@ -175,19 +175,19 @@ export default async function HomePage() {
           priority
           sizes="100vw"
           aria-hidden="true"
-          className="-z-20 object-cover object-[85%_48%] opacity-95"
+          className="-z-20 object-cover object-[85%_48%] opacity-85"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[rgba(7,15,58,0.88)] via-[rgba(11,27,92,0.52)] to-[rgba(15,40,56,0.12)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[rgba(255,255,255,0.96)] via-[rgba(255,255,255,0.86)] to-[rgba(255,255,255,0.45)]"
         />
-        <DnaHelixDecor className="pointer-events-none absolute top-6 right-0 hidden h-80 text-[var(--jeb-white)] opacity-25 lg:block" />
+        <DnaHelixDecor className="pointer-events-none absolute top-6 right-0 hidden h-80 text-[var(--primary)] opacity-25 lg:block" />
         <div className="container-jeb grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 space-y-5 lg:col-span-7">
-            <Badge variant="amber">1ʳᵉ ÉDITION · 5 &amp; 6 FÉVRIER 2027</Badge>
+            <Badge variant="neutral">1ʳᵉ ÉDITION · 5 &amp; 6 FÉVRIER 2027</Badge>
 
             <h1
-              className="text-[clamp(1.75rem,4.8vw,4rem)] leading-[1.06] font-extrabold tracking-tight text-[var(--jeb-white)]"
+              className="text-[clamp(1.75rem,4.8vw,4rem)] leading-[1.06] font-extrabold tracking-tight text-[var(--text)]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Journée des Étudiants{" "}
@@ -198,40 +198,31 @@ export default async function HomePage() {
 
             <p
               className="text-[length:var(--text-2xl)] font-semibold sm:text-[length:var(--text-3xl)]"
-              style={{ fontFamily: "var(--font-script)", color: "var(--jeb-amber-400)" }}
+              style={{ fontFamily: "var(--font-script)", color: "var(--jeb-red-600)" }}
             >
               Sciences au service de l&apos;Homme
             </p>
 
-            <p className="max-w-xl text-[length:var(--text-base)] text-[rgba(243,246,252,0.92)] sm:text-[length:var(--text-lg)]">
+            <p className="max-w-xl text-[length:var(--text-base)] text-[var(--text)] opacity-85 sm:text-[length:var(--text-lg)]">
               Deux jours pour apprendre, partager, célébrer l&apos;excellence et faire corps :
               conférence, concours, distinctions, pique-nique, culture et bonne humeur.
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[length:var(--text-sm)] font-bold text-[var(--jeb-white)]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[length:var(--text-sm)] font-bold text-[var(--text)]">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[var(--jeb-amber-400)]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[var(--jeb-red-600)]" aria-hidden="true" />
                 ENSBBA · Centre universitaire de Dassa-Zoumè
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[rgba(243,246,252,0.88)]">
-                <Calendar className="h-4 w-4 text-[var(--jeb-amber-400)]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-[var(--text)] opacity-85">
+                <Calendar className="h-4 w-4 text-[var(--primary)]" aria-hidden="true" />
                 Dès 09h00
               </span>
             </div>
 
-            <Countdown
-              startsAtIso={data.settings.startsAt}
-              endsAtIso={data.settings.endsAt}
-              inverse
-            />
+            <Countdown startsAtIso={data.settings.startsAt} endsAtIso={data.settings.endsAt} />
 
             <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
-              <ButtonLink
-                href="/billetterie"
-                variant="primary"
-                size="lg"
-                className="border border-[rgba(255,255,255,0.28)]"
-              >
+              <ButtonLink href="/billetterie" variant="primary" size="lg">
                 <Ticket className="h-4 w-4" aria-hidden="true" />
                 Prendre mon pass
               </ButtonLink>
