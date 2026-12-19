@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { InstitutionalLogoPlaceholder, JebLogo } from "@/components/brand/Logos";
-import { FOOTER_NAV_LINKS, LEGAL_LINKS, SITE_CONFIG } from "@/lib/site";
+import { LEGAL_LINKS, SITE_CONFIG } from "@/lib/site";
 import { buildWhatsAppUrl } from "@/lib/format/whatsapp";
 
 export function Footer() {
@@ -84,8 +84,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-8 border-t border-[rgba(255,255,255,0.12)] pt-9 sm:gap-10 sm:pt-10 md:grid-cols-12">
-          <div className="space-y-4 text-center md:col-span-5 md:text-left">
+        <div className="grid gap-8 border-t border-[rgba(255,255,255,0.12)] pt-9 sm:gap-10 sm:pt-10 lg:grid-cols-12">
+          <div className="space-y-4 text-center md:text-left lg:col-span-5">
             <div className="flex justify-center md:justify-start">
               <JebLogo inverse />
             </div>
@@ -106,36 +106,136 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="md:col-span-4">
-            <h3 className="text-[length:var(--text-xs)] font-bold tracking-[0.08em] text-[#E4FC56] uppercase">
-              Explorer
-            </h3>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[length:var(--text-sm)]">
-              {FOOTER_NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.82)] transition hover:text-[#E4FC56] hover:underline"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+          <nav
+            aria-label="Liens du pied de page"
+            className="grid grid-cols-2 gap-x-6 gap-y-6 text-[length:var(--text-sm)] sm:grid-cols-3 lg:col-span-7"
+          >
+            {/* Colonne 1 */}
+            <ul className="space-y-2">
+              <li>
+                <Link
+                  href="/#a-propos"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  À propos
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/programme"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  Programme
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/billetterie"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  Billetterie
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/j-y-serai"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  J&apos;y serai
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/partenaires"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  Sponsors
+                </Link>
+              </li>
             </ul>
-          </div>
 
-          <div className="space-y-2.5 md:col-span-3">
-            <h3 className="text-[length:var(--text-xs)] font-bold tracking-[0.08em] text-[#E4FC56] uppercase">
-              Infos rapides
-            </h3>
-            <p className="text-[length:var(--text-sm)] text-[rgba(255,255,255,0.8)]">
-              Commandes &amp; réservations gérées exclusivement sur WhatsApp avec billet QR vérifié
-              sur le campus.
-            </p>
-            <p className="text-[length:var(--text-xs)] text-[rgba(255,255,255,0.68)]">
-              Réseaux sociaux : à confirmer avec le BSFE.
-            </p>
-          </div>
+            {/* Colonne 2 */}
+            <ul className="space-y-2">
+              <li>
+                <Link
+                  href="/filieres"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  Établissements
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/galerie"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  Galerie
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/actualites"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  Actualités
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/telechargements"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  Téléchargements
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/infos-pratiques"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  Lieu &amp; accès
+                </Link>
+              </li>
+            </ul>
+
+            {/* Colonne 3 */}
+            <ul className="col-span-2 grid grid-cols-2 gap-x-6 gap-y-2 sm:col-span-1 sm:block sm:space-y-2">
+              <li>
+                <a
+                  href={primaryWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  WhatsApp
+                </a>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  Formulaire de contact
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/legal/mentions"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  Mentions légales
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/legal/confidentialite"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  Confidentialité
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
 
         <div className="mt-8 flex flex-col items-center gap-2.5 border-t border-[rgba(255,255,255,0.12)] pt-6 text-center text-[length:var(--text-xs)] text-[rgba(255,255,255,0.72)] sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:text-left">

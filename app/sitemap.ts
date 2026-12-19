@@ -19,6 +19,8 @@ const INDEXABLE_ROUTES: Array<{
   { path: "/intervenants", changeFrequency: "weekly", priority: 0.6 },
   { path: "/culture", changeFrequency: "weekly", priority: 0.6 },
   { path: "/galerie", changeFrequency: "monthly", priority: 0.4 },
+  { path: "/actualites", changeFrequency: "weekly", priority: 0.6 },
+  { path: "/telechargements", changeFrequency: "weekly", priority: 0.6 },
   { path: "/mes-billets", changeFrequency: "monthly", priority: 0.5 },
   { path: "/legal/mentions", changeFrequency: "yearly", priority: 0.3 },
   { path: "/legal/confidentialite", changeFrequency: "yearly", priority: 0.3 },
