@@ -273,6 +273,27 @@
   animation: jeb-splash-ring 2200ms ease-in-out infinite;
 }
 
+@keyframes jeb-wobble {
+  0%,
+  100% {
+    transform: rotate(-1.4deg) translate3d(0, 0, 0);
+  }
+  25% {
+    transform: rotate(1.5deg) translate3d(0, -2px, 0);
+  }
+  50% {
+    transform: rotate(-1.1deg) translate3d(0, 1px, 0);
+  }
+  75% {
+    transform: rotate(1.3deg) translate3d(0, -1.5px, 0);
+  }
+}
+
+.animate-jeb-wobble {
+  transform-origin: center center;
+  animation: jeb-wobble 3.6s ease-in-out infinite;
+}
+
 .animate-jeb-float-slow {
   animation: jeb-float-slow 8s ease-in-out infinite;
 }
@@ -319,7 +340,8 @@
   .animate-jeb-splash-right,
   .animate-jeb-splash-caption,
   .animate-jeb-splash-bar,
-  .animate-jeb-splash-ring {
+  .animate-jeb-splash-ring,
+  .animate-jeb-wobble {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

@@ -227,7 +227,7 @@ export default async function HomePage() {
               style={{ fontFamily: "var(--font-display)" }}
             >
               Journée des Étudiants{" "}
-              <span className="mt-1.5 inline-block max-w-full rounded-[var(--radius-lg)] bg-[#E4FC56] px-3 py-0.5 text-[clamp(1.4rem,4.6vw,3.35rem)] text-[#121512] shadow-[var(--shadow-sm)] sm:px-4">
+              <span className="animate-jeb-wobble mt-1.5 inline-block max-w-full rounded-[var(--radius-lg)] bg-[#E4FC56] px-3 py-0.5 text-[clamp(1.4rem,4.6vw,3.35rem)] text-[#121512] shadow-[var(--shadow-sm)] sm:px-4">
                 Biotechnologues
               </span>
             </h1>
