@@ -11,7 +11,6 @@ const INDEXABLE_ROUTES: Array<{
   { path: "/programme", changeFrequency: "weekly", priority: 0.8 },
   { path: "/filieres", changeFrequency: "monthly", priority: 0.7 },
   { path: "/partenaires", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/remerciements", changeFrequency: "weekly", priority: 0.7 },
   { path: "/infos-pratiques", changeFrequency: "weekly", priority: 0.7 },
   { path: "/faq", changeFrequency: "weekly", priority: 0.7 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.6 },

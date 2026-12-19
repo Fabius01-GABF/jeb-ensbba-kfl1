@@ -13,6 +13,12 @@ test("P6 : mode événement EN DIRECT, mur /remerciements et protection /api/sca
   );
   expect(remerciementsOverflow).toBe(false);
 
+  // 1b. Hors période JJ (aujourd'hui), aucun badge EN DIRECT n'est affiché publiquement
+  await page.goto("/");
+  await expect(page.getByText("EN DIRECT", { exact: true })).toHaveCount(0);
+  await page.goto("/partenaires");
+  await expect(page.getByRole("link", { name: /Mur de remerciements/i })).toHaveCount(0);
+
   // 2. Mode événement EN DIRECT simulé le 5 fév. 2027 (Jour 1)
   await page.goto("/?previewDate=2027-02-05T10:30:00%2B01:00");
   await expect(page.getByText("EN DIRECT").first()).toBeVisible();

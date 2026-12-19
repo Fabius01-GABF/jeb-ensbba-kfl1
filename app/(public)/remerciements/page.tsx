@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: "Mur de remerciements — JEB 2027",
   description:
     "Merci aux partenaires, sponsors, enseignants, institutions (ENSBBA, BSFE, UNSTIM) et bénévoles de la JEB 2027.",
+  robots: { index: false, follow: false },
   openGraph: {
     title: "Mur de remerciements — JEB 2027",
     description: "Institutions, sponsors et forces vives de la 1ʳᵉ JEB à l'ENSBBA Dassa-Zoumè.",
