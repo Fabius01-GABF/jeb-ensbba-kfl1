@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { getCountdownState, padTwoDigits, type CountdownState } from "@/lib/dates/countdown";
+import { resolveEffectiveNowMs } from "@/lib/dates/live-program";
 
 interface CountdownProps {
   startsAtIso: string;
@@ -17,7 +18,8 @@ export function Countdown({ startsAtIso, endsAtIso }: CountdownProps) {
     const endsAtMs = Date.parse(endsAtIso);
 
     const update = () => {
-      setState(getCountdownState(Date.now(), startsAtMs, endsAtMs));
+      const nowMs = resolveEffectiveNowMs(window.location.search);
+      setState(getCountdownState(nowMs, startsAtMs, endsAtMs));
     };
 
     update();

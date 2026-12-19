@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
 import { Breadcrumb } from "@/components/sections/Breadcrumb";
+import { EventLiveBanner } from "@/components/sections/EventLiveBanner";
 import { ProgramExplorer } from "@/components/sections/ProgramExplorer";
 import { Badge } from "@/components/ui/Badge";
 import { getHomeContent } from "@/lib/data/public-content";
@@ -44,6 +45,14 @@ export default async function ProgrammePage() {
           d&apos;organisation : aucune heure n&apos;est inventée à l&apos;avance.
         </p>
       </div>
+
+      <EventLiveBanner
+        startsAtIso={data.settings.startsAt}
+        endsAtIso={data.settings.endsAt}
+        days={data.days}
+        items={data.programItems}
+        compact
+      />
 
       <ProgramExplorer days={data.days} items={data.programItems} />
     </section>

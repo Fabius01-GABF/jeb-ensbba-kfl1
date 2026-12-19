@@ -1,4 +1,4 @@
-const CACHE_NAME = "jeb2027-jys-v1";
+const CACHE_NAME = "jeb2027-pwa-v2";
 const PRECACHE_URLS = [
   "/j-y-serai",
   "/brand/ensbba-placeholder.svg",
@@ -57,17 +57,33 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname === "/j-y-serai" || request.mode === "navigate") {
+  const isOfflineRoute =
+    url.pathname === "/j-y-serai" ||
+    url.pathname === "/admin/scan" ||
+    url.pathname === "/programme";
+
+  if (isOfflineRoute || request.mode === "navigate") {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          if (res.ok && url.pathname === "/j-y-serai") {
+          // Ne jamais mettre en cache une redirection vers /admin/login
+          if (res.ok && !res.redirected && isOfflineRoute) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put(request, copy));
           }
           return res;
         })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match("/j-y-serai"))),
+        .catch(() =>
+          caches
+            .match(request)
+            .then(
+              (cached) =>
+                cached ||
+                (url.pathname === "/admin/scan"
+                  ? caches.match("/admin/scan")
+                  : caches.match("/j-y-serai")),
+            ),
+        ),
     );
   }
 });

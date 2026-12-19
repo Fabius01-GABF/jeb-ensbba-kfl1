@@ -79,13 +79,13 @@ Aujourd'hui : 18 déc. 2026 · Événement : 5 fév. 2027 → **≈ 7 semaines**
 **Fin :** V1 stable.
 
 ## P6 — Jour J ready (25 janv–4 fév)
-- [ ] **PWA scan** : caméra, validation signature hors-ligne, file de synchro, feedback couleur/son/vibration
-- [ ] Mode « événement » : hero adaptatif, programme maintenant/ensuite, banderole « EN DIRECT »
-- [ ] Gel des contenus 48 h avant ; relecture complète orthographe
-- [ ] Répétition de scan avec 20 faux billets ; formation de 3 agents d'accueil
-- [ ] Sauvegarde/export, plan B papier (liste imprimée), plan B réseau (hotspot)
-- [ ] Page « Mur de remerciements » prête (sponsors)
-**Fin :** check-list jour J signée.
+- [x] **PWA scan** : caméra, validation signature hors-ligne, file de synchro, feedback couleur/son/vibration
+- [x] Mode « événement » : hero adaptatif, programme maintenant/ensuite, banderole « EN DIRECT »
+- [ ] Gel des contenus 48 h avant ; relecture complète orthographe *(procédure et checklist dans `docs/13_GUIDE_AGENTS_JOUR_J.md` à appliquer le 3 fév. 2027)*
+- [ ] Répétition de scan avec 20 faux billets ; formation de 3 agents d'accueil *(script `scripts/generate-scan-rehearsal.ts` générant les 20 billets HMAC prêt ; séance terrain de 30 min avec les 3 agents à exécuter avant le 5 fév.)*
+- [ ] Sauvegarde/export, plan B papier (liste imprimée), plan B réseau (hotspot) *(exports CSV émargement + tee-shirts disponibles en admin ; impression papier et hotspot à préparer à J-1 selon `docs/13_GUIDE_AGENTS_JOUR_J.md`)*
+- [x] Page « Mur de remerciements » prête (sponsors)
+**Fin :** check-list jour J signée (`docs/13_GUIDE_AGENTS_JOUR_J.md`).
 
 ## P7 — Événement (5–6 fév)
 Surveillance (Vercel/Sentry), support WhatsApp, scan, mise à jour du programme en direct, collecte photos.

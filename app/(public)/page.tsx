@@ -29,6 +29,7 @@ import {
 } from "@/components/brand/Motifs";
 import { AnnouncementBar } from "@/components/sections/AnnouncementBar";
 import { Countdown } from "@/components/sections/Countdown";
+import { EventLiveBanner } from "@/components/sections/EventLiveBanner";
 import { JysPreviewTeaser } from "@/components/sections/JysPreviewTeaser";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
@@ -154,8 +155,14 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }}
       />
 
-      {/* 0. Bandeau annonce fermable */}
+      {/* 0. Bandeau annonce fermable + Mode événement EN DIRECT (5–6 fév. 2027) */}
       <AnnouncementBar />
+      <EventLiveBanner
+        startsAtIso={data.settings.startsAt}
+        endsAtIso={data.settings.endsAt}
+        days={data.days}
+        items={data.programItems}
+      />
 
       {/* 1. Hero */}
       <section className="relative overflow-hidden pt-8 pb-10 sm:pt-14 sm:pb-16">

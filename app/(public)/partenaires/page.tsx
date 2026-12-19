@@ -77,6 +77,9 @@ export default async function PartenairesPage() {
             <FileText className="h-4 w-4" aria-hidden="true" />
             Dossier de sponsoring PDF : annoncé prochainement
           </span>
+          <ButtonLink href="/remerciements" variant="ghost" size="md">
+            Mur de remerciements
+          </ButtonLink>
         </div>
       </div>
 

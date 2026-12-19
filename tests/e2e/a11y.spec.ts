@@ -1,7 +1,15 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const A11Y_PAGES = ["/", "/j-y-serai", "/billetterie", "/programme", "/faq", "/contact"];
+const A11Y_PAGES = [
+  "/",
+  "/j-y-serai",
+  "/billetterie",
+  "/programme",
+  "/faq",
+  "/contact",
+  "/remerciements",
+];
 
 test("audit accessibilité WCAG 2.1 AA (axe-core) sans violation critique/sérieuse", async ({
   page,
