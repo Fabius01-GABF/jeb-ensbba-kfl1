@@ -169,8 +169,8 @@ export default async function HomePage() {
         items={data.programItems}
       />
 
-      {/* 1. Hero éditorial épuré style Vonics (reste en arrière-plan pendant le survol des sections suivantes) */}
-      <section className="sticky top-[var(--header-h)] isolate z-0 overflow-x-clip bg-[var(--bg)] pt-8 pb-12 sm:pt-14 sm:pb-20">
+      {/* 1. Hero éditorial épuré style Vonics */}
+      <section className="relative isolate z-0 overflow-x-clip bg-[var(--bg)] pt-8 pb-12 sm:pt-14 sm:pb-20">
         {/* Visuel ENSBBA + dégradé doux uniquement en affichage mobile (avec parallaxe au défilement) */}
         <div
           aria-hidden="true"
@@ -227,8 +227,12 @@ export default async function HomePage() {
               style={{ fontFamily: "var(--font-display)" }}
             >
               Journée des Étudiants{" "}
-              <span className="animate-jeb-wobble mt-2 inline-block max-w-full rounded-[var(--radius-lg)] bg-[#E4FC56] px-3.5 py-0.5 text-[clamp(1.6rem,5.1vw,3.85rem)] text-[#121512] shadow-[var(--shadow-sm)] sm:px-4">
-                Biotechnologues
+              <span className="relative mt-2 inline-block max-w-full px-3.5 py-0.5 text-[clamp(1.6rem,5.1vw,3.85rem)] text-[#121512] sm:px-4">
+                <span
+                  aria-hidden="true"
+                  className="animate-jeb-ac-wave pointer-events-none absolute inset-0 rounded-[var(--radius-lg)] bg-[#E4FC56] shadow-[var(--shadow-sm)]"
+                />
+                <span className="relative z-10">Biotechnologues</span>
               </span>
             </h1>
 
@@ -274,7 +278,7 @@ export default async function HomePage() {
           </div>
 
           <div className="min-w-0 lg:col-span-5">
-            <ScrollParallax offsetY={-24} scaleEnd={0.97}>
+            <ScrollParallax offsetY={-12} scaleEnd={0.99}>
               <div className="animate-jeb-stage-rtl">
                 <HeroBiotechStage filieres={data.filieres} />
               </div>
@@ -283,10 +287,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. Bandeau identité institutionnelle (glisse par-dessus le Hero au défilement) */}
+      {/* 2. Bandeau identité institutionnelle (glisse en douceur sur le Hero) */}
       <section
         aria-label="Organisateurs et devise"
-        className="relative z-10 rounded-t-[24px] border-y border-[var(--border)] bg-[var(--bg-elevated)] py-6 shadow-[0_-18px_44px_-22px_rgba(18,21,18,0.16)] sm:rounded-t-[32px]"
+        className="relative z-10 -mt-3 rounded-t-[20px] border-y border-[var(--border)] bg-[var(--bg-elevated)] py-6 shadow-[0_-10px_28px_-18px_rgba(18,21,18,0.1)] sm:-mt-4 sm:rounded-t-[28px]"
       >
         <div className="container-jeb flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-2.5">

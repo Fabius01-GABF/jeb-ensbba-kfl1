@@ -174,7 +174,7 @@ export function FiliereImpactBars({ expectedParticipants }: { expectedParticipan
     }
 
     const rect = node.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
+    if (rect.top < window.innerHeight + 40) {
       setInView(true);
       return;
     }
@@ -185,12 +185,11 @@ export function FiliereImpactBars({ expectedParticipants }: { expectedParticipan
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setInView(true);
-          } else if (entry.boundingClientRect.top > window.innerHeight) {
-            setInView(false);
+            observer.disconnect();
           }
         }
       },
-      { threshold: 0.18, rootMargin: "0px 0px -40px 0px" },
+      { threshold: 0.02, rootMargin: "0px 0px 60px 0px" },
     );
     observer.observe(node);
 
@@ -231,8 +230,8 @@ export function FiliereImpactBars({ expectedParticipants }: { expectedParticipan
   return (
     <div
       ref={cardRef}
-      className={`rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5 shadow-[var(--shadow-md)] transition-[opacity,transform] duration-[760ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7 ${
-        inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+      className={`rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5 shadow-[var(--shadow-md)] transition-[opacity,transform] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none sm:p-7 ${
+        inView ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -261,17 +260,17 @@ export function FiliereImpactBars({ expectedParticipants }: { expectedParticipan
           return (
             <div
               key={metric.label}
-              style={{ transitionDelay: inView ? `${idx * 90}ms` : "0ms" }}
-              className={`flex flex-col items-center gap-2 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none ${
-                inView ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+              style={{ transitionDelay: inView ? `${idx * 55}ms` : "0ms" }}
+              className={`flex flex-col items-center gap-2 transition-[opacity,transform] duration-[380ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transform-none motion-reduce:transition-none ${
+                inView ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
               }`}
             >
               <div className="relative flex h-44 w-full items-end overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-subtle)] p-1.5 sm:h-52">
                 <div
-                  className="bg-vonics-mint relative flex w-full flex-col justify-between overflow-hidden rounded-[calc(var(--radius-lg)-6px)] px-2 py-2.5 text-[#121512] transition-all duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                  className="bg-vonics-mint relative flex w-full flex-col justify-between overflow-hidden rounded-[calc(var(--radius-lg)-6px)] px-2 py-2.5 text-[#121512] transition-all duration-[560ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
                   style={{
                     height: `${heightPct}%`,
-                    transitionDelay: inView ? `${120 + idx * 110}ms` : "0ms",
+                    transitionDelay: inView ? `${60 + idx * 65}ms` : "0ms",
                   }}
                 >
                   {/* Onde de chargement vert/blanc montante à l'intérieur du tube */}
