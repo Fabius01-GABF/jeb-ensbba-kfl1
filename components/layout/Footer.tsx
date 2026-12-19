@@ -8,7 +8,7 @@ import { buildWhatsAppUrl } from "@/lib/format/whatsapp";
 export function Footer() {
   return (
     <footer
-      className="mt-16 border-t border-[rgba(255,255,255,0.12)] pb-24 md:pb-10"
+      className="mt-16 border-t border-[rgba(255,255,255,0.12)] pb-10"
       style={{ backgroundColor: "var(--bg-inverse)", color: "var(--text-inverse)" }}
     >
       <div className="container-jeb py-12">

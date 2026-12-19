@@ -267,3 +267,135 @@ export function HeroBiotechIllustration() {
     </div>
   );
 }
+
+/**
+ * Motifs biotechnologiques subtils en arrière-plan sur l'ensemble du site
+ * (double hélice ADN, cycles moléculaires hexagonaux, cellules, verrerie de labo).
+ */
+export function BiotechBackgroundMotifs() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none"
+    >
+      <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern
+            id="jeb-biotech-bg-pattern"
+            width="280"
+            height="280"
+            patternUnits="userSpaceOnUse"
+          >
+            {/* Double hélice ADN */}
+            <path
+              d="M36 22C36 46 68 46 68 70C68 94 36 94 36 118C36 142 68 142 68 166"
+              fill="none"
+              stroke="var(--jeb-blue-700)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              opacity="0.11"
+            />
+            <path
+              d="M68 22C68 46 36 46 36 70C36 94 68 94 68 118C68 142 36 142 36 166"
+              fill="none"
+              stroke="var(--jeb-green-700)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              opacity="0.1"
+            />
+            <line
+              x1="42"
+              y1="46"
+              x2="62"
+              y2="46"
+              stroke="var(--jeb-blue-700)"
+              strokeWidth="1.2"
+              strokeDasharray="2 3"
+              opacity="0.1"
+            />
+            <line
+              x1="42"
+              y1="94"
+              x2="62"
+              y2="94"
+              stroke="var(--jeb-blue-700)"
+              strokeWidth="1.2"
+              strokeDasharray="2 3"
+              opacity="0.1"
+            />
+            <line
+              x1="42"
+              y1="142"
+              x2="62"
+              y2="142"
+              stroke="var(--jeb-blue-700)"
+              strokeWidth="1.2"
+              strokeDasharray="2 3"
+              opacity="0.1"
+            />
+
+            {/* Cycles moléculaires hexagonaux */}
+            <polygon
+              points="190,34 214,48 214,76 190,90 166,76 166,48"
+              fill="none"
+              stroke="var(--jeb-blue-700)"
+              strokeWidth="1.4"
+              opacity="0.1"
+            />
+            <polygon
+              points="214,76 238,90 238,118 214,132 190,118 190,90"
+              fill="none"
+              stroke="var(--jeb-green-700)"
+              strokeWidth="1.4"
+              opacity="0.09"
+            />
+            <circle cx="190" cy="34" r="3" fill="var(--jeb-amber-400)" opacity="0.22" />
+            <circle cx="238" cy="118" r="3" fill="var(--jeb-blue-700)" opacity="0.18" />
+
+            {/* Cellule / boîte de Petri */}
+            <circle
+              cx="96"
+              cy="224"
+              r="28"
+              fill="none"
+              stroke="var(--jeb-green-700)"
+              strokeWidth="1.4"
+              opacity="0.1"
+            />
+            <circle
+              cx="96"
+              cy="224"
+              r="11"
+              fill="none"
+              stroke="var(--jeb-blue-700)"
+              strokeWidth="1.2"
+              opacity="0.1"
+            />
+            <circle cx="108" cy="214" r="3.5" fill="var(--jeb-green-500)" opacity="0.14" />
+
+            {/* Erlenmeyer / fiole de laboratoire stylisée */}
+            <path
+              d="M214 186H230M218 186V202L204 234C202 238 205 242 210 242H234C239 242 242 238 240 234L226 202V186"
+              fill="none"
+              stroke="var(--jeb-blue-700)"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.11"
+            />
+            <line
+              x1="210"
+              y1="226"
+              x2="234"
+              y2="226"
+              stroke="var(--jeb-amber-400)"
+              strokeWidth="1.4"
+              opacity="0.16"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#jeb-biotech-bg-pattern)" />
+      </svg>
+    </div>
+  );
+}

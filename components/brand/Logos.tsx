@@ -8,9 +8,9 @@ interface LogoProps {
 /**
  * Logo principal JEB 2027 (provisoire vectoriel basé sur la charte ADN/vagues).
  */
-export function JebLogo({ className = "h-9 w-auto" }: LogoProps) {
+export function JebLogo({ className = "h-8 w-auto min-[360px]:h-9" }: LogoProps) {
   return (
-    <span className="inline-flex items-center gap-2.5">
+    <span className="inline-flex min-w-0 items-center gap-2 min-[360px]:gap-2.5">
       <svg
         viewBox="0 0 40 40"
         fill="none"
@@ -34,14 +34,16 @@ export function JebLogo({ className = "h-9 w-auto" }: LogoProps) {
         <line x1="16" y1="13" x2="24" y2="13" stroke="var(--jeb-white)" strokeWidth="1.75" />
         <line x1="16" y1="27" x2="24" y2="27" stroke="var(--jeb-white)" strokeWidth="1.75" />
       </svg>
-      <span className="flex flex-col leading-none">
+      <span className="flex min-w-0 flex-col leading-none">
         <span
-          className="font-bold tracking-tight"
-          style={{ fontFamily: "var(--font-display)", fontSize: "1.125rem" }}
+          className="text-[1rem] font-bold tracking-tight min-[360px]:text-[1.125rem]"
+          style={{ fontFamily: "var(--font-display)" }}
         >
           JEB <span style={{ color: "var(--jeb-red-600)" }}>2027</span>
         </span>
-        <span className="text-[11px] font-medium opacity-75">ENSBBA · Dassa-Zoumè</span>
+        <span className="truncate text-[10px] font-medium opacity-75 min-[360px]:text-[11px]">
+          ENSBBA · Dassa-Zoumè
+        </span>
       </span>
     </span>
   );

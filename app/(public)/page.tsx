@@ -181,21 +181,17 @@ export default async function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[rgba(243,246,252,0.88)] via-[rgba(243,246,252,0.72)] to-[rgba(243,246,252,0.32)]"
         />
-        <DnaHelixDecor className="pointer-events-none absolute top-6 -right-4 hidden h-80 text-[var(--primary)] lg:block" />
-        <div className="container-jeb grid items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-7">
+        <DnaHelixDecor className="pointer-events-none absolute top-6 right-0 hidden h-80 text-[var(--primary)] lg:block" />
+        <div className="container-jeb grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="min-w-0 space-y-5 lg:col-span-7">
             <Badge variant="neutral">1ʳᵉ ÉDITION · 5 &amp; 6 FÉVRIER 2027</Badge>
 
             <h1
-              className="font-extrabold tracking-tight text-[var(--text)]"
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "var(--text-hero)",
-                lineHeight: 1.02,
-              }}
+              className="text-[clamp(1.75rem,4.8vw,4rem)] leading-[1.06] font-extrabold tracking-tight text-[var(--text)]"
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Journée des Étudiants{" "}
-              <span className="font-display-flyer mt-1 rounded-[var(--radius-md)] bg-[var(--jeb-red-600)] px-3.5 py-1 text-[var(--jeb-white)] uppercase shadow-[var(--shadow-sm)]">
+              <span className="font-display-flyer mt-1.5 max-w-full rounded-[var(--radius-md)] bg-[var(--jeb-red-600)] px-2.5 py-1 text-[clamp(1.2rem,5.1vw,3.35rem)] text-[var(--jeb-white)] uppercase shadow-[var(--shadow-sm)] sm:px-3.5">
                 Biotechnologues
               </span>
             </h1>
@@ -237,7 +233,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <HeroBiotechIllustration />
           </div>
         </div>
@@ -491,7 +487,7 @@ export default async function HomePage() {
         className="relative overflow-hidden py-16 text-[var(--text-inverse)] sm:py-24"
         style={{ backgroundColor: "var(--bg-inverse)" }}
       >
-        <HexGridDecor className="pointer-events-none absolute top-10 -left-8 hidden h-48 text-[var(--jeb-amber-400)] md:block" />
+        <HexGridDecor className="pointer-events-none absolute top-10 left-0 hidden h-48 text-[var(--jeb-amber-400)] md:block" />
         <div className="container-jeb space-y-10">
           <Reveal>
             <SectionHeader

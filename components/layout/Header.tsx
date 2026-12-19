@@ -42,8 +42,8 @@ export function Header() {
           : "border-transparent bg-[rgba(243,246,252,0.8)] backdrop-blur-sm"
       }`}
     >
-      <div className="container-jeb flex h-full items-center justify-between gap-3">
-        <Link href="/" className="shrink-0 rounded-[var(--radius-sm)] py-1">
+      <div className="container-jeb flex h-full items-center justify-between gap-2 min-[360px]:gap-3">
+        <Link href="/" className="min-w-0 shrink rounded-[var(--radius-sm)] py-1">
           <JebLogo />
           <span className="sr-only"> — Retour à l&apos;accueil</span>
         </Link>
@@ -68,7 +68,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 min-[360px]:gap-2">
           <div className="hidden md:block">
             <ButtonLink
               href="/j-y-serai"
@@ -83,7 +83,7 @@ export function Header() {
             href="/billetterie"
             variant="primary"
             size="md"
-            className="!min-h-[44px] !px-3.5 text-xs sm:!px-4 sm:text-[length:var(--text-sm)]"
+            className="!min-h-[44px] !px-2.5 text-xs whitespace-nowrap min-[360px]:!px-3.5 sm:!px-4 sm:text-[length:var(--text-sm)]"
           >
             Billetterie
           </ButtonLink>
