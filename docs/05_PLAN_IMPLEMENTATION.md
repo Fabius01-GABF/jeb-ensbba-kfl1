@@ -30,11 +30,11 @@ Aujourd'hui : 18 déc. 2026 · Événement : 5 fév. 2027 → **≈ 7 semaines**
 ## P1 — Lancement J'y serai (21–25 déc) ⭐
 - [x] Composants UI : Button, Badge, Card, SectionHeader, Countdown, Tabs, Accordion
 - [x] **Accueil complet** (sections 0→11 de `03_SITE_FLOW.md`) avec contenu de `08_CONTENU_EDITORIAL.md`
-- [ ] **Générateur J'y serai** (cf. `06_SPEC_JY_SERAI.md`) : upload, EXIF, cadrage, 4 gabarits, 2 formats, export PNG, partage
-- [ ] Compteur anonyme `/api/jys/count` + affichage « X affiches créées »
+- [x] **Générateur J'y serai** (cf. `06_SPEC_JY_SERAI.md`) : upload, EXIF, cadrage, 4 gabarits, 2 formats, export PNG, partage
+- [x] Compteur anonyme `/api/jys/count` + affichage « X affiches créées »
 - [x] OG image dynamique + métadonnées + favicon
 - [ ] Analytics sans cookie
-- [ ] Tests : cadrage, rendu texte long (noms longs), HEIC, orientation EXIF
+- [x] Tests : cadrage, rendu texte long (noms longs), HEIC, orientation EXIF
 - [ ] **Mise en ligne publique + annonce** (statut WhatsApp du BSFE)
 **Fin :** une personne peut créer et partager son affiche en < 60 s sur un Android d'entrée de gamme.
 
