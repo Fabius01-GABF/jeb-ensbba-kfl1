@@ -221,6 +221,13 @@ begin
   return found;
 end $$;
 
+create or replace function release_stock(p_variant uuid, p_qty int) returns boolean language plpgsql as $$
+begin
+  update product_variants set reserved = greatest(0, reserved - p_qty)
+   where id = p_variant;
+  return found;
+end $$;
+
 -- ===== RLS =====
 alter table settings enable row level security;
 alter table event_days enable row level security;

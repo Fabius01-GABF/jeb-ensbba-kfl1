@@ -67,16 +67,24 @@ test("précommande Billetterie WhatsApp + protection /admin", async ({ page, req
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/admin\/login/);
 
-  // Précommande WhatsApp
+  // Parcours catalogue -> panier -> confirmation WhatsApp (P3)
   await page.goto("/billetterie");
+  await page
+    .getByRole("button", { name: /Ajouter au panier/i })
+    .first()
+    .click();
+  await expect(page.getByTestId("floating-cart-count")).toContainText("1 article");
+
+  await page.getByRole("link", { name: /Voir mon panier/i }).click();
+  await expect(page).toHaveURL(/\/billetterie\/panier/);
+
   await page.getByLabel(/Nom complet/i).fill("Aïcha Bello");
   await page.getByLabel(/Téléphone WhatsApp/i).fill("+2290192853450");
-  await page.getByLabel("Augmenter la quantité").click();
   await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: /Enregistrer & passer sur WhatsApp/i }).click();
+  await page.getByRole("button", { name: /Valider la commande/i }).click();
 
-  await expect(page.getByText(/Commande JEB-27-.*enregistrée/i)).toBeVisible();
-  const waLink = page.getByRole("link", { name: /Finaliser sur WhatsApp/i });
+  await expect(page).toHaveURL(/\/billetterie\/paiement\/JEB-27-/);
+  const waLink = page.getByRole("link", { name: /Envoyer sur WhatsApp/i });
   const href = await waLink.getAttribute("href");
   expect(href).toContain("https://wa.me/2290192853450");
   expect(href).toContain("JEB-27-");

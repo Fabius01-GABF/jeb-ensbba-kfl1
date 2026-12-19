@@ -48,14 +48,14 @@ Aujourd'hui : 18 déc. 2026 · Événement : 5 fév. 2027 → **≈ 7 semaines**
 **Fin :** on peut déjà encaisser manuellement et tracer chaque commande.
 
 ## P3 — Billetterie en ligne (2–10 janv)
-- [ ] Catalogue produits depuis DB, variantes/tailles, badges de stock
-- [ ] Panier (état persistant local), validations, totaux (tests unitaires)
-- [ ] `POST /api/orders` transactionnel : réservation de stock, idempotence, expiration 24 h
-- [ ] Abstraction `PaymentProvider` ; implémentations `manual` + (`fedapay` ou `kkiapay`)
-- [ ] `payments/init` + `payments/webhook` (signature, idempotence, montants)
-- [ ] Page paiement + polling statut + gestion échec/annulation
-- [ ] Cron de réconciliation + expiration des commandes
-- [ ] Tests : concurrence de stock, double webhook, montant altéré
+- [x] Catalogue produits depuis DB, variantes/tailles, badges de stock
+- [x] Panier (état persistant local), validations, totaux (tests unitaires)
+- [x] `POST /api/orders` transactionnel : réservation de stock, idempotence, expiration 24 h
+- [x] Abstraction `PaymentProvider` ; implémentations `manual` *(confirmé 100 % WhatsApp sans paiement direct sur le site)*
+- [x] `payments/init` + `payments/webhook` (signature, idempotence, montants)
+- [x] Page paiement + polling statut + gestion échec/annulation
+- [x] Cron de réconciliation + expiration des commandes
+- [x] Tests : concurrence de stock, double webhook, montant altéré
 **Fin :** achat de bout en bout en environnement sandbox du fournisseur.
 
 ## P4 — Billets & admin (11–17 janv)

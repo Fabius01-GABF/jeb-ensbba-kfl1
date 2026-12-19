@@ -71,20 +71,22 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <ButtonLink
-            href="/j-y-serai"
-            variant="secondary"
-            size="md"
-            className="hidden !min-h-[44px] !px-4 sm:inline-flex"
-          >
-            J&apos;y serai
-          </ButtonLink>
+        <div className="flex shrink-0 items-center gap-2">
+          <div className="hidden md:block">
+            <ButtonLink
+              href="/j-y-serai"
+              variant="secondary"
+              size="md"
+              className="!min-h-[44px] !px-4"
+            >
+              J&apos;y serai
+            </ButtonLink>
+          </div>
           <ButtonLink
             href="/billetterie"
             variant="primary"
             size="md"
-            className="!min-h-[44px] !px-4"
+            className="!min-h-[44px] !px-3.5 text-xs sm:!px-4 sm:text-[var(--text-sm)]"
           >
             Billetterie
           </ButtonLink>
@@ -94,7 +96,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] lg:hidden"
+            className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] lg:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
