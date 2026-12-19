@@ -175,11 +175,11 @@ export default async function HomePage() {
           priority
           sizes="100vw"
           aria-hidden="true"
-          className="-z-20 object-cover object-center opacity-35"
+          className="-z-20 object-cover object-center opacity-90"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-[rgba(243,246,252,0.92)] via-[rgba(243,246,252,0.82)] to-[rgba(227,234,251,0.72)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[rgba(243,246,252,0.88)] via-[rgba(243,246,252,0.72)] to-[rgba(243,246,252,0.32)]"
         />
         <DnaHelixDecor className="pointer-events-none absolute top-6 -right-4 hidden h-80 text-[var(--primary)] lg:block" />
         <div className="container-jeb grid items-center gap-10 lg:grid-cols-12">
