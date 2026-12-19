@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
+import Image from "next/image";
 import { FileText, MessageCircle } from "lucide-react";
 import { PartnerForm } from "@/components/forms/PartnerForm";
 import { Breadcrumb } from "@/components/sections/Breadcrumb";
@@ -111,7 +112,24 @@ export default async function PartenairesPage() {
           <PartnerForm />
         </div>
 
-        <div className="space-y-4 lg:col-span-5">
+        <div className="space-y-6 lg:col-span-5">
+          <div className="space-y-3">
+            <h2 className="text-[length:var(--text-2xl)] font-extrabold">
+              Affichette officielle Sponsors
+            </h2>
+            <Card className="overflow-hidden p-3">
+              <div className="relative aspect-[9/10] w-full overflow-hidden rounded-[var(--radius-md)] bg-[#FFFFFF]">
+                <Image
+                  src="/images/flyer-sponsors-jeb.jpg"
+                  alt="Affiche officielle Appel aux Sponsors & Partenaires JEB 2027"
+                  fill
+                  sizes="(max-width: 1024px) 92vw, 420px"
+                  className="object-contain"
+                />
+              </div>
+            </Card>
+          </div>
+
           <h2 className="text-[length:var(--text-2xl)] font-extrabold">Partenaires confirmés</h2>
           <Card className="border-dashed">
             {data.partners.length > 0 ? (

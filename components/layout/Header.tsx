@@ -36,14 +36,14 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 h-[var(--header-h)] border-b transition-[box-shadow,background-color,border-color] duration-[var(--dur-fast)] ${
+      className={`animate-jeb-header-in sticky top-0 z-40 h-[var(--header-h)] border-b transition-[box-shadow,background-color,border-color] duration-[var(--dur-fast)] ${
         scrolled
           ? "border-[var(--border)] bg-[rgba(246,247,244,0.92)] shadow-[var(--shadow-sm)] backdrop-blur-md"
           : "border-[rgba(226,229,220,0.55)] bg-[rgba(246,247,244,0.82)] backdrop-blur-md"
       }`}
     >
       <div className="container-jeb flex h-full items-center justify-between gap-2 min-[360px]:gap-3">
-        <Link href="/" className="min-w-0 shrink rounded-[var(--radius-sm)] py-1">
+        <Link href="/" className="min-w-0 shrink overflow-hidden rounded-[var(--radius-sm)] py-1">
           <JebLogo />
           <span className="sr-only"> — Retour à l&apos;accueil</span>
         </Link>

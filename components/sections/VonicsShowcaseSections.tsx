@@ -234,7 +234,7 @@ export function FiliereImpactBars({ expectedParticipants }: { expectedParticipan
                   </span>
                 </div>
               </div>
-              <span className="text-center text-[11px] font-semibold text-[var(--text-muted)] sm:text-xs">
+              <span className="max-w-full truncate px-0.5 text-center text-[10px] font-semibold text-[var(--text-muted)] sm:text-xs">
                 {metric.label}
               </span>
             </div>
@@ -302,14 +302,14 @@ export function JySeraiModelAccordion() {
   ];
 
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 space-y-3">
       {steps.map((step, idx) => {
         const isOpen = openStep === idx;
 
         return (
           <div
             key={step.num}
-            className={`overflow-hidden rounded-[var(--radius-xl)] border transition-all duration-[var(--dur)] ${
+            className={`min-w-0 overflow-hidden rounded-[var(--radius-xl)] border transition-all duration-[var(--dur)] ${
               isOpen
                 ? "bg-vonics-mint-soft border-[var(--secondary)] shadow-[var(--shadow-md)]"
                 : "border-[var(--border)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)]"
@@ -319,9 +319,9 @@ export function JySeraiModelAccordion() {
               type="button"
               onClick={() => setOpenStep(idx)}
               aria-expanded={isOpen}
-              className="flex w-full cursor-pointer items-center justify-between gap-3 px-5 py-4 text-left sm:px-6 sm:py-5"
+              className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left sm:px-6 sm:py-5"
             >
-              <div className="flex min-w-0 items-center gap-3">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
                 <span
                   className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${
                     isOpen ? "bg-[#E4FC56] text-[#121512]" : "bg-[var(--bg-subtle)] text-[#121512]"
@@ -329,9 +329,9 @@ export function JySeraiModelAccordion() {
                 >
                   {step.num}
                 </span>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p
-                    className="truncate text-[length:var(--text-base)] font-bold text-[#121512] sm:text-[length:var(--text-lg)]"
+                    className="text-[length:var(--text-base)] leading-snug font-bold text-[#121512] sm:text-[length:var(--text-lg)]"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     {step.title}
@@ -351,7 +351,7 @@ export function JySeraiModelAccordion() {
             </button>
 
             {isOpen && (
-              <div className="space-y-4 px-5 pb-5 sm:px-6 sm:pb-6">
+              <div className="min-w-0 space-y-4 px-4 pb-5 sm:px-6 sm:pb-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] bg-[#E4FC56] px-3 py-1 text-[11px] font-extrabold text-[#121512]">
                     <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -364,15 +364,20 @@ export function JySeraiModelAccordion() {
                 </p>
 
                 {step.showDNAVisual && (
-                  <div className="max-w-sm transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.015]">
+                  <div className="w-full max-w-sm transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.015]">
                     <HeroBiotechIllustration />
                   </div>
                 )}
 
                 <div>
-                  <ButtonLink href={step.ctaHref} variant="primary" size="md">
+                  <ButtonLink
+                    href={step.ctaHref}
+                    variant="primary"
+                    size="md"
+                    className="max-w-full"
+                  >
                     {step.ctaLabel}
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </ButtonLink>
                 </div>
               </div>

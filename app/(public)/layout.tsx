@@ -11,6 +11,11 @@ export default function PublicLayout({
 }>) {
   return (
     <div className="relative isolate flex min-h-dvh flex-col overflow-x-clip">
+      {/* Animation d'entrée non bloquante au chargement du site */}
+      <div
+        aria-hidden="true"
+        className="animate-jeb-entry-sweep pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-gradient-to-r from-[#157A42] via-[#22B463] to-[#E4FC56]"
+      />
       <BiotechBackgroundMotifs />
       <SkipLink />
       <Header />

@@ -14,7 +14,7 @@ export function JebLogo({
   inverse = false,
 }: LogoProps) {
   return (
-    <span className="inline-flex min-w-0 items-center gap-2.5">
+    <span className="flex max-w-full min-w-0 items-center gap-2 min-[360px]:gap-2.5">
       <svg
         viewBox="0 0 40 40"
         fill="none"
@@ -45,7 +45,7 @@ export function JebLogo({
       </svg>
       <span className="flex min-w-0 flex-col leading-none">
         <span
-          className={`text-[1rem] font-bold tracking-[-0.03em] min-[360px]:text-[1.125rem] ${
+          className={`truncate text-[0.95rem] font-bold tracking-[-0.03em] min-[360px]:text-[1.125rem] ${
             inverse ? "text-[#FFFFFF]" : "text-[var(--text)]"
           }`}
           style={{ fontFamily: "var(--font-display)" }}

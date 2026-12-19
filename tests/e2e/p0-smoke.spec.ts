@@ -22,7 +22,7 @@ test("page d'accueil et styleguide sans débordement horizontal à 360px", async
     const offenders = await page.evaluate((vw) => {
       const bad: string[] = [];
       for (const el of document.querySelectorAll(
-        "header *, #main-content section:first-of-type *",
+        "header *, #main-content section:first-of-type *, #j-y-serai *",
       )) {
         const s = getComputedStyle(el);
         if (s.position === "fixed" || s.display === "none") continue;

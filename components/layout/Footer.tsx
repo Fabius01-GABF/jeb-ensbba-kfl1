@@ -21,7 +21,8 @@ export function Footer() {
       <svg
         aria-hidden="true"
         viewBox="0 0 900 420"
-        className="pointer-events-none absolute top-0 left-1/2 h-[420px] w-[900px] -translate-x-1/2 opacity-35"
+        preserveAspectRatio="xMidYMin slice"
+        className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-[420px] w-full max-w-[900px] opacity-35"
         fill="none"
       >
         <circle cx="450" cy="110" r="190" stroke="#22B463" strokeOpacity="0.28" strokeWidth="1" />
