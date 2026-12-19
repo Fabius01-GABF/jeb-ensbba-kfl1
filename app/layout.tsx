@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import { Bricolage_Grotesque, Caveat, Plus_Jakarta_Sans } from "next/font/google";
+import { SITE_CONFIG } from "@/lib/site";
+import "./globals.css";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin", "latin-ext"],
+  weight: ["700", "800"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin", "latin-ext"],
+  weight: ["600"],
+  variable: "--font-caveat",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://jeb2027.vercel.app"),
+  title: {
+    default: `${SITE_CONFIG.name} — ${SITE_CONFIG.fullName} | ENSBBA Dassa-Zoumè`,
+    template: `%s | ${SITE_CONFIG.name}`,
+  },
+  description:
+    "1ʳᵉ édition les 5 & 6 février 2027 à l'ENSBBA Dassa-Zoumè. Pass, tee-shirt officiel, programme, filières. Crée ton affiche J'y serai.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="fr" className={`${bricolage.variable} ${plusJakarta.variable} ${caveat.variable}`}>
+      <body>{children}</body>
+    </html>
+  );
+}
