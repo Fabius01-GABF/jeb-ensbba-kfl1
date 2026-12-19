@@ -31,6 +31,7 @@ import { AnnouncementBar } from "@/components/sections/AnnouncementBar";
 import { Countdown } from "@/components/sections/Countdown";
 import { EventLiveBanner } from "@/components/sections/EventLiveBanner";
 import { JysPreviewTeaser } from "@/components/sections/JysPreviewTeaser";
+import { TshirtPreviewCard } from "@/components/tickets/TshirtPreviewCard";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
@@ -542,6 +543,8 @@ export default async function HomePage() {
               );
             })}
           </div>
+
+          <TshirtPreviewCard variant="showcase" dark />
 
           <div className="rounded-[var(--radius-lg)] border border-[rgba(255,255,255,0.16)] bg-[rgba(255,255,255,0.06)] p-6">
             <h3 className="text-[length:var(--text-lg)] font-bold text-[var(--jeb-amber-400)]">

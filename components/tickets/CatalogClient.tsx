@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Check, MessageCircle, Minus, Plus, Shirt, ShoppingBag, ShoppingCart } from "lucide-react";
+import { Check, MessageCircle, Minus, Plus, ShoppingBag, ShoppingCart } from "lucide-react";
+import { TshirtPreviewCard } from "@/components/tickets/TshirtPreviewCard";
 import { Badge } from "@/components/ui/Badge";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -98,10 +99,7 @@ export function CatalogClient({ products }: CatalogClientProps) {
                 </div>
 
                 {hasSizes && (
-                  <div className="flex items-center gap-2 rounded-[var(--radius-md)] border border-dashed border-[var(--border)] bg-[var(--jeb-ice-50)] px-3 py-2 text-xs text-[var(--text-muted)]">
-                    <Shirt className="h-4 w-4 shrink-0 text-[var(--primary)]" aria-hidden="true" />
-                    <span>Visuel tee-shirt : en cours de validation (non contractuel)</span>
-                  </div>
+                  <TshirtPreviewCard variant="compact" defaultView={isPack ? "face" : "dos"} />
                 )}
 
                 <h2 className="text-[length:var(--text-xl)] font-bold">{product.name}</h2>
@@ -232,6 +230,9 @@ export function CatalogClient({ products }: CatalogClientProps) {
           );
         })}
       </div>
+
+      {/* Vitrine interactive Face / Dos / Studio du tee-shirt officiel */}
+      <TshirtPreviewCard variant="showcase" />
 
       {/* Bandeau Du clic au billet */}
       <Card className="bg-[var(--bg-elevated)]">
