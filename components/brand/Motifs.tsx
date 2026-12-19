@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 interface WaveDividerProps {
   fill?: string;
@@ -107,163 +108,20 @@ export function HexGridDecor({ className = "" }: { className?: string }) {
 }
 
 /**
- * Illustration vectorielle légère pour le Hero (remplace une photo lourde).
+ * Carte visuelle 3D JEB 2027 pour le Hero : hélice d'ADN et les 5 filières.
  */
 export function HeroBiotechIllustration() {
   return (
-    <div className="relative mx-auto w-full max-w-md">
-      <svg
-        viewBox="0 0 420 360"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-label="Illustration scientifique JEB 2027 : hélice d'ADN, cellules et cinq filières"
-        className="h-auto w-full drop-shadow-[0_18px_36px_rgba(11,27,92,0.14)]"
-      >
-        {/* Carte fond */}
-        <rect
-          x="16"
-          y="16"
-          width="388"
-          height="328"
-          rx="32"
-          fill="#FFFFFF"
-          stroke="#D9DFF0"
-          strokeWidth="2"
-        />
-        {/* Vague bleue façon flyer */}
-        <path
-          d="M18 228C98 192 178 264 258 228C318 200 368 214 402 232V312C402 328.569 388.569 342 372 342H48C31.4315 342 18 328.569 18 312V228Z"
-          fill="#1B3FB8"
-        />
-        <path
-          d="M18 262C112 232 192 288 286 254C334 236 374 246 402 260V312C402 328.569 388.569 342 372 342H48C31.4315 342 18 328.569 18 312V262Z"
-          fill="#0B1B5C"
-        />
-
-        {/* Hélice ADN centrale */}
-        <path
-          d="M135 56C135 96 205 96 205 136C205 176 135 176 135 216C135 256 205 256 205 296"
-          stroke="#1B3FB8"
-          strokeWidth="7"
-          strokeLinecap="round"
-        />
-        <path
-          d="M205 56C205 96 135 96 135 136C135 176 205 176 205 216C205 256 135 256 135 296"
-          stroke="#1F7A3A"
-          strokeWidth="7"
-          strokeLinecap="round"
-        />
-        {[76, 116, 156, 196, 236, 276].map((y) => (
-          <line
-            key={y}
-            x1="146"
-            y1={y}
-            x2="194"
-            y2={y}
-            stroke="#AEB5CE"
-            strokeWidth="3.5"
-            strokeLinecap="round"
-          />
-        ))}
-
-        {/* Badges 5 filières */}
-        <g>
-          <circle cx="298" cy="86" r="24" fill="#D42B2B" />
-          <text
-            x="298"
-            y="91"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            fontSize="13"
-            fontWeight="800"
-            fontFamily="sans-serif"
-          >
-            BM
-          </text>
-        </g>
-        <g>
-          <circle cx="348" cy="134" r="22" fill="#7B3FE4" />
-          <text
-            x="348"
-            y="139"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            fontSize="12"
-            fontWeight="800"
-            fontFamily="sans-serif"
-          >
-            BP
-          </text>
-        </g>
-        <g>
-          <circle cx="272" cy="152" r="22" fill="#1B3FB8" />
-          <text
-            x="272"
-            y="157"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            fontSize="11"
-            fontWeight="800"
-            fontFamily="sans-serif"
-          >
-            GBA
-          </text>
-        </g>
-        <g>
-          <circle cx="326" cy="196" r="22" fill="#E07B12" />
-          <text
-            x="326"
-            y="201"
-            textAnchor="middle"
-            fill="#0E1330"
-            fontSize="11"
-            fontWeight="800"
-            fontFamily="sans-serif"
-          >
-            GBB
-          </text>
-        </g>
-        <g>
-          <circle cx="72" cy="112" r="24" fill="#1F7A3A" />
-          <text
-            x="72"
-            y="117"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            fontSize="13"
-            fontWeight="800"
-            fontFamily="sans-serif"
-          >
-            DN
-          </text>
-        </g>
-
-        {/* Cartouche bas */}
-        <rect x="44" y="284" width="176" height="36" rx="18" fill="#F5B83D" />
-        <text
-          x="132"
-          y="307"
-          textAnchor="middle"
-          fill="#0E1330"
-          fontSize="13"
-          fontWeight="800"
-          fontFamily="sans-serif"
-        >
-          5–6 FÉVRIER 2027
-        </text>
-        <text
-          x="304"
-          y="307"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontSize="13"
-          fontWeight="700"
-          fontFamily="sans-serif"
-        >
-          ENSBBA · DASSA
-        </text>
-      </svg>
+    <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-[var(--radius-xl)] border border-[rgba(255,255,255,0.22)] bg-[var(--jeb-white)] shadow-[var(--shadow-lg)]">
+      <Image
+        src="/images/hero-biotech-card.jpg"
+        alt="Illustration 3D JEB 2027 : hélice d'ADN, filières BM, BP, GBA, GBB, DN et dates 5–6 février 2027 à l'ENSBBA Dassa-Zoumè"
+        width={940}
+        height={785}
+        priority
+        sizes="(max-width: 1024px) 92vw, 448px"
+        className="block h-auto w-full"
+      />
     </div>
   );
 }

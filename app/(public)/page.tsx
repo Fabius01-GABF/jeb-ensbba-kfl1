@@ -22,7 +22,12 @@ import {
   Utensils,
 } from "lucide-react";
 import { InstitutionalLogoPlaceholder } from "@/components/brand/Logos";
-import { DnaHelixDecor, HexGridDecor, WaveDivider } from "@/components/brand/Motifs";
+import {
+  DnaHelixDecor,
+  HeroBiotechIllustration,
+  HexGridDecor,
+  WaveDivider,
+} from "@/components/brand/Motifs";
 import { AnnouncementBar } from "@/components/sections/AnnouncementBar";
 import { Countdown } from "@/components/sections/Countdown";
 import { EventLiveBanner } from "@/components/sections/EventLiveBanner";
@@ -178,7 +183,7 @@ export default async function HomePage() {
         />
         <DnaHelixDecor className="pointer-events-none absolute top-6 right-0 hidden h-80 text-[var(--jeb-white)] opacity-25 lg:block" />
         <div className="container-jeb grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="min-w-0 space-y-5 lg:col-span-8">
+          <div className="min-w-0 space-y-5 lg:col-span-7">
             <Badge variant="amber">1ʳᵉ ÉDITION · 5 &amp; 6 FÉVRIER 2027</Badge>
 
             <h1
@@ -235,6 +240,10 @@ export default async function HomePage() {
                 Créer mon affiche
               </ButtonLink>
             </div>
+          </div>
+
+          <div className="min-w-0 lg:col-span-5">
+            <HeroBiotechIllustration />
           </div>
         </div>
       </section>
