@@ -1,0 +1,175 @@
+{
+  "_note": "Valeurs marquées TBC = à confirmer par le BSFE. Ne jamais afficher un TBC comme une info officielle : afficher « Annoncé prochainement ».",
+  "settings": {
+    "event_name": "Journée des Étudiants Biotechnologues",
+    "event_short": "JEB",
+    "edition": "1ère édition",
+    "theme": "Sciences au service de l'Homme",
+    "tagline": "Ensemble pour la science et l'excellence",
+    "starts_at": "2027-02-05T09:00:00+01:00",
+    "ends_at": "2027-02-06T18:00:00+01:00",
+    "timezone": "Africa/Porto-Novo",
+    "venue": "ENSBBA — Centre universitaire de Dassa-Zoumè",
+    "organizer": "BSFE ENSBBA",
+    "institution": "UNSTIM",
+    "expected_participants": 700,
+    "whatsapp_primary": "+2290192853450",
+    "whatsapp_secondary": "+2290144763727",
+    "ticket_order_deadline": null,
+    "tshirt_order_deadline": null
+  },
+  "event_days": [
+    {
+      "slug": "pre-jeb",
+      "label": "Pré-JEB — Tournoi de football",
+      "date": null,
+      "kind": "pre",
+      "sort": 0
+    },
+    {
+      "slug": "vendredi",
+      "label": "Vendredi 5 février — Journée scientifique",
+      "date": "2027-02-05",
+      "kind": "science",
+      "sort": 1
+    },
+    {
+      "slug": "samedi",
+      "label": "Samedi 6 février — Cohésion & détente",
+      "date": "2027-02-06",
+      "kind": "cohesion",
+      "sort": 2
+    }
+  ],
+  "program_items": [
+    {
+      "day": "pre-jeb",
+      "title": "Tournoi de football inter-promotions",
+      "type": "sport",
+      "description": "Compétition entre promotions pour lancer la JEB : esprit d'équipe, fair-play, cohésion. Calendrier et règlement à venir."
+    },
+    {
+      "day": "vendredi",
+      "title": "Conférence / Panel scientifique",
+      "type": "conference",
+      "description": "Échange avec des intervenants autour d'un thème en lien avec les biosciences, les biotechnologies et l'innovation, suivi de questions-réponses. Thème et intervenants à annoncer."
+    },
+    {
+      "day": "vendredi",
+      "title": "Présentations scientifiques des filières",
+      "type": "presentation",
+      "description": "Chaque filière transmet aux autres une connaissance ou une compétence de son domaine : vulgarisation et complémentarité."
+    },
+    {
+      "day": "vendredi",
+      "title": "Concours scientifiques",
+      "type": "concours",
+      "description": "Concours pour stimuler recherche, créativité et culture scientifique. Modalités et récompenses à annoncer."
+    },
+    {
+      "day": "vendredi",
+      "title": "Cérémonie de distinction des meilleurs étudiants",
+      "type": "distinction",
+      "description": "Prix et attestations pour les meilleurs étudiants de chaque promotion — année académique 2025-2026."
+    },
+    {
+      "day": "vendredi",
+      "title": "Collation offerte",
+      "type": "repas",
+      "description": "Collation offerte aux participants par le BSFE."
+    },
+    {
+      "day": "samedi",
+      "title": "Pique-nique par filière et promotion",
+      "type": "repas",
+      "description": "Chaque groupe contribue à son espace et à son repas, dans un cadre convivial."
+    },
+    {
+      "day": "samedi",
+      "title": "Jeux et activités récréatives",
+      "type": "jeux",
+      "description": "Jeux collectifs animés (Club RFI, Cellule Jeux FEUA)."
+    },
+    {
+      "day": "samedi",
+      "title": "Compétitions inter-filières",
+      "type": "sport",
+      "description": "Épreuves entre filières pour l'esprit d'équipe et la fraternité."
+    },
+    {
+      "day": "samedi",
+      "title": "Prestations culturelles",
+      "type": "culture",
+      "description": "Avec l'AEROP (Ouémé-Plateau), l'AEMAD (Mahi-Dassa) et d'autres associations culturelles."
+    }
+  ],
+  "filieres": [
+    {
+      "code": "BM",
+      "name": "Biotechnologie Médicale",
+      "accent": "#D42B2B"
+    },
+    {
+      "code": "BP",
+      "name": "Biotechnologie Pharmaceutique",
+      "accent": "#7B3FE4"
+    },
+    {
+      "code": "GBA",
+      "name": "Génétique, Biotechnologie et Applications",
+      "accent": "#1B3FB8"
+    },
+    {
+      "code": "GBB",
+      "name": "Génie Biologique et Bioprocédés",
+      "accent": "#E07B12"
+    },
+    {
+      "code": "DN",
+      "name": "Diététique et Nutrition",
+      "accent": "#1F7A3A"
+    }
+  ],
+  "products": [
+    {
+      "sku": "PACK-JEB",
+      "kind": "pack",
+      "name": "Pack JEB — Pass + Tee-shirt",
+      "price_fcfa": 2500,
+      "tbc": true,
+      "variants": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "description": "Accès 2 jours, restauration et tee-shirt officiel (base : « 2 500 F par tête : restauration et t-shirt » du projet JEB)."
+    },
+    {
+      "sku": "PASS-JEB",
+      "kind": "pass",
+      "name": "Pass JEB — sans tee-shirt",
+      "price_fcfa": 1000,
+      "tbc": true,
+      "description": "Accès 2 jours + restauration, sans tee-shirt. PRIX PLACEHOLDER (≈ 2 500 − 1 500 de revient tee-shirt)."
+    },
+    {
+      "sku": "TSHIRT-JEB",
+      "kind": "tshirt",
+      "name": "Tee-shirt officiel JEB (seul)",
+      "price_fcfa": 2000,
+      "tbc": true,
+      "variants": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "description": "Tee-shirt seul, pour qui ne prend pas le pass. PRIX PLACEHOLDER (revient à 1 500 F l'unité)."
+    }
+  ],
+  "faq_ref": "voir docs/08_CONTENU_EDITORIAL.md section FAQ",
+  "_pricing_note": "Seul chiffre officiel : 2 500 F par tête (restauration + t-shirt) et 1 500 F/tee-shirt en 1re commande de 100. Les deux autres prix sont des placeholders à valider."
+}
