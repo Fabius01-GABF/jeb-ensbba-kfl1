@@ -39,6 +39,7 @@ import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
 import { ScrollParallax } from "@/components/ui/ScrollParallax";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { ClotureTypewriter } from "@/components/ui/TypewriterText";
 import { getHomeContent } from "@/lib/data/public-content";
 import { formatFcfa } from "@/lib/format/fcfa";
 import { buildWhatsAppUrl } from "@/lib/format/whatsapp";
@@ -933,18 +934,7 @@ export default async function HomePage() {
         <div className="container-jeb">
           <Reveal>
             <div className="bg-vonics-mint-soft mx-auto max-w-2xl space-y-6 rounded-[var(--radius-xl)] border border-[var(--secondary)] p-8 shadow-[var(--shadow-md)] sm:p-12">
-              <p
-                className="text-[length:var(--text-3xl)] leading-tight font-extrabold text-[#121512]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                On y va ?{" "}
-                <span
-                  className="font-semibold text-[var(--secondary)]"
-                  style={{ fontFamily: "var(--font-script)" }}
-                >
-                  J&apos;y serai.
-                </span>
-              </p>
+              <ClotureTypewriter />
               <p className="text-[length:var(--text-base)] font-medium text-[#121512]/80">
                 Rendez-vous les 5 &amp; 6 février 2027 à l&apos;ENSBBA de Dassa-Zoumè.
               </p>
