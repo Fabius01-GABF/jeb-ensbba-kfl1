@@ -29,14 +29,14 @@ export function Footer() {
         <circle cx="450" cy="110" r="380" stroke="#E4FC56" strokeOpacity="0.12" strokeWidth="1" />
       </svg>
 
-      <div className="container-jeb relative z-10 py-14 sm:py-16">
+      <div className="container-jeb relative z-10 py-10 sm:py-16">
         {/* Callout centré inspiré de la séquence finale Vonics */}
-        <div className="mx-auto max-w-2xl pb-12 text-center">
+        <div className="mx-auto max-w-2xl pb-9 text-center sm:pb-12">
           <span className="inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-[rgba(228,252,86,0.3)] bg-[rgba(228,252,86,0.1)] px-3.5 py-1 text-[length:var(--text-xs)] font-bold tracking-[0.06em] text-[#E4FC56] uppercase">
             ENSBBA · {SITE_CONFIG.datesLabel}
           </span>
           <h2
-            className="mt-4 text-[clamp(1.75rem,4vw,2.75rem)] leading-[1.08] font-bold tracking-[-0.03em] text-[#FFFFFF]"
+            className="mt-4 text-[clamp(1.65rem,4vw,2.75rem)] leading-[1.08] font-bold tracking-[-0.03em] text-[#FFFFFF]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             Rejoins la 1ʳᵉ édition à Dassa-Zoumè.
@@ -46,17 +46,25 @@ export function Footer() {
             étudiants répond directement sur WhatsApp.
           </p>
 
-          <div className="mt-7 flex flex-col items-center gap-3">
+          <div className="mt-6 flex flex-col items-center gap-3 sm:mt-7">
             <a
               href={primaryWhatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex min-h-[52px] w-full max-w-md items-center justify-between gap-3 rounded-[var(--radius-pill)] bg-[#FFFFFF] py-1.5 pr-1.5 pl-5 text-left text-[#121512] shadow-[var(--shadow-lg)] transition hover:bg-[#F6F7F4]"
+              className="group inline-flex min-h-[54px] w-full max-w-md items-center justify-between gap-3 rounded-[var(--radius-pill)] bg-[#FFFFFF] py-1.5 pr-1.5 pl-4 text-left text-[#121512] shadow-[var(--shadow-lg)] transition hover:bg-[#F6F7F4] sm:pl-5"
             >
               <span className="flex min-w-0 items-center gap-2.5">
                 <MessageCircle className="h-4 w-4 shrink-0 text-[#157A42]" aria-hidden="true" />
-                <span className="truncate text-[length:var(--text-sm)] font-bold sm:text-[length:var(--text-base)]">
-                  Écrire au BSFE · {SITE_CONFIG.whatsappPrimaryDisplay}
+                <span className="flex flex-col leading-tight sm:flex-row sm:items-center sm:gap-1.5">
+                  <span className="text-[11px] font-bold text-[var(--text-muted)] sm:text-[length:var(--text-base)] sm:text-[#121512]">
+                    Écrire au BSFE
+                  </span>
+                  <span className="hidden text-[#121512] sm:inline" aria-hidden="true">
+                    ·
+                  </span>
+                  <span className="text-[length:var(--text-sm)] font-extrabold whitespace-nowrap text-[#121512] sm:text-[length:var(--text-base)]">
+                    {SITE_CONFIG.whatsappPrimaryDisplay}
+                  </span>
                 </span>
               </span>
               <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E4FC56] text-[#121512] transition group-hover:scale-105">
@@ -68,18 +76,20 @@ export function Footer() {
               href={secondaryWhatsAppHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-[var(--radius-pill)] border border-[rgba(255,255,255,0.16)] bg-[rgba(255,255,255,0.06)] px-4 py-1.5 text-[length:var(--text-xs)] font-semibold text-[rgba(255,255,255,0.88)] transition hover:bg-[rgba(255,255,255,0.12)]"
+              className="inline-flex min-h-[42px] items-center gap-2 rounded-[var(--radius-pill)] border border-[rgba(255,255,255,0.16)] bg-[rgba(255,255,255,0.06)] px-4 py-1.5 text-[length:var(--text-xs)] font-semibold whitespace-nowrap text-[rgba(255,255,255,0.88)] transition hover:bg-[rgba(255,255,255,0.12)]"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-[#E4FC56]" aria-hidden="true" />
+              <MessageCircle className="h-3.5 w-3.5 shrink-0 text-[#E4FC56]" aria-hidden="true" />
               <span>Ligne secondaire · {SITE_CONFIG.whatsappSecondaryDisplay}</span>
             </a>
           </div>
         </div>
 
-        <div className="grid gap-10 border-t border-[rgba(255,255,255,0.12)] pt-10 md:grid-cols-12">
-          <div className="space-y-4 md:col-span-5">
-            <JebLogo inverse />
-            <p className="max-w-sm text-[length:var(--text-sm)] text-[rgba(255,255,255,0.78)]">
+        <div className="grid gap-8 border-t border-[rgba(255,255,255,0.12)] pt-9 sm:gap-10 sm:pt-10 md:grid-cols-12">
+          <div className="space-y-4 text-center md:col-span-5 md:text-left">
+            <div className="flex justify-center md:justify-start">
+              <JebLogo inverse />
+            </div>
+            <p className="mx-auto max-w-sm text-[length:var(--text-sm)] text-[rgba(255,255,255,0.78)] md:mx-0">
               {SITE_CONFIG.fullName} ({SITE_CONFIG.edition}) · {SITE_CONFIG.datesLabel} ·{" "}
               {SITE_CONFIG.venue}.
             </p>
@@ -89,7 +99,7 @@ export function Footer() {
             >
               « {SITE_CONFIG.tagline} »
             </p>
-            <div className="flex flex-wrap gap-2 pt-2">
+            <div className="mx-auto grid max-w-xs grid-cols-1 gap-2 pt-2 sm:flex sm:max-w-none sm:flex-wrap md:mx-0">
               <InstitutionalLogoPlaceholder org="ENSBBA" tone="dark" />
               <InstitutionalLogoPlaceholder org="BSFE" tone="dark" />
               <InstitutionalLogoPlaceholder org="UNSTIM" tone="dark" />
@@ -100,7 +110,7 @@ export function Footer() {
             <h3 className="text-[length:var(--text-xs)] font-bold tracking-[0.08em] text-[#E4FC56] uppercase">
               Explorer
             </h3>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[length:var(--text-sm)]">
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[length:var(--text-sm)]">
               {FOOTER_NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -114,7 +124,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-3 md:col-span-3">
+          <div className="space-y-2.5 md:col-span-3">
             <h3 className="text-[length:var(--text-xs)] font-bold tracking-[0.08em] text-[#E4FC56] uppercase">
               Infos rapides
             </h3>
@@ -128,9 +138,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-[rgba(255,255,255,0.12)] pt-6 text-[length:var(--text-xs)] text-[rgba(255,255,255,0.72)] sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-4">
-            <span>© 2027 {SITE_CONFIG.organizer}</span>
+        <div className="mt-8 flex flex-col items-center gap-2.5 border-t border-[rgba(255,255,255,0.12)] pt-6 text-center text-[length:var(--text-xs)] text-[rgba(255,255,255,0.72)] sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:text-left">
+          <span>© 2027 {SITE_CONFIG.organizer}</span>
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
             {LEGAL_LINKS.map((link) => (
               <Link
                 key={link.href}

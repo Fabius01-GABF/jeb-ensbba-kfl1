@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
+import Image from "next/image";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -168,7 +169,29 @@ export default async function HomePage() {
       />
 
       {/* 1. Hero éditorial épuré style Vonics */}
-      <section className="relative overflow-x-clip bg-[var(--bg)] pt-8 pb-12 sm:pt-14 sm:pb-20">
+      <section className="relative isolate overflow-x-clip bg-[var(--bg)] pt-8 pb-12 sm:pt-14 sm:pb-20">
+        {/* Visuel ENSBBA + dégradé doux uniquement en affichage mobile */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden md:hidden"
+        >
+          <Image
+            src="/images/hero-ensbba-mobile.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[50%_22%] opacity-40"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(246,247,244,0.88) 0%, rgba(246,247,244,0.66) 36%, rgba(246,247,244,0.92) 78%, #F6F7F4 100%)",
+            }}
+          />
+        </div>
+
         {/* Halo menthe doux à l'arrière de la scène laboratoire */}
         <div
           aria-hidden="true"
@@ -181,7 +204,7 @@ export default async function HomePage() {
 
         <div className="container-jeb grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="min-w-0 space-y-6 lg:col-span-7">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg-elevated)] py-1.5 pr-3.5 pl-2 shadow-[var(--shadow-sm)]">
+            <div className="animate-jeb-rise inline-flex flex-wrap items-center gap-2 rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg-elevated)] py-1.5 pr-3.5 pl-2 shadow-[var(--shadow-sm)]">
               <span className="rounded-[var(--radius-pill)] bg-[#E4FC56] px-2.5 py-0.5 text-[11px] font-extrabold text-[#121512]">
                 1ʳᵉ ÉDITION
               </span>
@@ -191,7 +214,7 @@ export default async function HomePage() {
             </div>
 
             <h1
-              className="text-[clamp(1.9rem,4.9vw,4.1rem)] leading-[1.04] font-extrabold tracking-[-0.035em] text-[var(--text)]"
+              className="animate-jeb-rise jeb-delay-1 text-[clamp(1.9rem,4.9vw,4.1rem)] leading-[1.04] font-extrabold tracking-[-0.035em] text-[var(--text)]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Journée des Étudiants{" "}
@@ -201,19 +224,19 @@ export default async function HomePage() {
             </h1>
 
             <p
-              className="text-[length:var(--text-2xl)] font-semibold text-[var(--secondary)] sm:text-[length:var(--text-3xl)]"
+              className="animate-jeb-rise jeb-delay-2 text-[length:var(--text-2xl)] font-semibold text-[var(--secondary)] sm:text-[length:var(--text-3xl)]"
               style={{ fontFamily: "var(--font-script)" }}
             >
               Sciences au service de l&apos;Homme
             </p>
 
-            <p className="max-w-xl text-[length:var(--text-base)] leading-relaxed text-[var(--text-muted)] sm:text-[length:var(--text-lg)]">
+            <p className="animate-jeb-rise jeb-delay-2 max-w-xl text-[length:var(--text-base)] leading-relaxed text-[var(--text-muted)] sm:text-[length:var(--text-lg)]">
               Deux jours pour apprendre, partager, célébrer l&apos;excellence et faire corps :
               conférence, concours scientifiques, distinctions, pique-nique et culture à
               l&apos;ENSBBA.
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[length:var(--text-sm)] font-semibold text-[var(--text)]">
+            <div className="animate-jeb-rise jeb-delay-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[length:var(--text-sm)] font-semibold text-[var(--text)]">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-[var(--secondary)]" aria-hidden="true" />
                 ENSBBA · Centre universitaire de Dassa-Zoumè
@@ -224,9 +247,11 @@ export default async function HomePage() {
               </span>
             </div>
 
-            <Countdown startsAtIso={data.settings.startsAt} endsAtIso={data.settings.endsAt} />
+            <div className="animate-jeb-rise jeb-delay-3">
+              <Countdown startsAtIso={data.settings.startsAt} endsAtIso={data.settings.endsAt} />
+            </div>
 
-            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+            <div className="animate-jeb-rise jeb-delay-4 flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
               <ButtonLink href="/billetterie" variant="primary" size="lg">
                 <Ticket className="h-4 w-4" aria-hidden="true" />
                 Prendre mon pass
@@ -362,7 +387,7 @@ export default async function HomePage() {
           </Reveal>
 
           <div className="grid gap-5 md:grid-cols-3">
-            {data.days.map((day) => {
+            {data.days.map((day, dayIdx) => {
               const meta = DAY_CARD_META[day.slug] ?? {
                 badge: day.label,
                 summary: "",
@@ -371,7 +396,7 @@ export default async function HomePage() {
               const dayItems = data.programItems.filter((item) => item.daySlug === day.slug);
 
               return (
-                <Reveal key={day.slug}>
+                <Reveal key={day.slug} delayMs={dayIdx * 90} variant="scale">
                   <Card
                     interactive
                     className={`flex h-full flex-col gap-3.5 ${
@@ -454,12 +479,12 @@ export default async function HomePage() {
           </Reveal>
 
           <div className="grid gap-5 md:grid-cols-3">
-            {data.products.map((product) => {
+            {data.products.map((product, prodIdx) => {
               const isPack = product.kind === "pack";
               const waMessage = `Bonjour l'équipe JEB 2027, je souhaite réserver : ${product.name} (${formatFcfa(product.priceFcfa)}).`;
 
               return (
-                <Reveal key={product.sku}>
+                <Reveal key={product.sku} delayMs={prodIdx * 90} variant="scale">
                   <Card
                     interactive
                     className={`flex h-full flex-col justify-between gap-5 ${
@@ -585,8 +610,8 @@ export default async function HomePage() {
         </Reveal>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {data.filieres.map((filiere) => (
-            <Reveal key={filiere.code}>
+          {data.filieres.map((filiere, filIdx) => (
+            <Reveal key={filiere.code} delayMs={filIdx * 70} variant="scale">
               <Card
                 interactive
                 className="flex h-full flex-col justify-between gap-4 border-[var(--border)] bg-[var(--bg-elevated)] p-5"

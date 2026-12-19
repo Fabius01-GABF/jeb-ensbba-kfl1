@@ -36,7 +36,7 @@ export function HeroBiotechStage({ filieres }: { filieres: HeroFiliereItem[] }) 
   if (!active) return null;
 
   return (
-    <div className="mx-auto w-full max-w-[460px] rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 shadow-[var(--shadow-lg)]">
+    <div className="animate-jeb-rise jeb-delay-2 mx-auto w-full max-w-[460px] rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 shadow-[var(--shadow-lg)]">
       {/* Fenêtre laboratoire interactive */}
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius-xl)-8px)] bg-[#10242A]">
         <Image
@@ -364,7 +364,7 @@ export function JySeraiModelAccordion() {
                 </p>
 
                 {step.showDNAVisual && (
-                  <div className="max-w-[260px]">
+                  <div className="max-w-sm transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.015]">
                     <HeroBiotechIllustration />
                   </div>
                 )}
