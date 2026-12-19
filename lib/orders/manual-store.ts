@@ -1,33 +1,15 @@
-import { formatFcfa } from "@/lib/format/fcfa";
-import { generateOrderReference } from "@/lib/format/reference";
-import { buildWhatsAppUrl } from "@/lib/format/whatsapp";
-import { SITE_CONFIG } from "@/lib/site";
+import {
+  cancelOrderAndReleaseStock,
+  createTransactionalOrder,
+  listOrdersFromUnifiedStore,
+  markOrderPaidWithTickets,
+  type OrderRecord,
+} from "@/lib/orders/order-service";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
-import { normalizeBeninPhone } from "@/lib/validators/forms";
-import seedData from "@/technical/seed.json";
+import type { TicketRecord } from "@/lib/tickets/ticket-service";
 
-export interface StoredOrderRecord {
-  id: string;
-  reference: string;
-  idempotencyKey: string | null;
-  buyerName: string;
-  buyerPhone: string;
-  buyerFiliere: string | null;
-  buyerStatus: string | null;
-  productSku: string;
-  productName: string;
-  size: string | null;
-  qty: number;
-  unitPriceFcfa: number;
-  totalFcfa: number;
-  status: "pending" | "paid" | "cancelled" | "expired" | "refunded";
-  paymentMethod: string;
-  expiresAt: string;
-  paidAt: string | null;
-  createdAt: string;
-}
+export type StoredOrderRecord = OrderRecord;
 
-const memoryOrders: StoredOrderRecord[] = [];
 const memoryContacts: Array<{
   id: string;
   name: string;
@@ -46,36 +28,6 @@ const memoryPartners: Array<{
   message: string;
   createdAt: string;
 }> = [];
-
-function getSeedProduct(sku: string) {
-  const found = seedData.products.find((p) => p.sku === sku);
-  if (!found) {
-    throw new Error("Produit introuvable.");
-  }
-  return found;
-}
-
-export function buildOrderWhatsAppLink(order: {
-  reference: string;
-  productName: string;
-  size: string | null;
-  qty: number;
-  totalFcfa: number;
-  buyerName: string;
-  buyerPhone: string;
-}): string {
-  const sizeText = order.size && order.size !== "Standard" ? ` (Taille ${order.size})` : "";
-  const message = [
-    `Bonjour l'équipe JEB 2027 !`,
-    `Je souhaite confirmer ma commande *${order.reference}* :`,
-    `- Produit : ${order.productName}${sizeText} × ${order.qty}`,
-    `- Total indicatif : ${formatFcfa(order.totalFcfa)}`,
-    `- Nom : ${order.buyerName}`,
-    `- Téléphone : ${order.buyerPhone}`,
-  ].join("\n");
-
-  return buildWhatsAppUrl(SITE_CONFIG.whatsappPrimary, message);
-}
 
 export async function saveContactMessage(input: {
   name: string;
@@ -145,242 +97,41 @@ export async function createManualPreorder(input: {
   buyerFiliere?: string;
   buyerStatus?: string;
   idempotencyKey?: string;
-}): Promise<{ order: StoredOrderRecord; whatsappUrl: string }> {
-  const normalizedPhone = normalizeBeninPhone(input.buyerPhone);
-  const seedProduct = getSeedProduct(input.productSku);
-  const requiresSize = input.productSku !== "PASS-JEB";
-  const resolvedSize = requiresSize ? input.size || "M" : "Standard";
-  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
-
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
-    if (input.idempotencyKey) {
-      const existing = memoryOrders.find((o) => o.idempotencyKey === input.idempotencyKey);
-      if (existing) {
-        return { order: existing, whatsappUrl: buildOrderWhatsAppLink(existing) };
-      }
-    }
-
-    const totalFcfa = seedProduct.price_fcfa * input.qty;
-    const order: StoredOrderRecord = {
-      id: `mem-ord-${Date.now()}`,
-      reference: generateOrderReference(),
-      idempotencyKey: input.idempotencyKey ?? null,
-      buyerName: input.buyerName,
-      buyerPhone: normalizedPhone,
-      buyerFiliere: input.buyerFiliere || null,
-      buyerStatus: input.buyerStatus || null,
-      productSku: seedProduct.sku,
-      productName: seedProduct.name,
-      size: resolvedSize,
-      qty: input.qty,
-      unitPriceFcfa: seedProduct.price_fcfa,
-      totalFcfa,
-      status: "pending",
-      paymentMethod: "manual",
-      expiresAt,
-      paidAt: null,
-      createdAt: new Date().toISOString(),
-    };
-    memoryOrders.unshift(order);
-    return { order, whatsappUrl: buildOrderWhatsAppLink(order) };
-  }
-
-  // Idempotence en base
-  if (input.idempotencyKey) {
-    const { data: existingOrder } = await supabase
-      .from("orders")
-      .select(
-        "id, reference, buyer_name, buyer_phone, total_fcfa, status, payment_method, expires_at, paid_at, created_at",
-      )
-      .eq("idempotency_key", input.idempotencyKey)
-      .maybeSingle();
-
-    if (existingOrder) {
-      const record: StoredOrderRecord = {
-        id: existingOrder.id,
-        reference: existingOrder.reference,
-        idempotencyKey: input.idempotencyKey,
-        buyerName: existingOrder.buyer_name,
-        buyerPhone: existingOrder.buyer_phone,
-        buyerFiliere: input.buyerFiliere || null,
-        buyerStatus: input.buyerStatus || null,
-        productSku: seedProduct.sku,
-        productName: seedProduct.name,
-        size: resolvedSize,
+}) {
+  return createTransactionalOrder({
+    items: [
+      {
+        productSku: input.productSku,
+        size: input.size as "S" | "M" | "L" | "XL" | "XXL" | "Standard" | undefined,
         qty: input.qty,
-        unitPriceFcfa: seedProduct.price_fcfa,
-        totalFcfa: existingOrder.total_fcfa,
-        status: existingOrder.status,
-        paymentMethod: existingOrder.payment_method ?? "manual",
-        expiresAt: existingOrder.expires_at ?? expiresAt,
-        paidAt: existingOrder.paid_at,
-        createdAt: existingOrder.created_at,
-      };
-      return { order: record, whatsappUrl: buildOrderWhatsAppLink(record) };
-    }
-  }
-
-  // Lire le prix officiel depuis la table products si disponible
-  const { data: dbProduct } = await supabase
-    .from("products")
-    .select("id, sku, name, price_fcfa")
-    .eq("sku", input.productSku)
-    .maybeSingle();
-
-  const unitPrice = dbProduct?.price_fcfa ?? seedProduct.price_fcfa;
-  const productName = dbProduct?.name ?? seedProduct.name;
-  const totalFcfa = unitPrice * input.qty;
-  const reference = generateOrderReference();
-
-  let variantId: string | null = null;
-  if (dbProduct?.id) {
-    const { data: dbVariant } = await supabase
-      .from("product_variants")
-      .select("id")
-      .eq("product_id", dbProduct.id)
-      .eq("label", resolvedSize)
-      .maybeSingle();
-    variantId = dbVariant?.id ?? null;
-  }
-
-  const { data: insertedOrder, error: orderError } = await supabase
-    .from("orders")
-    .insert({
-      reference,
-      idempotency_key: input.idempotencyKey ?? null,
-      buyer_name: input.buyerName,
-      buyer_phone: normalizedPhone,
-      buyer_filiere: input.buyerFiliere || null,
-      buyer_status: input.buyerStatus || null,
-      total_fcfa: totalFcfa,
-      status: "pending",
-      payment_method: "manual",
-      expires_at: expiresAt,
-    })
-    .select("id, reference, created_at")
-    .single();
-
-  if (orderError) throw orderError;
-
-  if (dbProduct?.id) {
-    await supabase.from("order_items").insert({
-      order_id: insertedOrder.id,
-      product_id: dbProduct.id,
-      variant_id: variantId,
-      qty: input.qty,
-      unit_price_fcfa: unitPrice,
-      holder_name: input.buyerName,
-    });
-  }
-
-  const record: StoredOrderRecord = {
-    id: insertedOrder.id,
-    reference: insertedOrder.reference,
-    idempotencyKey: input.idempotencyKey ?? null,
-    buyerName: input.buyerName,
-    buyerPhone: normalizedPhone,
-    buyerFiliere: input.buyerFiliere || null,
-    buyerStatus: input.buyerStatus || null,
-    productSku: input.productSku,
-    productName,
-    size: resolvedSize,
-    qty: input.qty,
-    unitPriceFcfa: unitPrice,
-    totalFcfa,
-    status: "pending",
-    paymentMethod: "manual",
-    expiresAt,
-    paidAt: null,
-    createdAt: insertedOrder.created_at,
-  };
-
-  return { order: record, whatsappUrl: buildOrderWhatsAppLink(record) };
+        holderNames: Array.from({ length: input.qty }, () => input.buyerName),
+      },
+    ],
+    buyer: {
+      fullName: input.buyerName,
+      phone: input.buyerPhone,
+      filiere: input.buyerFiliere,
+      status: input.buyerStatus,
+    },
+    acceptTerms: true,
+    idempotencyKey: input.idempotencyKey,
+  });
 }
 
-export async function listOrdersForAdmin(statusFilter?: string): Promise<StoredOrderRecord[]> {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
-    return statusFilter && statusFilter !== "all"
-      ? memoryOrders.filter((o) => o.status === statusFilter)
-      : [...memoryOrders];
-  }
-
-  let query = supabase
-    .from("orders")
-    .select(
-      "id, reference, idempotency_key, buyer_name, buyer_phone, buyer_filiere, buyer_status, total_fcfa, status, payment_method, expires_at, paid_at, created_at, order_items(qty, unit_price_fcfa, products(sku, name), product_variants(label))",
-    )
-    .order("created_at", { ascending: false })
-    .limit(200);
-
-  if (statusFilter && statusFilter !== "all") {
-    query = query.eq("status", statusFilter);
-  }
-
-  const { data, error } = await query;
-  if (error) throw error;
-
-  return (data ?? []).map((row) => {
-    const firstItem = Array.isArray(row.order_items) ? row.order_items[0] : undefined;
-    const prod = firstItem?.products as unknown as { sku?: string; name?: string } | null;
-    const variant = firstItem?.product_variants as unknown as { label?: string } | null;
-    return {
-      id: row.id,
-      reference: row.reference,
-      idempotencyKey: row.idempotency_key,
-      buyerName: row.buyer_name,
-      buyerPhone: row.buyer_phone,
-      buyerFiliere: row.buyer_filiere,
-      buyerStatus: row.buyer_status,
-      productSku: prod?.sku ?? "PACK-JEB",
-      productName: prod?.name ?? "Commande JEB",
-      size: variant?.label ?? null,
-      qty: firstItem?.qty ?? 1,
-      unitPriceFcfa: firstItem?.unit_price_fcfa ?? row.total_fcfa,
-      totalFcfa: row.total_fcfa,
-      status: row.status,
-      paymentMethod: row.payment_method ?? "manual",
-      expiresAt: row.expires_at ?? row.created_at,
-      paidAt: row.paid_at,
-      createdAt: row.created_at,
-    };
-  });
+export async function listOrdersForAdmin(statusFilter?: string): Promise<OrderRecord[]> {
+  return listOrdersFromUnifiedStore(statusFilter);
 }
 
 export async function markOrderPaidByReference(
   reference: string,
   actorId: string,
 ): Promise<boolean> {
-  const supabase = getSupabaseAdmin();
-  if (!supabase) {
-    const found = memoryOrders.find((o) => o.reference === reference);
-    if (!found) return false;
-    found.status = "paid";
-    found.paidAt = new Date().toISOString();
-    return true;
-  }
+  const res = await markOrderPaidWithTickets(reference, actorId);
+  return res.ok;
+}
 
-  const { data: updated, error } = await supabase
-    .from("orders")
-    .update({ status: "paid", paid_at: new Date().toISOString() })
-    .eq("reference", reference)
-    .eq("status", "pending")
-    .select("id")
-    .maybeSingle();
-
-  if (error) throw error;
-  if (!updated) return false;
-
-  await supabase.from("audit_log").insert({
-    actor: actorId,
-    action: "order_mark_paid",
-    entity: "orders",
-    entity_id: reference,
-    meta: { via: "admin_p2" },
-  });
-
-  return true;
+export async function cancelOrderByReference(reference: string, actorId: string): Promise<boolean> {
+  return cancelOrderAndReleaseStock(reference, actorId);
 }
 
 /**
@@ -392,15 +143,13 @@ export function escapeCsvCell(value: string | number | null | undefined): string
   return `"${safe.replace(/"/g, '""')}"`;
 }
 
-export function buildOrdersCsv(orders: StoredOrderRecord[]): string {
+export function buildOrdersCsv(orders: OrderRecord[]): string {
   const header = [
     "Référence",
     "Acheteur",
     "Téléphone",
     "Filière",
-    "Produit",
-    "Taille",
-    "Quantité",
+    "Produits",
     "Total (F CFA)",
     "Statut",
     "Méthode",
@@ -408,20 +157,74 @@ export function buildOrdersCsv(orders: StoredOrderRecord[]): string {
     "Payée le",
   ].join(";");
 
-  const rows = orders.map((o) =>
-    [
+  const rows = orders.map((o) => {
+    const prodSummary = o.items
+      .map((i) => `${i.productName}${i.size !== "Standard" ? ` (${i.size})` : ""} x${i.qty}`)
+      .join(" + ");
+
+    return [
       o.reference,
       o.buyerName,
       o.buyerPhone,
       o.buyerFiliere ?? "",
-      o.productName,
-      o.size ?? "",
-      o.qty,
+      prodSummary,
       o.totalFcfa,
       o.status,
       o.paymentMethod,
       o.createdAt,
       o.paidAt ?? "",
+    ]
+      .map(escapeCsvCell)
+      .join(";");
+  });
+
+  return `\uFEFF${[header, ...rows].join("\r\n")}\r\n`;
+}
+
+export function buildTshirtsBySizeCsv(orders: OrderRecord[]): string {
+  const counts = new Map<string, { paid: number; pending: number }>();
+  for (const size of ["S", "M", "L", "XL", "XXL"]) {
+    counts.set(size, { paid: 0, pending: 0 });
+  }
+
+  for (const order of orders) {
+    if (order.status !== "paid" && order.status !== "pending") continue;
+    for (const item of order.items) {
+      if (item.productSku === "PASS-JEB" || item.size === "Standard") continue;
+      const entry = counts.get(item.size) ?? { paid: 0, pending: 0 };
+      if (order.status === "paid") entry.paid += item.qty;
+      else entry.pending += item.qty;
+      counts.set(item.size, entry);
+    }
+  }
+
+  const header = ["Taille", "Confirmés (payés)", "En attente", "Total"].join(";");
+  const rows = Array.from(counts.entries()).map(([size, val]) =>
+    [size, val.paid, val.pending, val.paid + val.pending].map(escapeCsvCell).join(";"),
+  );
+  return `\uFEFF${[header, ...rows].join("\r\n")}\r\n`;
+}
+
+export function buildAttendanceCsv(tickets: TicketRecord[]): string {
+  const header = [
+    "Code billet",
+    "Référence commande",
+    "Titulaire",
+    "Produit",
+    "Taille tee-shirt",
+    "Tee-shirt remis",
+    "Émis le",
+  ].join(";");
+
+  const rows = tickets.map((t) =>
+    [
+      t.code,
+      t.orderReference,
+      t.holderName,
+      t.productName,
+      t.size ?? "-",
+      t.tshirtCollected ? "Oui" : "Non",
+      t.createdAt,
     ]
       .map(escapeCsvCell)
       .join(";"),

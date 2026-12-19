@@ -59,12 +59,12 @@ Aujourd'hui : 18 déc. 2026 · Événement : 5 fév. 2027 → **≈ 7 semaines**
 **Fin :** achat de bout en bout en environnement sandbox du fournisseur.
 
 ## P4 — Billets & admin (11–17 janv)
-- [ ] Génération des billets à `paid` (transaction) : code + signature HMAC + QR
-- [ ] Page `/commande/[ref]` : billets, téléchargement PNG (`/api/tickets/[code]/image`), partage
-- [ ] `/mes-billets` (téléphone + référence), rate limit
-- [ ] Admin : tableau de bord (CA, ventes/jour, stock tailles, affiches J'y serai), produits/prix/stocks, contenus (programme, FAQ, partenaires), messages & leads, renvoi billet, annulation/remboursement manuel
-- [ ] Journal d'audit ; rôles `owner/staff/scanner`
-- [ ] Exports CSV (commandes, liste tee-shirts par taille, liste émargement)
+- [x] Génération des billets à `paid` (transaction) : code + signature HMAC + QR
+- [x] Page `/commande/[ref]` : billets, téléchargement PNG (`/api/tickets/[code]/image`), partage
+- [x] `/mes-billets` (téléphone + référence), rate limit
+- [x] Admin : tableau de bord (CA, ventes/jour, stock tailles, affiches J'y serai), produits/prix/stocks, contenus (programme, FAQ, partenaires), messages & leads, renvoi billet, annulation/remboursement manuel
+- [x] Journal d'audit ; rôles `owner/staff/scanner`
+- [x] Exports CSV (commandes, liste tee-shirts par taille, liste émargement)
 **Fin :** le BSFE gère la billetterie seul.
 
 ## P5 — Qualité & V1 (18–24 janv)

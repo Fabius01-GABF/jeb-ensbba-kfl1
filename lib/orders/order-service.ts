@@ -3,6 +3,14 @@ import { generateOrderReference } from "@/lib/format/reference";
 import { buildWhatsAppUrl } from "@/lib/format/whatsapp";
 import { SITE_CONFIG } from "@/lib/site";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
+import {
+  getMemoryTicketsForOrder,
+  getTicketsByOrderReference,
+  issueMemoryTickets,
+  issueTicketsForPaidOrderInDb,
+  resetMemoryTicketsForTest,
+  type TicketRecord,
+} from "@/lib/tickets/ticket-service";
 import { normalizeBeninPhone } from "@/lib/validators/forms";
 import type { CreateCartOrderInput } from "@/lib/validators/orders";
 import seedData from "@/technical/seed.json";
@@ -72,6 +80,7 @@ export function resetMemoryOrderStoreForTest(): void {
   memoryVariantStocks.clear();
   memoryProcessedTxIds.clear();
   memoryAuditAlerts.length = 0;
+  resetMemoryTicketsForTest();
 }
 
 export function getMemoryAuditAlertsForTest() {
@@ -465,6 +474,12 @@ export async function markMemoryOrderPaidAndRecordPayment(params: {
     if (order.status === "pending") {
       order.status = "paid";
       order.paidAt = new Date().toISOString();
+      issueMemoryTickets({
+        orderId: order.id,
+        orderReference: order.reference,
+        buyerName: order.buyerName,
+        items: order.items,
+      });
     }
     return { ok: true, alreadyProcessed: false };
   }
@@ -518,9 +533,210 @@ export async function markMemoryOrderPaidAndRecordPayment(params: {
       .update({ status: "paid", paid_at: new Date().toISOString() })
       .eq("id", order.id)
       .eq("status", "pending");
+    await issueTicketsForPaidOrderInDb(order.id);
   }
 
   return { ok: true, alreadyProcessed: false };
+}
+
+export async function markOrderPaidWithTickets(
+  reference: string,
+  actorId: string,
+): Promise<{ ok: boolean; tickets: TicketRecord[] }> {
+  const normalizedRef = reference.trim().toUpperCase();
+  const supabase = getSupabaseAdmin();
+
+  if (!supabase) {
+    const order = memoryOrders.get(normalizedRef);
+    if (!order || order.status !== "pending") {
+      return { ok: false, tickets: [] };
+    }
+    order.status = "paid";
+    order.paidAt = new Date().toISOString();
+    const tickets = issueMemoryTickets({
+      orderId: order.id,
+      orderReference: order.reference,
+      buyerName: order.buyerName,
+      items: order.items,
+    });
+    return { ok: true, tickets };
+  }
+
+  const { data: updated, error } = await supabase
+    .from("orders")
+    .update({ status: "paid", paid_at: new Date().toISOString() })
+    .eq("reference", normalizedRef)
+    .eq("status", "pending")
+    .select("id")
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!updated) return { ok: false, tickets: [] };
+
+  const tickets = await issueTicketsForPaidOrderInDb(updated.id);
+
+  await supabase.from("audit_log").insert({
+    actor: actorId,
+    action: "order_mark_paid",
+    entity: "orders",
+    entity_id: normalizedRef,
+    meta: { tickets_issued: tickets.length },
+  });
+
+  return { ok: true, tickets };
+}
+
+export async function cancelOrderAndReleaseStock(
+  reference: string,
+  actorId: string,
+): Promise<boolean> {
+  const normalizedRef = reference.trim().toUpperCase();
+  const supabase = getSupabaseAdmin();
+
+  if (!supabase) {
+    const order = memoryOrders.get(normalizedRef);
+    if (!order || order.status !== "pending") return false;
+    order.status = "cancelled";
+    for (const item of order.items) {
+      const stockState = memoryVariantStocks.get(`${item.productSku}:${item.size}`);
+      if (stockState) {
+        stockState.reserved = Math.max(0, stockState.reserved - item.qty);
+      }
+    }
+    return true;
+  }
+
+  const { data: row } = await supabase
+    .from("orders")
+    .select("id, order_items(variant_id, qty)")
+    .eq("reference", normalizedRef)
+    .eq("status", "pending")
+    .maybeSingle();
+
+  if (!row) return false;
+
+  const { data: updated } = await supabase
+    .from("orders")
+    .update({ status: "cancelled" })
+    .eq("id", row.id)
+    .eq("status", "pending")
+    .select("id")
+    .maybeSingle();
+
+  if (!updated) return false;
+
+  for (const item of Array.isArray(row.order_items) ? row.order_items : []) {
+    if (item.variant_id) {
+      await supabase.rpc("release_stock", {
+        p_variant: item.variant_id,
+        p_qty: item.qty,
+      });
+    }
+  }
+
+  await supabase.from("audit_log").insert({
+    actor: actorId,
+    action: "order_cancel",
+    entity: "orders",
+    entity_id: normalizedRef,
+    meta: {},
+  });
+
+  return true;
+}
+
+export async function lookupOrderAndTicketsForBuyer(
+  phone: string,
+  reference: string,
+): Promise<{ order: OrderRecord; tickets: TicketRecord[] } | null> {
+  const normalizedPhone = normalizeBeninPhone(phone);
+  const normalizedRef = reference.trim().toUpperCase();
+  const order = await getOrderByReference(normalizedRef);
+  if (!order || order.status !== "paid") return null;
+
+  const storedDigits = order.buyerPhone.replace(/[^\d]/g, "");
+  const inputDigits = normalizedPhone.replace(/[^\d]/g, "");
+  if (!storedDigits || storedDigits !== inputDigits) {
+    return null;
+  }
+
+  const supabase = getSupabaseAdmin();
+  const tickets = supabase
+    ? await getTicketsByOrderReference(order.reference)
+    : getMemoryTicketsForOrder(order.id);
+
+  return { order, tickets };
+}
+
+export async function listOrdersFromUnifiedStore(statusFilter?: string): Promise<OrderRecord[]> {
+  const supabase = getSupabaseAdmin();
+  if (!supabase) {
+    const all = Array.from(memoryOrders.values()).sort((a, b) =>
+      b.createdAt.localeCompare(a.createdAt),
+    );
+    return statusFilter && statusFilter !== "all"
+      ? all.filter((o) => o.status === statusFilter)
+      : all;
+  }
+
+  let query = supabase
+    .from("orders")
+    .select(
+      "id, reference, idempotency_key, buyer_name, buyer_phone, buyer_filiere, buyer_status, total_fcfa, status, payment_method, expires_at, paid_at, created_at, order_items(qty, unit_price_fcfa, holder_name, products(sku, name), product_variants(label))",
+    )
+    .order("created_at", { ascending: false })
+    .limit(300);
+
+  if (statusFilter && statusFilter !== "all") {
+    query = query.eq("status", statusFilter);
+  }
+
+  const { data, error } = await query;
+  if (error) throw error;
+
+  return (data ?? []).map((row) => {
+    const grouped = new Map<string, OrderLineSummary>();
+    for (const item of Array.isArray(row.order_items) ? row.order_items : []) {
+      const prod = item.products as unknown as { sku?: string; name?: string } | null;
+      const variant = item.product_variants as unknown as { label?: string } | null;
+      const sku = prod?.sku ?? "PACK-JEB";
+      const size = variant?.label ?? "Standard";
+      const groupKey = `${sku}:${size}`;
+      const existing = grouped.get(groupKey);
+      const holder = item.holder_name || row.buyer_name;
+
+      if (existing) {
+        existing.qty += item.qty;
+        existing.holderNames.push(holder);
+      } else {
+        grouped.set(groupKey, {
+          productSku: sku,
+          productName: prod?.name ?? "Pack JEB",
+          size,
+          qty: item.qty,
+          unitPriceFcfa: item.unit_price_fcfa,
+          holderNames: [holder],
+        });
+      }
+    }
+
+    return {
+      id: row.id,
+      reference: row.reference,
+      idempotencyKey: row.idempotency_key,
+      buyerName: row.buyer_name,
+      buyerPhone: row.buyer_phone,
+      buyerFiliere: row.buyer_filiere,
+      buyerStatus: row.buyer_status,
+      totalFcfa: row.total_fcfa,
+      status: row.status,
+      paymentMethod: row.payment_method ?? "manual",
+      expiresAt: row.expires_at ?? row.created_at,
+      paidAt: row.paid_at,
+      createdAt: row.created_at,
+      items: Array.from(grouped.values()),
+    };
+  });
 }
 
 /**
