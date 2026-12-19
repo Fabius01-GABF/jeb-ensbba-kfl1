@@ -169,8 +169,8 @@ export default async function HomePage() {
         items={data.programItems}
       />
 
-      {/* 1. Hero éditorial épuré style Vonics */}
-      <section className="relative isolate overflow-x-clip bg-[var(--bg)] pt-8 pb-12 sm:pt-14 sm:pb-20">
+      {/* 1. Hero éditorial épuré style Vonics (reste en arrière-plan pendant le survol des sections suivantes) */}
+      <section className="sticky top-[var(--header-h)] isolate z-0 overflow-x-clip bg-[var(--bg)] pt-8 pb-12 sm:pt-14 sm:pb-20">
         {/* Visuel ENSBBA + dégradé doux uniquement en affichage mobile (avec parallaxe au défilement) */}
         <div
           aria-hidden="true"
@@ -223,11 +223,11 @@ export default async function HomePage() {
             </div>
 
             <h1
-              className="animate-jeb-rise jeb-delay-1 text-[clamp(1.9rem,4.9vw,4.1rem)] leading-[1.04] font-extrabold tracking-[-0.035em] text-[var(--text)]"
+              className="animate-jeb-rise jeb-delay-1 text-[clamp(2.15rem,5.4vw,4.65rem)] leading-[1.03] font-extrabold tracking-[-0.035em] text-[var(--text)]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Journée des Étudiants{" "}
-              <span className="animate-jeb-wobble mt-1.5 inline-block max-w-full rounded-[var(--radius-lg)] bg-[#E4FC56] px-3 py-0.5 text-[clamp(1.4rem,4.6vw,3.35rem)] text-[#121512] shadow-[var(--shadow-sm)] sm:px-4">
+              <span className="animate-jeb-wobble mt-2 inline-block max-w-full rounded-[var(--radius-lg)] bg-[#E4FC56] px-3.5 py-0.5 text-[clamp(1.6rem,5.1vw,3.85rem)] text-[#121512] shadow-[var(--shadow-sm)] sm:px-4">
                 Biotechnologues
               </span>
             </h1>
@@ -275,16 +275,18 @@ export default async function HomePage() {
 
           <div className="min-w-0 lg:col-span-5">
             <ScrollParallax offsetY={-24} scaleEnd={0.97}>
-              <HeroBiotechStage filieres={data.filieres} />
+              <div className="animate-jeb-stage-rtl">
+                <HeroBiotechStage filieres={data.filieres} />
+              </div>
             </ScrollParallax>
           </div>
         </div>
       </section>
 
-      {/* 2. Bandeau identité institutionnelle */}
+      {/* 2. Bandeau identité institutionnelle (glisse par-dessus le Hero au défilement) */}
       <section
         aria-label="Organisateurs et devise"
-        className="border-y border-[var(--border)] bg-[var(--bg-elevated)] py-6"
+        className="relative z-10 rounded-t-[24px] border-y border-[var(--border)] bg-[var(--bg-elevated)] py-6 shadow-[0_-18px_44px_-22px_rgba(18,21,18,0.16)] sm:rounded-t-[32px]"
       >
         <div className="container-jeb flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -302,82 +304,87 @@ export default async function HomePage() {
       </section>
 
       {/* 3. 01 À propos + Jauges interactives Vonics */}
-      <section id="a-propos" className="container-jeb overflow-x-clip py-16 sm:py-24">
-        <div className="grid items-start gap-10 lg:grid-cols-12">
-          <Reveal variant="left" className="min-w-0 space-y-6 lg:col-span-6">
-            <SectionHeader
-              number={secAbout}
-              eyebrow="Vision JEB"
-              title="Une première, faite pour devenir une tradition"
-              subtitle="La JEB est la première grande journée qui réunit toutes les filières de l'ENSBBA autour de la science, de l'excellence et de la fraternité. Étudiants, enseignants, professionnels et habitants de Dassa-Zoumè : tout le monde est invité."
-            />
+      <section
+        id="a-propos"
+        className="relative z-[12] overflow-x-clip bg-[var(--bg)] py-16 shadow-[0_-18px_44px_-24px_rgba(18,21,18,0.1)] sm:py-24"
+      >
+        <div className="container-jeb">
+          <div className="grid items-start gap-10 lg:grid-cols-12">
+            <Reveal variant="left" className="min-w-0 space-y-6 lg:col-span-6">
+              <SectionHeader
+                number={secAbout}
+                eyebrow="Vision JEB"
+                title="Une première, faite pour devenir une tradition"
+                subtitle="La JEB est la première grande journée qui réunit toutes les filières de l'ENSBBA autour de la science, de l'excellence et de la fraternité. Étudiants, enseignants, professionnels et habitants de Dassa-Zoumè : tout le monde est invité."
+              />
 
-            <div className="grid gap-3.5 sm:grid-cols-2">
-              {[
-                {
-                  icon: FlaskConical,
-                  title: "Valoriser nos filières",
-                  desc: "Mettre en lumière le savoir-faire des cinq filières biotechnologiques et bioscientifiques.",
-                },
-                {
-                  icon: BookOpen,
-                  title: "Partager le savoir",
-                  desc: "Conférence, panel et présentations accessibles aux étudiants comme au grand public.",
-                },
-                {
-                  icon: Award,
-                  title: "Récompenser l'excellence",
-                  desc: "Cérémonie de distinction des meilleurs étudiants et concours scientifiques.",
-                },
-                {
-                  icon: Trophy,
-                  title: "Faire corps",
-                  desc: "Tournoi pré-JEB, pique-nique convivial, jeux collectifs et prestations culturelles.",
-                },
-              ].map((goal) => {
-                const Icon = goal.icon;
-                return (
-                  <Card key={goal.title} interactive className="space-y-2.5 p-5">
-                    <div
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--jeb-mint-100)] text-[#121512]"
-                      aria-hidden="true"
-                    >
-                      <Icon className="h-4 w-4 text-[#157A42]" />
-                    </div>
-                    <h3 className="text-[length:var(--text-base)] font-bold text-[var(--text)]">
-                      {goal.title}
-                    </h3>
-                    <p className="text-[length:var(--text-xs)] leading-relaxed text-[var(--text-muted)]">
-                      {goal.desc}
-                    </p>
-                  </Card>
-                );
-              })}
-            </div>
-
-            <Card className="border-dashed bg-[var(--bg-subtle)]">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
-                  Mot du comité d&apos;organisation
-                </span>
-                <Badge variant="neutral">Annoncé prochainement</Badge>
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                {[
+                  {
+                    icon: FlaskConical,
+                    title: "Valoriser nos filières",
+                    desc: "Mettre en lumière le savoir-faire des cinq filières biotechnologiques et bioscientifiques.",
+                  },
+                  {
+                    icon: BookOpen,
+                    title: "Partager le savoir",
+                    desc: "Conférence, panel et présentations accessibles aux étudiants comme au grand public.",
+                  },
+                  {
+                    icon: Award,
+                    title: "Récompenser l'excellence",
+                    desc: "Cérémonie de distinction des meilleurs étudiants et concours scientifiques.",
+                  },
+                  {
+                    icon: Trophy,
+                    title: "Faire corps",
+                    desc: "Tournoi pré-JEB, pique-nique convivial, jeux collectifs et prestations culturelles.",
+                  },
+                ].map((goal) => {
+                  const Icon = goal.icon;
+                  return (
+                    <Card key={goal.title} interactive className="space-y-2.5 p-5">
+                      <div
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--jeb-mint-100)] text-[#121512]"
+                        aria-hidden="true"
+                      >
+                        <Icon className="h-4 w-4 text-[#157A42]" />
+                      </div>
+                      <h3 className="text-[length:var(--text-base)] font-bold text-[var(--text)]">
+                        {goal.title}
+                      </h3>
+                      <p className="text-[length:var(--text-xs)] leading-relaxed text-[var(--text-muted)]">
+                        {goal.desc}
+                      </p>
+                    </Card>
+                  );
+                })}
               </div>
-              <p className="mt-2 text-[length:var(--text-sm)] text-[var(--text-muted)]">
-                La citation officielle du BSFE sera publiée ici dès validation.
-              </p>
-            </Card>
-          </Reveal>
 
-          <Reveal variant="right" delayMs={100} className="min-w-0 lg:col-span-6">
-            <FiliereImpactBars expectedParticipants={data.settings.expectedParticipants} />
-          </Reveal>
+              <Card className="border-dashed bg-[var(--bg-subtle)]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
+                    Mot du comité d&apos;organisation
+                  </span>
+                  <Badge variant="neutral">Annoncé prochainement</Badge>
+                </div>
+                <p className="mt-2 text-[length:var(--text-sm)] text-[var(--text-muted)]">
+                  La citation officielle du BSFE sera publiée ici dès validation.
+                </p>
+              </Card>
+            </Reveal>
+
+            <Reveal variant="right" delayMs={100} className="min-w-0 lg:col-span-6">
+              <FiliereImpactBars expectedParticipants={data.settings.expectedParticipants} />
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* 4. 02 Programme */}
       <section
         id="programme"
-        className="overflow-x-clip border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 sm:py-24"
+        className="relative z-[14] overflow-x-clip rounded-t-[24px] border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 shadow-[0_-18px_44px_-24px_rgba(18,21,18,0.12)] sm:rounded-t-[32px] sm:py-24"
       >
         <div className="container-jeb space-y-10">
           <Reveal variant="curtain">
@@ -445,29 +452,34 @@ export default async function HomePage() {
       </section>
 
       {/* 5. 03 J'y serai — Accordéon vert menthe interactif + aperçu affiche */}
-      <section id="j-y-serai" className="container-jeb overflow-x-clip py-16 sm:py-24">
-        <div className="grid items-start gap-10 lg:grid-cols-12">
-          <Reveal variant="left" className="min-w-0 space-y-6 lg:col-span-7">
-            <SectionHeader
-              number={secJys}
-              eyebrow="Notre parcours"
-              title="Montre que tu y seras"
-              subtitle="Trois étapes simples : crée ton affiche personnalisée, commande ton pass sur WhatsApp et récupère ton billet QR."
-            />
+      <section
+        id="j-y-serai"
+        className="relative z-[16] overflow-x-clip rounded-t-[24px] bg-[var(--bg)] py-16 shadow-[0_-18px_44px_-24px_rgba(18,21,18,0.12)] sm:rounded-t-[32px] sm:py-24"
+      >
+        <div className="container-jeb">
+          <div className="grid items-start gap-10 lg:grid-cols-12">
+            <Reveal variant="left" className="min-w-0 space-y-6 lg:col-span-7">
+              <SectionHeader
+                number={secJys}
+                eyebrow="Notre parcours"
+                title="Montre que tu y seras"
+                subtitle="Trois étapes simples : crée ton affiche personnalisée, commande ton pass sur WhatsApp et récupère ton billet QR."
+              />
 
-            <JySeraiModelAccordion />
-          </Reveal>
+              <JySeraiModelAccordion />
+            </Reveal>
 
-          <Reveal variant="right" delayMs={110} className="min-w-0 lg:col-span-5">
-            <JysPreviewTeaser />
-          </Reveal>
+            <Reveal variant="right" delayMs={110} className="min-w-0 lg:col-span-5">
+              <JysPreviewTeaser />
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* 6. 04 Billetterie — Comparatif épuré clair + Pack JEB menthe émeraude */}
       <section
         id="billetterie"
-        className="overflow-x-clip border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 sm:py-24"
+        className="relative z-[18] overflow-x-clip rounded-t-[24px] border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 shadow-[0_-18px_44px_-24px_rgba(18,21,18,0.12)] sm:rounded-t-[32px] sm:py-24"
       >
         <div className="container-jeb space-y-10">
           <Reveal variant="curtain">
@@ -600,70 +612,75 @@ export default async function HomePage() {
       </section>
 
       {/* 7. 05 Filières */}
-      <section id="filieres" className="container-jeb overflow-x-clip py-16 sm:py-24">
-        <Reveal variant="right">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <SectionHeader
-              number={secFilieres}
-              eyebrow="ENSBBA"
-              title="Cinq filières, une même famille"
-              subtitle="Chaque filière présente ses savoir-faire le vendredi et anime la cohésion le samedi."
-            />
-            <ButtonLink href="/filieres" variant="secondary" size="md">
-              Découvrir les filières
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-          </div>
-        </Reveal>
+      <section
+        id="filieres"
+        className="relative z-[20] overflow-x-clip rounded-t-[24px] bg-[var(--bg)] py-16 shadow-[0_-18px_44px_-24px_rgba(18,21,18,0.12)] sm:rounded-t-[32px] sm:py-24"
+      >
+        <div className="container-jeb">
+          <Reveal variant="right">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <SectionHeader
+                number={secFilieres}
+                eyebrow="ENSBBA"
+                title="Cinq filières, une même famille"
+                subtitle="Chaque filière présente ses savoir-faire le vendredi et anime la cohésion le samedi."
+              />
+              <ButtonLink href="/filieres" variant="secondary" size="md">
+                Découvrir les filières
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </ButtonLink>
+            </div>
+          </Reveal>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {data.filieres.map((filiere, filIdx) => (
-            <Reveal
-              key={filiere.code}
-              delayMs={filIdx * 70}
-              variant={filIdx % 2 === 0 ? "left" : "right"}
-            >
-              <Card
-                interactive
-                className="flex h-full flex-col justify-between gap-4 border-[var(--border)] bg-[var(--bg-elevated)] p-5"
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {data.filieres.map((filiere, filIdx) => (
+              <Reveal
+                key={filiere.code}
+                delayMs={filIdx * 70}
+                variant={filIdx % 2 === 0 ? "left" : "right"}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="inline-flex items-center rounded-[var(--radius-pill)] px-3 py-1 text-xs font-extrabold tracking-wide"
-                      style={{
-                        backgroundColor: filiere.accent,
-                        color: filiere.useDarkText ? "#121512" : "#FFFFFF",
-                      }}
+                <Card
+                  interactive
+                  className="flex h-full flex-col justify-between gap-4 border-[var(--border)] bg-[var(--bg-elevated)] p-5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className="inline-flex items-center rounded-[var(--radius-pill)] px-3 py-1 text-xs font-extrabold tracking-wide"
+                        style={{
+                          backgroundColor: filiere.accent,
+                          color: filiere.useDarkText ? "#121512" : "#FFFFFF",
+                        }}
+                      >
+                        {filiere.code}
+                      </span>
+                      <span
+                        className="h-2.5 w-2.5 rounded-full"
+                        style={{ backgroundColor: filiere.accent }}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <h3
+                      className="mt-4 text-[length:var(--text-base)] leading-snug font-bold text-[var(--text)]"
+                      style={{ fontFamily: "var(--font-display)" }}
                     >
-                      {filiere.code}
-                    </span>
-                    <span
-                      className="h-2.5 w-2.5 rounded-full"
-                      style={{ backgroundColor: filiere.accent }}
-                      aria-hidden="true"
-                    />
+                      {filiere.name}
+                    </h3>
                   </div>
-                  <h3
-                    className="mt-4 text-[length:var(--text-base)] leading-snug font-bold text-[var(--text)]"
-                    style={{ fontFamily: "var(--font-display)" }}
-                  >
-                    {filiere.name}
-                  </h3>
-                </div>
-                <p className="text-[length:var(--text-xs)] leading-relaxed text-[var(--text-muted)]">
-                  {filiere.shortDesc}
-                </p>
-              </Card>
-            </Reveal>
-          ))}
+                  <p className="text-[length:var(--text-xs)] leading-relaxed text-[var(--text-muted)]">
+                    {filiere.shortDesc}
+                  </p>
+                </Card>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* 8. 06 Partenaires + Affiche officielle Appel aux Sponsors */}
       <section
         id="partenaires"
-        className="overflow-x-clip border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 sm:py-24"
+        className="relative z-[22] overflow-x-clip rounded-t-[24px] border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 shadow-[0_-18px_44px_-24px_rgba(18,21,18,0.12)] sm:rounded-t-[32px] sm:py-24"
       >
         <div className="container-jeb space-y-8">
           <div className="grid items-center gap-8 lg:grid-cols-12">
@@ -769,90 +786,95 @@ export default async function HomePage() {
       </section>
 
       {/* 9. 07 Infos pratiques & FAQ */}
-      <section id="infos-faq" className="container-jeb overflow-x-clip py-16 sm:py-24">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <Reveal variant="left" className="min-w-0 space-y-6 lg:col-span-5">
-            <SectionHeader
-              number={secInfosFaq}
-              eyebrow="FAQ & Accès"
-              title="Infos pratiques & questions fréquentes"
-              subtitle="Tout ce qu'il faut pour préparer ta venue à Dassa-Zoumè."
-            />
+      <section
+        id="infos-faq"
+        className="relative z-[24] overflow-x-clip rounded-t-[24px] bg-[var(--bg)] py-16 shadow-[0_-18px_44px_-24px_rgba(18,21,18,0.12)] sm:rounded-t-[32px] sm:py-24"
+      >
+        <div className="container-jeb">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <Reveal variant="left" className="min-w-0 space-y-6 lg:col-span-5">
+              <SectionHeader
+                number={secInfosFaq}
+                eyebrow="FAQ & Accès"
+                title="Infos pratiques & questions fréquentes"
+                subtitle="Tout ce qu'il faut pour préparer ta venue à Dassa-Zoumè."
+              />
 
-            <div className="grid gap-3">
-              {[
-                {
-                  icon: MapPin,
-                  label: "Lieu",
-                  value: "ENSBBA, Centre universitaire de Dassa-Zoumè",
-                },
-                {
-                  icon: Compass,
-                  label: "Accès (Cotonou / Abomey / Bohicon / Savè)",
-                  value: "Itinéraires détaillés annoncés prochainement",
-                },
-                {
-                  icon: Utensils,
-                  label: "Restauration",
-                  value: "Collation vendredi offerte ; pique-nique samedi par filière/promotion",
-                },
-                {
-                  icon: ShieldCheck,
-                  label: "Tenue & règles",
-                  value:
-                    "Tee-shirt officiel conseillé, chaussures de sport le samedi · Fair-play et sécurité sur place",
-                },
-              ].map((info) => {
-                const Icon = info.icon;
-                return (
-                  <div
-                    key={info.label}
-                    className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 shadow-[var(--shadow-sm)]"
-                  >
-                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--jeb-mint-100)] text-[var(--secondary)]">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-bold tracking-wide text-[var(--text-muted)] uppercase">
-                        {info.label}
-                      </p>
-                      <p className="text-[length:var(--text-sm)] font-semibold text-[var(--text)]">
-                        {info.value}
-                      </p>
+              <div className="grid gap-3">
+                {[
+                  {
+                    icon: MapPin,
+                    label: "Lieu",
+                    value: "ENSBBA, Centre universitaire de Dassa-Zoumè",
+                  },
+                  {
+                    icon: Compass,
+                    label: "Accès (Cotonou / Abomey / Bohicon / Savè)",
+                    value: "Itinéraires détaillés annoncés prochainement",
+                  },
+                  {
+                    icon: Utensils,
+                    label: "Restauration",
+                    value: "Collation vendredi offerte ; pique-nique samedi par filière/promotion",
+                  },
+                  {
+                    icon: ShieldCheck,
+                    label: "Tenue & règles",
+                    value:
+                      "Tee-shirt officiel conseillé, chaussures de sport le samedi · Fair-play et sécurité sur place",
+                  },
+                ].map((info) => {
+                  const Icon = info.icon;
+                  return (
+                    <div
+                      key={info.label}
+                      className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 shadow-[var(--shadow-sm)]"
+                    >
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--jeb-mint-100)] text-[var(--secondary)]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-bold tracking-wide text-[var(--text-muted)] uppercase">
+                          {info.label}
+                        </p>
+                        <p className="text-[length:var(--text-sm)] font-semibold text-[var(--text)]">
+                          {info.value}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
 
-            <ButtonLink href="/infos-pratiques" variant="secondary" size="md">
-              Toutes les infos pratiques
-            </ButtonLink>
-          </Reveal>
-
-          <Reveal variant="right" delayMs={100} className="min-w-0 space-y-4 lg:col-span-7">
-            <Accordion
-              items={data.faqItems.map((q) => ({
-                id: q.id,
-                question: q.question,
-                answer: q.answer,
-              }))}
-            />
-            <div>
-              <ButtonLink href="/faq" variant="ghost" size="md">
-                <HelpCircle className="h-4 w-4" aria-hidden="true" />
-                Toute la FAQ
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ButtonLink href="/infos-pratiques" variant="secondary" size="md">
+                Toutes les infos pratiques
               </ButtonLink>
-            </div>
-          </Reveal>
+            </Reveal>
+
+            <Reveal variant="right" delayMs={100} className="min-w-0 space-y-4 lg:col-span-7">
+              <Accordion
+                items={data.faqItems.map((q) => ({
+                  id: q.id,
+                  question: q.question,
+                  answer: q.answer,
+                }))}
+              />
+              <div>
+                <ButtonLink href="/faq" variant="ghost" size="md">
+                  <HelpCircle className="h-4 w-4" aria-hidden="true" />
+                  Toute la FAQ
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </ButtonLink>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
       {/* 10. 08 Contact */}
       <section
         id="contact"
-        className="overflow-x-clip border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 sm:py-20"
+        className="relative z-[26] overflow-x-clip rounded-t-[24px] border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 shadow-[0_-18px_44px_-24px_rgba(18,21,18,0.12)] sm:rounded-t-[32px] sm:py-20"
       >
         <div className="container-jeb">
           <div className="grid items-center gap-8 lg:grid-cols-12">
@@ -903,34 +925,36 @@ export default async function HomePage() {
       </section>
 
       {/* 11. Clôture */}
-      <section className="container-jeb py-16 text-center sm:py-20">
-        <Reveal>
-          <div className="bg-vonics-mint-soft mx-auto max-w-2xl space-y-6 rounded-[var(--radius-xl)] border border-[var(--secondary)] p-8 shadow-[var(--shadow-md)] sm:p-12">
-            <p
-              className="text-[length:var(--text-3xl)] leading-tight font-extrabold text-[#121512]"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              On y va ?{" "}
-              <span
-                className="font-semibold text-[var(--secondary)]"
-                style={{ fontFamily: "var(--font-script)" }}
+      <section className="relative z-[28] rounded-t-[24px] bg-[var(--bg)] py-16 text-center shadow-[0_-18px_44px_-24px_rgba(18,21,18,0.1)] sm:rounded-t-[32px] sm:py-20">
+        <div className="container-jeb">
+          <Reveal>
+            <div className="bg-vonics-mint-soft mx-auto max-w-2xl space-y-6 rounded-[var(--radius-xl)] border border-[var(--secondary)] p-8 shadow-[var(--shadow-md)] sm:p-12">
+              <p
+                className="text-[length:var(--text-3xl)] leading-tight font-extrabold text-[#121512]"
+                style={{ fontFamily: "var(--font-display)" }}
               >
-                J&apos;y serai.
-              </span>
-            </p>
-            <p className="text-[length:var(--text-base)] font-medium text-[#121512]/80">
-              Rendez-vous les 5 &amp; 6 février 2027 à l&apos;ENSBBA de Dassa-Zoumè.
-            </p>
-            <div className="flex flex-col justify-center gap-3 sm:flex-row">
-              <ButtonLink href="/billetterie" variant="primary" size="lg">
-                Prendre mon pass
-              </ButtonLink>
-              <ButtonLink href="/j-y-serai" variant="secondary" size="lg">
-                Créer mon affiche
-              </ButtonLink>
+                On y va ?{" "}
+                <span
+                  className="font-semibold text-[var(--secondary)]"
+                  style={{ fontFamily: "var(--font-script)" }}
+                >
+                  J&apos;y serai.
+                </span>
+              </p>
+              <p className="text-[length:var(--text-base)] font-medium text-[#121512]/80">
+                Rendez-vous les 5 &amp; 6 février 2027 à l&apos;ENSBBA de Dassa-Zoumè.
+              </p>
+              <div className="flex flex-col justify-center gap-3 sm:flex-row">
+                <ButtonLink href="/billetterie" variant="primary" size="lg">
+                  Prendre mon pass
+                </ButtonLink>
+                <ButtonLink href="/j-y-serai" variant="secondary" size="lg">
+                  Créer mon affiche
+                </ButtonLink>
+              </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
     </>
   );

@@ -16,7 +16,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="bg-vonics-obsidian relative mt-16 overflow-hidden border-t border-[rgba(255,255,255,0.1)] pb-10 text-[#FFFFFF]">
+    <footer className="bg-vonics-obsidian relative z-30 mt-16 overflow-hidden rounded-t-[24px] border-t border-[rgba(255,255,255,0.1)] pb-10 text-[#FFFFFF] shadow-[0_-20px_48px_-24px_rgba(18,21,18,0.24)] sm:rounded-t-[32px]">
       {/* Anneaux orbitaux discrets style laboratoire biotech */}
       <svg
         aria-hidden="true"
