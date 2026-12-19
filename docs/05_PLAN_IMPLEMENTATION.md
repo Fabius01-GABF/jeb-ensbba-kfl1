@@ -39,12 +39,12 @@ Aujourd'hui : 18 déc. 2026 · Événement : 5 fév. 2027 → **≈ 7 semaines**
 **Fin :** une personne peut créer et partager son affiche en < 60 s sur un Android d'entrée de gamme.
 
 ## P2 — Contenu & précommande (26 déc–1ᵉʳ janv)
-- [ ] Pages : Programme, Filières, Pré-JEB football, Infos pratiques, Partenaires (+ formulaire), FAQ, Contact (+ formulaire), Comité, Intervenants, Culture, légales
-- [ ] Routes `/api/contact`, `/api/partners` (Zod + Turnstile + rate limit + stockage)
-- [ ] Programme depuis la base, onglets, `.ics`
-- [ ] **Précommande WhatsApp** : formulaire (produit, taille, qté, nom, tél) → crée `orders(pending, manual)` → ouvre `wa.me` pré-rempli avec référence
-- [ ] Admin minimal : login, liste commandes, bouton `Marquer payé`, export CSV
-- [ ] Revalidation à la demande
+- [x] Pages : Programme, Filières, Pré-JEB football, Infos pratiques, Partenaires (+ formulaire), FAQ, Contact (+ formulaire), Comité, Intervenants, Culture, légales
+- [x] Routes `/api/contact`, `/api/partners` (Zod + Turnstile + rate limit + stockage)
+- [x] Programme depuis la base, onglets, `.ics`
+- [x] **Précommande WhatsApp** : formulaire (produit, taille, qté, nom, tél) → crée `orders(pending, manual)` → ouvre `wa.me` pré-rempli avec référence
+- [x] Admin minimal : login, liste commandes, bouton `Marquer payé`, export CSV
+- [x] Revalidation à la demande
 **Fin :** on peut déjà encaisser manuellement et tracer chaque commande.
 
 ## P3 — Billetterie en ligne (2–10 janv)

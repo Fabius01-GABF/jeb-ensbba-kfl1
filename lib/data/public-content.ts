@@ -116,6 +116,147 @@ const FALLBACK_FAQ: FaqItemView[] = [
   },
 ];
 
+const FULL_FALLBACK_FAQ: FaqItemView[] = [
+  ...FALLBACK_FAQ,
+  {
+    id: 5,
+    question: "Combien ça coûte ?",
+    answer:
+      "Les tarifs indicatifs sont affichés sur la page Billetterie avec la mention « À confirmer » tant que la grille finale n'est pas arrêtée.",
+    category: "Billetterie",
+  },
+  {
+    id: 6,
+    question: "Que comprend le pass ?",
+    answer:
+      "L'accès aux deux jours et la restauration (à confirmer) ; le Pack inclut aussi le tee-shirt officiel.",
+    category: "Billetterie",
+  },
+  {
+    id: 7,
+    question: "Comment payer ?",
+    answer:
+      "Toutes les commandes sont confirmées et réglées par message WhatsApp auprès des numéros officiels affichés sur le site.",
+    category: "Billetterie",
+  },
+  {
+    id: 8,
+    question: "J'ai payé mais je n'ai pas encore mon billet.",
+    answer:
+      "Écris-nous directement sur WhatsApp avec ta référence de commande (JEB-27-XXXXX) pour vérification rapide.",
+    category: "Billetterie",
+  },
+  {
+    id: 9,
+    question: "Comment retirer mon tee-shirt ?",
+    answer: "À l'accueil le jour J, en présentant ton QR ou ta référence validée.",
+    category: "Billetterie",
+  },
+  {
+    id: 10,
+    question: "Puis-je commander pour un groupe ou une filière ?",
+    answer:
+      "Oui : tu peux passer une commande multiple (jusqu'à 10 par formulaire) ou nous contacter sur WhatsApp pour un groupe.",
+    category: "Billetterie",
+  },
+  {
+    id: 11,
+    question: "Je veux être partenaire ou sponsor.",
+    answer:
+      "Rends-toi sur la page Partenaires pour envoyer une proposition via le formulaire ou écrire sur WhatsApp.",
+    category: "Partenariat",
+  },
+  {
+    id: 12,
+    question: "Quel est le programme ?",
+    answer:
+      "Consulte la page Programme : les activités connues y figurent et les horaires précis seront publiés dès validation.",
+    category: "Programme",
+  },
+  {
+    id: 13,
+    question: "Je veux participer au tournoi de football ou aux concours.",
+    answer:
+      "Les modalités seront annoncées prochainement ; contacte la commission concernée via WhatsApp ou la page Contact.",
+    category: "Programme",
+  },
+  {
+    id: 14,
+    question: "Y a-t-il un remboursement ?",
+    answer: "Non, sauf annulation de l'événement (conditions à confirmer).",
+    category: "Billetterie",
+  },
+  {
+    id: 15,
+    question: "Quels sont les horaires et l'adresse exacte ?",
+    answer:
+      "Vendredi 5 et samedi 6 février 2027 à partir de 09h00, à l'ENSBBA (Centre universitaire de Dassa-Zoumè).",
+    category: "Général",
+  },
+];
+
+export interface TeamMemberView {
+  id: string;
+  fullName: string;
+  role: string | null;
+  commission: string | null;
+}
+
+export async function getAllFaqItems(): Promise<FaqItemView[]> {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !supabaseAnonKey) return FULL_FALLBACK_FAQ;
+
+  try {
+    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data } = await supabase
+      .from("faq_items")
+      .select("id, question, answer, category, sort")
+      .eq("published", true)
+      .order("sort");
+
+    if (data && data.length > 0) {
+      return data.map((q) => ({
+        id: q.id,
+        question: q.question,
+        answer: q.answer,
+        category: q.category ?? "Général",
+      }));
+    }
+  } catch {
+    // Repli seed
+  }
+  return FULL_FALLBACK_FAQ;
+}
+
+export async function getConsentedTeamMembers(): Promise<TeamMemberView[]> {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !supabaseAnonKey) return [];
+
+  try {
+    const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    const { data } = await supabase
+      .from("team_members")
+      .select("id, full_name, role, commission, sort")
+      .eq("consent", true)
+      .order("sort");
+
+    return (data ?? []).map((m) => ({
+      id: m.id,
+      fullName: m.full_name,
+      role: m.role,
+      commission: m.commission,
+    }));
+  } catch {
+    return [];
+  }
+}
+
 function getSeedFallback(): HomeContentData {
   const days: EventDayView[] = seedData.event_days.map((d) => ({
     slug: d.slug,
