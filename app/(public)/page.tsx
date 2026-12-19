@@ -37,6 +37,7 @@ import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScrollParallax } from "@/components/ui/ScrollParallax";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { getHomeContent } from "@/lib/data/public-content";
 import { formatFcfa } from "@/lib/format/fcfa";
@@ -170,19 +171,21 @@ export default async function HomePage() {
 
       {/* 1. Hero éditorial épuré style Vonics */}
       <section className="relative isolate overflow-x-clip bg-[var(--bg)] pt-8 pb-12 sm:pt-14 sm:pb-20">
-        {/* Visuel ENSBBA + dégradé doux uniquement en affichage mobile */}
+        {/* Visuel ENSBBA + dégradé doux uniquement en affichage mobile (avec parallaxe au défilement) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden md:hidden"
         >
-          <Image
-            src="/images/hero-ensbba-mobile.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[50%_22%] opacity-40"
-          />
+          <ScrollParallax offsetY={42} scaleEnd={1.07} className="absolute inset-0">
+            <Image
+              src="/images/hero-ensbba-mobile.jpg"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[50%_22%] opacity-40"
+            />
+          </ScrollParallax>
           <div
             className="absolute inset-0"
             style={{
@@ -197,13 +200,15 @@ export default async function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
         >
-          <div
-            className="animate-jeb-float-slow mx-auto h-[420px] max-w-[1100px] rounded-full opacity-55 blur-3xl"
-            style={{
-              background:
-                "radial-gradient(circle at 75% 35%, rgba(166,236,193,0.55) 0%, rgba(228,252,86,0.2) 45%, transparent 72%)",
-            }}
-          />
+          <ScrollParallax offsetY={28} scaleEnd={1.05} className="mx-auto max-w-[1100px]">
+            <div
+              className="animate-jeb-float-slow h-[420px] w-full rounded-full opacity-55 blur-3xl"
+              style={{
+                background:
+                  "radial-gradient(circle at 75% 35%, rgba(166,236,193,0.55) 0%, rgba(228,252,86,0.2) 45%, transparent 72%)",
+              }}
+            />
+          </ScrollParallax>
         </div>
 
         <div className="container-jeb grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -373,7 +378,7 @@ export default async function HomePage() {
         className="overflow-x-clip border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 sm:py-24"
       >
         <div className="container-jeb space-y-10">
-          <Reveal variant="left">
+          <Reveal variant="curtain">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <SectionHeader
                 number={secProgram}
@@ -396,10 +401,9 @@ export default async function HomePage() {
                 badgeVariant: "neutral" as const,
               };
               const dayItems = data.programItems.filter((item) => item.daySlug === day.slug);
-              const revealDir = dayIdx === 0 ? "left" : dayIdx === 2 ? "right" : "up";
 
               return (
-                <Reveal key={day.slug} delayMs={dayIdx * 90} variant={revealDir}>
+                <Reveal key={day.slug} delayMs={dayIdx * 110} variant="deck">
                   <Card
                     interactive
                     className={`flex h-full flex-col gap-3.5 ${
@@ -464,7 +468,7 @@ export default async function HomePage() {
         className="overflow-x-clip border-y border-[var(--border)] bg-[var(--bg-elevated)] py-16 sm:py-24"
       >
         <div className="container-jeb space-y-10">
-          <Reveal variant="left">
+          <Reveal variant="curtain">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <SectionHeader
                 number={secTickets}
@@ -483,10 +487,9 @@ export default async function HomePage() {
             {data.products.map((product, prodIdx) => {
               const isPack = product.kind === "pack";
               const waMessage = `Bonjour l'équipe JEB 2027, je souhaite réserver : ${product.name} (${formatFcfa(product.priceFcfa)}).`;
-              const cardDir = prodIdx === 0 ? "left" : prodIdx === 2 ? "right" : "scale";
 
               return (
-                <Reveal key={product.sku} delayMs={prodIdx * 90} variant={cardDir}>
+                <Reveal key={product.sku} delayMs={prodIdx * 110} variant="deck">
                   <Card
                     interactive
                     className={`flex h-full flex-col justify-between gap-5 ${

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MessageCircle, X } from "lucide-react";
@@ -13,12 +13,36 @@ export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
+    let rafId = 0;
+
+    const updateScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (progressRef.current) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        progressRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -38,10 +62,17 @@ export function Header() {
     <header
       className={`animate-jeb-header-in sticky top-0 z-40 h-[var(--header-h)] border-b transition-[box-shadow,background-color,border-color] duration-[var(--dur-fast)] ${
         scrolled
-          ? "border-[var(--border)] bg-[rgba(246,247,244,0.92)] shadow-[var(--shadow-sm)] backdrop-blur-md"
+          ? "border-[var(--border)] bg-[rgba(246,247,244,0.94)] shadow-[var(--shadow-sm)] backdrop-blur-md"
           : "border-[rgba(226,229,220,0.55)] bg-[rgba(246,247,244,0.82)] backdrop-blur-md"
       }`}
     >
+      {/* Barre de progression continue pilotée par le défilement */}
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        style={{ transform: "scaleX(0)" }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-[#157A42] via-[#22B463] to-[#E4FC56] will-change-transform motion-reduce:hidden"
+      />
       <div className="container-jeb flex h-full items-center justify-between gap-2 min-[360px]:gap-3">
         <Link href="/" className="min-w-0 shrink overflow-hidden rounded-[var(--radius-sm)] py-1">
           <JebLogo />
