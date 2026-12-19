@@ -43,12 +43,9 @@ export function Header() {
       }`}
     >
       <div className="container-jeb flex h-full items-center justify-between gap-3">
-        <Link
-          href="/"
-          aria-label={`${SITE_CONFIG.name} — Retour à l'accueil`}
-          className="shrink-0 rounded-[var(--radius-sm)] py-1"
-        >
+        <Link href="/" className="shrink-0 rounded-[var(--radius-sm)] py-1">
           <JebLogo />
+          <span className="sr-only"> — Retour à l&apos;accueil</span>
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
@@ -59,7 +56,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-[var(--radius-pill)] px-3.5 py-2 font-bold text-[var(--text-sm)] transition duration-[var(--dur-fast)] ${
+                className={`rounded-[var(--radius-pill)] px-3.5 py-2 text-[length:var(--text-sm)] font-bold transition duration-[var(--dur-fast)] ${
                   active
                     ? "bg-[var(--jeb-blue-100)] text-[var(--primary)]"
                     : "text-[var(--text)] hover:bg-[var(--jeb-blue-100)] hover:text-[var(--primary)]"
@@ -86,7 +83,7 @@ export function Header() {
             href="/billetterie"
             variant="primary"
             size="md"
-            className="!min-h-[44px] !px-3.5 text-xs sm:!px-4 sm:text-[var(--text-sm)]"
+            className="!min-h-[44px] !px-3.5 text-xs sm:!px-4 sm:text-[length:var(--text-sm)]"
           >
             Billetterie
           </ButtonLink>
@@ -118,7 +115,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`flex min-h-[44px] items-center rounded-[var(--radius-md)] px-4 font-bold text-[var(--text-base)] ${
+                  className={`flex min-h-[44px] items-center rounded-[var(--radius-md)] px-4 text-[length:var(--text-base)] font-bold ${
                     active
                       ? "bg-[var(--jeb-blue-100)] text-[var(--primary)]"
                       : "text-[var(--text)] hover:bg-[var(--jeb-ice-50)]"
@@ -130,13 +127,13 @@ export function Header() {
             })}
             <Link
               href="/mes-billets"
-              className="flex min-h-[44px] items-center rounded-[var(--radius-md)] px-4 font-bold text-[var(--text)] text-[var(--text-base)] hover:bg-[var(--jeb-ice-50)]"
+              className="flex min-h-[44px] items-center rounded-[var(--radius-md)] px-4 text-[length:var(--text-base)] font-bold text-[var(--text)] hover:bg-[var(--jeb-ice-50)]"
             >
               Mes billets
             </Link>
             <Link
               href="/contact"
-              className="flex min-h-[44px] items-center rounded-[var(--radius-md)] px-4 font-bold text-[var(--text)] text-[var(--text-base)] hover:bg-[var(--jeb-ice-50)]"
+              className="flex min-h-[44px] items-center rounded-[var(--radius-md)] px-4 text-[length:var(--text-base)] font-bold text-[var(--text)] hover:bg-[var(--jeb-ice-50)]"
             >
               Contact
             </Link>

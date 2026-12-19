@@ -23,7 +23,7 @@ export default function IntervenantsPage() {
         >
           Intervenants, jury &amp; marraine
         </h1>
-        <p className="max-w-2xl text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
           Les noms complets et biographies seront publiés dès validation officielle par la
           commission Scientifique et le BSFE.
         </p>
@@ -32,18 +32,18 @@ export default function IntervenantsPage() {
       <div className="grid gap-5 md:grid-cols-3">
         <Card accentColor="var(--jeb-amber-400)" className="space-y-3">
           <Sparkles className="h-5 w-5 text-[var(--jeb-amber-400)]" aria-hidden="true" />
-          <h2 className="font-bold text-[var(--text-xl)]">Marraine de l&apos;édition</h2>
+          <h2 className="text-[length:var(--text-xl)] font-bold">Marraine de l&apos;édition</h2>
           <Badge variant="neutral">Identité à confirmer</Badge>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Vice-Rectrice chargée des Affaires Académiques (à confirmer officiellement).
           </p>
         </Card>
 
         <Card accentColor="var(--jeb-blue-700)" className="space-y-3">
           <Mic className="h-5 w-5 text-[var(--primary)]" aria-hidden="true" />
-          <h2 className="font-bold text-[var(--text-xl)]">Panel scientifique</h2>
+          <h2 className="text-[length:var(--text-xl)] font-bold">Panel scientifique</h2>
           <Badge variant="neutral">Annoncé prochainement</Badge>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Conférence et session questions-réponses autour du thème « Sciences au service de
             l&apos;Homme ». Intervenants et sous-thème à annoncer.
           </p>
@@ -51,9 +51,9 @@ export default function IntervenantsPage() {
 
         <Card accentColor="var(--jeb-green-700)" className="space-y-3">
           <Award className="h-5 w-5 text-[var(--secondary)]" aria-hidden="true" />
-          <h2 className="font-bold text-[var(--text-xl)]">Jury scientifique</h2>
+          <h2 className="text-[length:var(--text-xl)] font-bold">Jury scientifique</h2>
           <Badge variant="neutral">Annoncé prochainement</Badge>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Membres du jury chargés d&apos;évaluer les concours scientifiques et les présentations
             des filières le vendredi 5 février 2027.
           </p>

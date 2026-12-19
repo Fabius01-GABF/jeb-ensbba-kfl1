@@ -54,7 +54,7 @@ export function Tabs({ items, defaultTabId, ariaLabel = "Onglets" }: TabsProps) 
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveId(tab.id)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-md)] px-4 py-2 font-bold text-[var(--text-sm)] transition ${
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-md)] px-4 py-2 text-[length:var(--text-sm)] font-bold transition ${
                 selected
                   ? "bg-[var(--primary)] text-[var(--jeb-white)] shadow-[var(--shadow-sm)]"
                   : "text-[var(--text-muted)] hover:bg-[var(--jeb-ice-50)] hover:text-[var(--text)]"

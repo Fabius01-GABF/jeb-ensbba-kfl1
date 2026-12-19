@@ -27,7 +27,7 @@ export function TextInput({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="font-bold text-[var(--text)] text-[var(--text-sm)]">
+      <label htmlFor={id} className="text-[length:var(--text-sm)] font-bold text-[var(--text)]">
         {label}
         {required && (
           <span className="ml-1 text-[var(--danger)]" aria-hidden="true">
@@ -40,13 +40,13 @@ export function TextInput({
         required={required}
         aria-invalid={Boolean(error) || undefined}
         aria-describedby={describedBy}
-        className={`min-h-[44px] w-full rounded-[var(--radius-md)] border bg-[var(--bg-elevated)] px-3.5 py-2.5 text-[var(--text)] text-[var(--text-base)] transition placeholder:text-[var(--jeb-ink-300)] focus:outline-none ${
+        className={`min-h-[44px] w-full rounded-[var(--radius-md)] border bg-[var(--bg-elevated)] px-3.5 py-2.5 text-[length:var(--text-base)] text-[var(--text)] transition placeholder:text-[var(--jeb-ink-300)] focus:outline-none ${
           error ? "border-[var(--danger)]" : "border-[var(--border)] focus:border-[var(--primary)]"
         } ${className}`}
         {...props}
       />
       {hint && !error && (
-        <p id={hintId} className="text-[var(--text-muted)] text-[var(--text-xs)]">
+        <p id={hintId} className="text-[length:var(--text-xs)] text-[var(--text-muted)]">
           {hint}
         </p>
       )}
@@ -54,7 +54,7 @@ export function TextInput({
         <p
           id={errorId}
           role="alert"
-          className="inline-flex items-center gap-1.5 font-semibold text-[var(--danger)] text-[var(--text-xs)]"
+          className="inline-flex items-center gap-1.5 text-[length:var(--text-xs)] font-semibold text-[var(--danger)]"
         >
           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{error}</span>
@@ -85,7 +85,7 @@ export function SelectField({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="font-bold text-[var(--text)] text-[var(--text-sm)]">
+      <label htmlFor={id} className="text-[length:var(--text-sm)] font-bold text-[var(--text)]">
         {label}
         {required && (
           <span className="ml-1 text-[var(--danger)]" aria-hidden="true">
@@ -98,7 +98,7 @@ export function SelectField({
         required={required}
         aria-invalid={Boolean(error) || undefined}
         aria-describedby={describedBy}
-        className={`min-h-[44px] w-full rounded-[var(--radius-md)] border bg-[var(--bg-elevated)] px-3.5 py-2.5 text-[var(--text)] text-[var(--text-base)] transition focus:outline-none ${
+        className={`min-h-[44px] w-full rounded-[var(--radius-md)] border bg-[var(--bg-elevated)] px-3.5 py-2.5 text-[length:var(--text-base)] text-[var(--text)] transition focus:outline-none ${
           error ? "border-[var(--danger)]" : "border-[var(--border)] focus:border-[var(--primary)]"
         } ${className}`}
         {...props}
@@ -110,7 +110,7 @@ export function SelectField({
         ))}
       </select>
       {hint && !error && (
-        <p id={hintId} className="text-[var(--text-muted)] text-[var(--text-xs)]">
+        <p id={hintId} className="text-[length:var(--text-xs)] text-[var(--text-muted)]">
           {hint}
         </p>
       )}
@@ -118,7 +118,7 @@ export function SelectField({
         <p
           id={errorId}
           role="alert"
-          className="inline-flex items-center gap-1.5 font-semibold text-[var(--danger)] text-[var(--text-xs)]"
+          className="inline-flex items-center gap-1.5 text-[length:var(--text-xs)] font-semibold text-[var(--danger)]"
         >
           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{error}</span>
@@ -146,7 +146,7 @@ export function TextareaField({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="font-bold text-[var(--text)] text-[var(--text-sm)]">
+      <label htmlFor={id} className="text-[length:var(--text-sm)] font-bold text-[var(--text)]">
         {label}
         {required && (
           <span className="ml-1 text-[var(--danger)]" aria-hidden="true">
@@ -159,13 +159,13 @@ export function TextareaField({
         required={required}
         aria-invalid={Boolean(error) || undefined}
         aria-describedby={describedBy}
-        className={`min-h-[110px] w-full rounded-[var(--radius-md)] border bg-[var(--bg-elevated)] px-3.5 py-2.5 text-[var(--text)] text-[var(--text-base)] transition placeholder:text-[var(--jeb-ink-300)] focus:outline-none ${
+        className={`min-h-[110px] w-full rounded-[var(--radius-md)] border bg-[var(--bg-elevated)] px-3.5 py-2.5 text-[length:var(--text-base)] text-[var(--text)] transition placeholder:text-[var(--jeb-ink-300)] focus:outline-none ${
           error ? "border-[var(--danger)]" : "border-[var(--border)] focus:border-[var(--primary)]"
         } ${className}`}
         {...props}
       />
       {hint && !error && (
-        <p id={hintId} className="text-[var(--text-muted)] text-[var(--text-xs)]">
+        <p id={hintId} className="text-[length:var(--text-xs)] text-[var(--text-muted)]">
           {hint}
         </p>
       )}
@@ -173,7 +173,7 @@ export function TextareaField({
         <p
           id={errorId}
           role="alert"
-          className="inline-flex items-center gap-1.5 font-semibold text-[var(--danger)] text-[var(--text-xs)]"
+          className="inline-flex items-center gap-1.5 text-[length:var(--text-xs)] font-semibold text-[var(--danger)]"
         >
           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{error}</span>

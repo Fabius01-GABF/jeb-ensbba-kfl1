@@ -24,7 +24,7 @@ export function BottomBar() {
           href="/j-y-serai"
           variant="secondary"
           size="md"
-          className="!min-h-[44px] !px-3 text-center text-[var(--text-xs)] sm:text-[var(--text-sm)]"
+          className="!min-h-[44px] !px-3 text-center text-[length:var(--text-xs)] sm:text-[length:var(--text-sm)]"
         >
           Créer mon affiche
         </ButtonLink>
@@ -32,7 +32,7 @@ export function BottomBar() {
           href="/billetterie"
           variant="primary"
           size="md"
-          className="!min-h-[44px] !px-3 text-center text-[var(--text-xs)] sm:text-[var(--text-sm)]"
+          className="!min-h-[44px] !px-3 text-center text-[length:var(--text-xs)] sm:text-[length:var(--text-sm)]"
         >
           Prendre mon pass
         </ButtonLink>

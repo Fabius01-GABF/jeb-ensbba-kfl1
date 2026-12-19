@@ -91,14 +91,16 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
         >
           {page.title}
         </h1>
-        <p className="text-[var(--text-base)] text-[var(--text-muted)]">{page.subtitle}</p>
+        <p className="text-[length:var(--text-base)] text-[var(--text-muted)]">{page.subtitle}</p>
       </div>
 
       <div className="space-y-4">
         {page.sections.map((sec) => (
           <Card key={sec.heading} className="space-y-2">
-            <h2 className="font-bold text-[var(--primary)] text-[var(--text-lg)]">{sec.heading}</h2>
-            <p className="leading-relaxed text-[var(--text-muted)] text-[var(--text-sm)]">
+            <h2 className="text-[length:var(--text-lg)] font-bold text-[var(--primary)]">
+              {sec.heading}
+            </h2>
+            <p className="text-[length:var(--text-sm)] leading-relaxed text-[var(--text-muted)]">
               {sec.body}
             </p>
           </Card>

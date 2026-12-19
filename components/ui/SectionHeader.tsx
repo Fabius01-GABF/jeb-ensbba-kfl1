@@ -21,7 +21,7 @@ export function SectionHeader({
     <div className={`max-w-2xl ${alignment}`}>
       {number && (
         <span
-          className="block leading-none font-semibold text-[var(--text-2xl)]"
+          className="block text-[length:var(--text-2xl)] leading-none font-semibold"
           style={{
             fontFamily: "var(--font-script)",
             color: inverse ? "var(--jeb-amber-400)" : "var(--jeb-red-600)",
@@ -42,7 +42,7 @@ export function SectionHeader({
       </h2>
       {subtitle && (
         <p
-          className="mt-2 text-[var(--text-base)]"
+          className="mt-2 text-[length:var(--text-base)]"
           style={{
             color: inverse ? "rgba(255,255,255,0.84)" : "var(--text-muted)",
           }}

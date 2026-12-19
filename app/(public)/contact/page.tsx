@@ -25,7 +25,7 @@ export default function ContactPage() {
         >
           Contact
         </h1>
-        <p className="max-w-2xl text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
           Une question ? On te répond vite sur WhatsApp, ou laisse-nous un message via le formulaire
           ci-dessous.
         </p>
@@ -34,8 +34,10 @@ export default function ContactPage() {
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-5">
           <Card className="space-y-4">
-            <h2 className="font-bold text-[var(--text-xl)]">WhatsApp officiel (prioritaire)</h2>
-            <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+            <h2 className="text-[length:var(--text-xl)] font-bold">
+              WhatsApp officiel (prioritaire)
+            </h2>
+            <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
               Pour les commandes de pass/tee-shirts, les partenariats ou une réponse rapide :
             </p>
             <div className="flex flex-col gap-2.5">

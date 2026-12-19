@@ -20,7 +20,7 @@ export default function MesBilletsPage() {
         >
           Retrouver mes billets
         </h1>
-        <p className="text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="text-[length:var(--text-base)] text-[var(--text-muted)]">
           Saisis le numéro WhatsApp utilisé lors de la commande et ta référence{" "}
           <code>JEB-27-XXXXX</code> pour afficher et télécharger tes billets QR.
         </p>

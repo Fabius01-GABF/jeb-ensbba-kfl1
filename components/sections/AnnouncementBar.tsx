@@ -15,7 +15,7 @@ export function AnnouncementBar() {
       aria-label="Annonce JEB 2027"
       className="border-b border-[rgba(255,255,255,0.16)] bg-[var(--jeb-navy-900)] text-[var(--jeb-white)]"
     >
-      <div className="container-jeb flex min-h-[42px] items-center justify-between gap-2 py-1.5 text-[var(--text-xs)] sm:text-[var(--text-sm)]">
+      <div className="container-jeb flex min-h-[42px] items-center justify-between gap-2 py-1.5 text-[length:var(--text-xs)] sm:text-[length:var(--text-sm)]">
         <Link
           href="/billetterie"
           className="inline-flex flex-wrap items-center gap-1.5 font-semibold hover:underline"

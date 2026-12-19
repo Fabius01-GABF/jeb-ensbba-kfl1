@@ -32,7 +32,7 @@ export function Accordion({ items }: AccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId((prev) => (prev === item.id ? null : item.id))}
-                className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left font-bold text-[var(--text)] text-[var(--text-base)] transition hover:bg-[var(--jeb-ice-50)]"
+                className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left text-[length:var(--text-base)] font-bold text-[var(--text)] transition hover:bg-[var(--jeb-ice-50)]"
               >
                 <span>{item.question}</span>
                 <span
@@ -48,7 +48,7 @@ export function Accordion({ items }: AccordionProps) {
               role="region"
               aria-labelledby={buttonId}
               hidden={!isOpen}
-              className="px-5 pb-5 leading-relaxed text-[var(--text-muted)] text-[var(--text-sm)]"
+              className="px-5 pb-5 text-[length:var(--text-sm)] leading-relaxed text-[var(--text-muted)]"
             >
               {item.answer}
             </div>

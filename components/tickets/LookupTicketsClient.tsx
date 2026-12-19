@@ -93,7 +93,7 @@ export function LookupTicketsClient() {
 
       {result && (
         <div className="space-y-4">
-          <h2 className="font-extrabold text-[var(--text-xl)]">
+          <h2 className="text-[length:var(--text-xl)] font-extrabold">
             Billets de {result.buyerName} ({result.reference})
           </h2>
           <TicketCardsClient tickets={result.tickets} />

@@ -17,12 +17,12 @@ export function Footer() {
             <div className="inline-flex rounded-[var(--radius-md)] bg-[var(--jeb-white)] px-3 py-2 text-[var(--jeb-ink-900)]">
               <JebLogo />
             </div>
-            <p className="max-w-sm text-[var(--text-sm)] opacity-85">
+            <p className="max-w-sm text-[length:var(--text-sm)] opacity-85">
               {SITE_CONFIG.fullName} ({SITE_CONFIG.edition}) · {SITE_CONFIG.datesLabel} ·{" "}
               {SITE_CONFIG.venue}.
             </p>
             <p
-              className="font-semibold text-[var(--text-xl)]"
+              className="text-[length:var(--text-xl)] font-semibold"
               style={{ fontFamily: "var(--font-script)", color: "var(--jeb-amber-400)" }}
             >
               « {SITE_CONFIG.tagline} »
@@ -35,10 +35,10 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h2 className="font-bold tracking-wider text-[var(--jeb-amber-400)] text-[var(--text-sm)] uppercase">
+            <h2 className="text-[length:var(--text-sm)] font-bold tracking-wider text-[var(--jeb-amber-400)] uppercase">
               Explorer
             </h2>
-            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[var(--text-sm)]">
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[length:var(--text-sm)]">
               {FOOTER_NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -53,10 +53,10 @@ export function Footer() {
           </div>
 
           <div className="space-y-3 md:col-span-3">
-            <h2 className="font-bold tracking-wider text-[var(--jeb-amber-400)] text-[var(--text-sm)] uppercase">
+            <h2 className="text-[length:var(--text-sm)] font-bold tracking-wider text-[var(--jeb-amber-400)] uppercase">
               WhatsApp officiel
             </h2>
-            <div className="flex flex-col gap-2 text-[var(--text-sm)]">
+            <div className="flex flex-col gap-2 text-[length:var(--text-sm)]">
               <a
                 href={buildWhatsAppUrl(SITE_CONFIG.whatsappPrimary, "Bonjour l'équipe JEB 2027 !")}
                 target="_blank"
@@ -79,13 +79,13 @@ export function Footer() {
                 <span>{SITE_CONFIG.whatsappSecondaryDisplay}</span>
               </a>
             </div>
-            <p className="text-[var(--text-xs)] opacity-75">
+            <p className="text-[length:var(--text-xs)] opacity-75">
               Réseaux sociaux : à confirmer avec le BSFE.
             </p>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-[rgba(255,255,255,0.14)] pt-6 text-[var(--text-xs)] opacity-80 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-[rgba(255,255,255,0.14)] pt-6 text-[length:var(--text-xs)] opacity-80 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-4">
             <span>© 2027 {SITE_CONFIG.organizer}</span>
             {LEGAL_LINKS.map((link) => (

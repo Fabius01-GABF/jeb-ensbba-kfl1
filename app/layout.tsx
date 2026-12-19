@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Caveat, Plus_Jakarta_Sans } from "next/font/google";
+import Script from "next/script";
 import { SITE_CONFIG } from "@/lib/site";
 import "./globals.css";
 
@@ -32,6 +33,16 @@ export const metadata: Metadata = {
   },
   description:
     "1ʳᵉ édition les 5 & 6 février 2027 à l'ENSBBA Dassa-Zoumè. Pass, tee-shirt officiel, programme, filières. Crée ton affiche J'y serai.",
+  openGraph: {
+    type: "website",
+    locale: "fr_BJ",
+    siteName: SITE_CONFIG.name,
+    images: [{ url: "/og", width: 1200, height: 630, alt: "JEB 2027 — ENSBBA Dassa-Zoumè" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og"],
+  },
 };
 
 export default function RootLayout({
@@ -39,9 +50,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const umamiId = process.env.NEXT_PUBLIC_UMAMI_ID;
+
   return (
     <html lang="fr" className={`${bricolage.variable} ${plusJakarta.variable} ${caveat.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {umamiId && (
+          <Script
+            src="https://cloud.umami.is/script.js"
+            data-website-id={umamiId}
+            strategy="afterInteractive"
+          />
+        )}
+      </body>
     </html>
   );
 }

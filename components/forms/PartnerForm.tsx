@@ -65,7 +65,7 @@ export function PartnerForm() {
           <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
           <span>Proposition enregistrée !</span>
         </div>
-        <p className="text-[var(--jeb-ink-900)] text-[var(--text-sm)]">
+        <p className="text-[length:var(--text-sm)] text-[var(--jeb-ink-900)]">
           Merci pour votre intérêt envers la 1ʳᵉ JEB. La commission Finances &amp; Sponsoring vous
           recontactera très rapidement.
         </p>

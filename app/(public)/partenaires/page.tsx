@@ -16,6 +16,18 @@ export const metadata: Metadata = {
   title: "Devenir partenaire de la JEB 2027",
   description:
     "+700 participants attendus à l'ENSBBA Dassa-Zoumè. Soutenez la 1ʳᵉ Journée des Étudiants Biotechnologues.",
+  openGraph: {
+    title: "Devenir partenaire de la JEB 2027",
+    description: "+700 participants attendus · Soutenez la 1ʳᵉ JEB à l'ENSBBA Dassa-Zoumè.",
+    images: [
+      {
+        url: "/og?title=Devenir+partenaire+JEB+2027&subtitle=%2B700+participants+attendus+%C2%B7+ENSBBA+Dassa-Zoum%C3%A8",
+        width: 1200,
+        height: 630,
+        alt: "Partenaires JEB 2027",
+      },
+    ],
+  },
 };
 
 export default async function PartenairesPage() {
@@ -32,7 +44,7 @@ export default async function PartenairesPage() {
         >
           Devenez partenaire de la 1ʳᵉ JEB
         </h1>
-        <p className="max-w-2xl text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
           Étudiants, enseignants, chercheurs, professionnels de la santé/agroalimentaire et
           habitants des Collines : associez votre image à la jeunesse scientifique béninoise.
         </p>
@@ -85,22 +97,22 @@ export default async function PartenairesPage() {
         ].map((item) => (
           <Card key={item.title} accentColor="var(--jeb-blue-700)" className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-bold text-[var(--text-lg)]">{item.title}</h2>
+              <h2 className="text-[length:var(--text-lg)] font-bold">{item.title}</h2>
               <Badge variant="neutral">À confirmer</Badge>
             </div>
-            <p className="text-[var(--text-muted)] text-[var(--text-sm)]">{item.desc}</p>
+            <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">{item.desc}</p>
           </Card>
         ))}
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-7">
-          <h2 className="font-extrabold text-[var(--text-2xl)]">Formulaire partenaire</h2>
+          <h2 className="text-[length:var(--text-2xl)] font-extrabold">Formulaire partenaire</h2>
           <PartnerForm />
         </div>
 
         <div className="space-y-4 lg:col-span-5">
-          <h2 className="font-extrabold text-[var(--text-2xl)]">Partenaires confirmés</h2>
+          <h2 className="text-[length:var(--text-2xl)] font-extrabold">Partenaires confirmés</h2>
           <Card className="border-dashed">
             {data.partners.length > 0 ? (
               <ul className="space-y-2">
@@ -115,7 +127,7 @@ export default async function PartenairesPage() {
                 ))}
               </ul>
             ) : (
-              <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+              <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
                 Les partenaires officiels confirmés seront publiés ici prochainement.
               </p>
             )}

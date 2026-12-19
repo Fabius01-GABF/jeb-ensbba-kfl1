@@ -68,7 +68,7 @@ export function ProgramExplorer({ days, items }: ProgramExplorerProps) {
         <div className="space-y-4">
           {dayItems.length === 0 ? (
             <Card>
-              <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+              <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
                 Aucune activité ne correspond à ce filtre pour cette journée.
               </p>
             </Card>
@@ -94,8 +94,8 @@ export function ProgramExplorer({ days, items }: ProgramExplorerProps) {
                           {item.timeLabel}
                         </Badge>
                       </div>
-                      <h3 className="font-bold text-[var(--text-lg)]">{item.title}</h3>
-                      <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+                      <h3 className="text-[length:var(--text-lg)] font-bold">{item.title}</h3>
+                      <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
                         {item.description}
                       </p>
                       {item.location && (

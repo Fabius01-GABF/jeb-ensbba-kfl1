@@ -30,7 +30,7 @@ export function Countdown({ startsAtIso, endsAtIso }: CountdownProps) {
       <div className="inline-flex flex-wrap items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--jeb-green-500)] bg-[var(--jeb-green-100)] px-5 py-3.5 text-[var(--jeb-ink-900)]">
         <Badge variant="green">EN DIRECT</Badge>
         <span
-          className="font-extrabold text-[var(--text-lg)]"
+          className="text-[length:var(--text-lg)] font-extrabold"
           style={{ fontFamily: "var(--font-display)" }}
         >
           La JEB a commencé !
@@ -44,7 +44,7 @@ export function Countdown({ startsAtIso, endsAtIso }: CountdownProps) {
       <div className="inline-flex flex-wrap items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-elevated)] px-5 py-3.5 shadow-[var(--shadow-sm)]">
         <Badge variant="amber">1ʳᵉ édition clôturée</Badge>
         <span
-          className="font-extrabold text-[var(--primary)] text-[var(--text-lg)]"
+          className="text-[length:var(--text-lg)] font-extrabold text-[var(--primary)]"
           style={{ fontFamily: "var(--font-display)" }}
         >
           Merci d&apos;avoir fait la JEB 2027
@@ -66,7 +66,7 @@ export function Countdown({ startsAtIso, endsAtIso }: CountdownProps) {
       aria-label="Compte à rebours jusqu'au 5 février 2027"
       className="space-y-2"
     >
-      <p className="font-bold tracking-wider text-[var(--text-muted)] text-[var(--text-xs)] uppercase">
+      <p className="text-[length:var(--text-xs)] font-bold tracking-wider text-[var(--text-muted)] uppercase">
         Plus que
       </p>
       <div className="grid max-w-sm grid-cols-4 gap-2 sm:gap-3">
@@ -76,7 +76,7 @@ export function Countdown({ startsAtIso, endsAtIso }: CountdownProps) {
             className="flex flex-col items-center justify-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] px-2 py-2.5 shadow-[var(--shadow-sm)]"
           >
             <span
-              className="leading-none font-extrabold text-[var(--primary)] text-[var(--text-2xl)] tabular-nums"
+              className="text-[length:var(--text-2xl)] leading-none font-extrabold text-[var(--primary)] tabular-nums"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {b.value}

@@ -104,8 +104,8 @@ export function CatalogClient({ products }: CatalogClientProps) {
                   </div>
                 )}
 
-                <h2 className="font-bold text-[var(--text-xl)]">{product.name}</h2>
-                <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+                <h2 className="text-[length:var(--text-xl)] font-bold">{product.name}</h2>
+                <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
                   {product.description}
                 </p>
 
@@ -156,7 +156,7 @@ export function CatalogClient({ products }: CatalogClientProps) {
               <div className="space-y-3 border-t border-[var(--border)] pt-4">
                 <div className="flex items-center justify-between gap-2">
                   <p
-                    className="font-extrabold text-[var(--primary)] text-[var(--text-2xl)]"
+                    className="text-[length:var(--text-2xl)] font-extrabold text-[var(--primary)]"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     {formatFcfa(product.priceFcfa)}
@@ -271,10 +271,10 @@ export function CatalogClient({ products }: CatalogClientProps) {
       {/* Groupes / filières */}
       <div className="flex flex-col items-start justify-between gap-4 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg-elevated)] p-5 sm:flex-row sm:items-center">
         <div>
-          <h3 className="font-bold text-[var(--text-lg)]">
+          <h3 className="text-[length:var(--text-lg)] font-bold">
             Commande pour un groupe ou une filière ?
           </h3>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Plus de 10 participants ? Écris directement au BSFE sur WhatsApp.
           </p>
         </div>
@@ -320,7 +320,7 @@ export function CatalogClient({ products }: CatalogClientProps) {
               href="/billetterie/panier"
               variant="primary"
               size="md"
-              className="!min-h-[44px] shrink-0 !px-4 text-xs sm:text-[var(--text-sm)]"
+              className="!min-h-[44px] shrink-0 !px-4 text-xs sm:text-[length:var(--text-sm)]"
             >
               Voir mon panier →
             </ButtonLink>

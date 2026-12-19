@@ -17,7 +17,7 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 export function Badge({ variant = "neutral", className = "", children, ...props }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] px-3 py-1 font-bold tracking-wider text-[var(--text-xs)] uppercase ${BADGE_CLASSES[variant]} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] px-3 py-1 text-[length:var(--text-xs)] font-bold tracking-wider uppercase ${BADGE_CLASSES[variant]} ${className}`}
       {...props}
     >
       {children}

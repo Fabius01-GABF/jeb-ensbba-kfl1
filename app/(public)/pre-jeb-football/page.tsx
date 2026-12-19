@@ -28,7 +28,7 @@ export default function PreJebFootballPage() {
         >
           Tournoi de football inter-promotions
         </h1>
-        <p className="max-w-2xl text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
           Avant les deux grands jours de la JEB, les promotions de l&apos;ENSBBA s&apos;affrontent
           sur le terrain pour lancer la dynamique collective dans un esprit de fair-play.
         </p>
@@ -37,9 +37,9 @@ export default function PreJebFootballPage() {
       <div className="grid gap-5 md:grid-cols-3">
         <Card accentColor="var(--jeb-amber-400)" className="space-y-2.5">
           <Calendar className="h-5 w-5 text-[var(--primary)]" aria-hidden="true" />
-          <h2 className="font-bold text-[var(--text-lg)]">Calendrier &amp; matchs</h2>
+          <h2 className="text-[length:var(--text-lg)] font-bold">Calendrier &amp; matchs</h2>
           <Badge variant="neutral">Annoncé prochainement</Badge>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Les dates des rencontres et les poules seront publiées dès validation par la commission
             Sport.
           </p>
@@ -47,9 +47,9 @@ export default function PreJebFootballPage() {
 
         <Card accentColor="var(--jeb-green-700)" className="space-y-2.5">
           <ShieldCheck className="h-5 w-5 text-[var(--secondary)]" aria-hidden="true" />
-          <h2 className="font-bold text-[var(--text-lg)]">Règlement &amp; fair-play</h2>
+          <h2 className="text-[length:var(--text-lg)] font-bold">Règlement &amp; fair-play</h2>
           <Badge variant="neutral">À confirmer</Badge>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Fair-play obligatoire et respect strict des consignes de sécurité et de la commission
             Sport.
           </p>
@@ -57,8 +57,8 @@ export default function PreJebFootballPage() {
 
         <Card accentColor="var(--jeb-blue-700)" className="space-y-2.5">
           <Trophy className="h-5 w-5 text-[var(--primary)]" aria-hidden="true" />
-          <h2 className="font-bold text-[var(--text-lg)]">Inscrire une promotion</h2>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <h2 className="text-[length:var(--text-lg)] font-bold">Inscrire une promotion</h2>
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Tu représentes une promotion et veux obtenir les modalités ? Contacte la commission
             Sport sur WhatsApp.
           </p>

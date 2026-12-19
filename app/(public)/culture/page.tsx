@@ -28,7 +28,7 @@ export default function CulturePage() {
         >
           Culture &amp; animations
         </h1>
-        <p className="max-w-2xl text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
           Le samedi, la culture est à l&apos;honneur : l&apos;AEROP (étudiants ressortissants de
           l&apos;Ouémé-Plateau) et l&apos;AEMAD (ressortissants de Mahi-Dassa) montent sur scène,
           rejoints par d&apos;autres associations et des jeux collectifs.
@@ -44,7 +44,7 @@ export default function CulturePage() {
             </span>
             <Badge variant="neutral">Programmation à affiner</Badge>
           </div>
-          <ul className="space-y-2 text-[var(--text-sm)]">
+          <ul className="space-y-2 text-[length:var(--text-sm)]">
             <li>
               <strong>AEROP</strong> — Étudiants ressortissants de l&apos;Ouémé-Plateau
             </li>
@@ -62,7 +62,7 @@ export default function CulturePage() {
             <Gamepad2 className="h-5 w-5" aria-hidden="true" />
             Jeux &amp; activités récréatives
           </span>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Jeux collectifs animés avec le <strong>Club RFI</strong> et la{" "}
             <strong>Cellule Jeux FEUA</strong>, en parallèle du pique-nique par filière et
             promotion.

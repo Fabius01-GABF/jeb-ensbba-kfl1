@@ -44,7 +44,7 @@ export default async function ComitePage() {
         >
           Comité d&apos;organisation
         </h1>
-        <p className="max-w-2xl text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
           La 1ʳᵉ édition de la JEB est portée par le BSFE de l&apos;ENSBBA et dix commissions
           thématiques mobilisées avec nos clubs partenaires.
         </p>
@@ -57,13 +57,13 @@ export default async function ComitePage() {
               <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
               <h2>{c.name}</h2>
             </div>
-            <p className="text-[var(--text-muted)] text-[var(--text-sm)]">{c.detail}</p>
+            <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">{c.detail}</p>
           </Card>
         ))}
       </div>
 
       <Card className="border-dashed">
-        <h2 className="font-bold text-[var(--text-lg)]">Responsables de commissions</h2>
+        <h2 className="text-[length:var(--text-lg)] font-bold">Responsables de commissions</h2>
         {members.length > 0 ? (
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {members.map((m) => (
@@ -80,7 +80,7 @@ export default async function ComitePage() {
             ))}
           </div>
         ) : (
-          <p className="mt-2 text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="mt-2 text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Les noms des responsables seront affichés ici après validation et accord de chacun
             (annoncé prochainement).
           </p>

@@ -112,7 +112,7 @@ export default async function CommandePage({ params }: { params: Promise<{ ref: 
 
           {order.status === "paid" && tickets.length > 0 && (
             <div className="space-y-4">
-              <h2 className="font-extrabold text-[var(--text-xl)]">
+              <h2 className="text-[length:var(--text-xl)] font-extrabold">
                 Tes billets QR ({tickets.length})
               </h2>
               <TicketCardsClient tickets={tickets} />

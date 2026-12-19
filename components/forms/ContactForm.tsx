@@ -53,7 +53,7 @@ export function ContactForm() {
           <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
           <span>Message envoyé !</span>
         </div>
-        <p className="text-[var(--jeb-ink-900)] text-[var(--text-sm)]">
+        <p className="text-[length:var(--text-sm)] text-[var(--jeb-ink-900)]">
           Merci ! L&apos;équipe BSFE a bien reçu ton message et te répondra rapidement.
         </p>
         <Button variant="secondary" onClick={() => setSent(false)}>

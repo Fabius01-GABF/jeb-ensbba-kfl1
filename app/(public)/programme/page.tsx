@@ -11,6 +11,18 @@ export const metadata: Metadata = {
   title: "Programme de la JEB 2027 — 5 & 6 février",
   description:
     "Pré-JEB football, Journée scientifique du vendredi 5 février et Cohésion & détente du samedi 6 février à l'ENSBBA Dassa-Zoumè.",
+  openGraph: {
+    title: "Programme de la JEB 2027 — 5 & 6 février",
+    description: "Pré-JEB foot, journée scientifique du vendredi et cohésion/culture du samedi.",
+    images: [
+      {
+        url: "/og?title=Programme+JEB+2027&subtitle=Pr%C3%A9-JEB+foot+%C2%B7+Vendredi+scientifique+%C2%B7+Samedi+coh%C3%A9sion",
+        width: 1200,
+        height: 630,
+        alt: "Programme JEB 2027",
+      },
+    ],
+  },
 };
 
 export default async function ProgrammePage() {
@@ -27,7 +39,7 @@ export default async function ProgrammePage() {
         >
           Programme de la JEB 2027
         </h1>
-        <p className="max-w-2xl text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
           Les horaires précis sont en cours de validation par le comité scientifique et
           d&apos;organisation : aucune heure n&apos;est inventée à l&apos;avance.
         </p>

@@ -44,7 +44,7 @@ export default function StyleguidePage() {
         >
           Styleguide JEB 2027
         </h1>
-        <p className="max-w-2xl text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
           Référentiel visuel issu de <code>docs/04_DESIGN_SYSTEM.md</code> et{" "}
           <code>technical/tokens.css</code> : couleurs, typographies, composants, billet et gabarits
           « J&apos;y serai ».
@@ -70,7 +70,7 @@ export default function StyleguidePage() {
               >
                 {c.hex}
               </div>
-              <div className="p-3 font-semibold text-[var(--text-xs)]">{c.name}</div>
+              <div className="p-3 text-[length:var(--text-xs)] font-semibold">{c.name}</div>
             </div>
           ))}
         </div>
@@ -121,7 +121,7 @@ export default function StyleguidePage() {
             <span className="text-xs font-bold text-[var(--text-muted)] uppercase">
               Corps — Plus Jakarta Sans 400 / 500 / 700
             </span>
-            <p className="mt-1 max-w-prose text-[var(--text)] text-[var(--text-base)]">
+            <p className="mt-1 max-w-prose text-[length:var(--text-base)] text-[var(--text)]">
               Deux jours pour apprendre, partager, célébrer l&apos;excellence et faire corps à
               l&apos;ENSBBA. Pack indicatif : <strong>{formatFcfa(2500)}</strong>.
             </p>
@@ -169,15 +169,17 @@ export default function StyleguidePage() {
           <Card interactive accentColor="var(--jeb-blue-700)" className="space-y-4">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h3 className="font-bold text-[var(--text-xl)]">Pack JEB — Pass + Tee-shirt</h3>
-                <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+                <h3 className="text-[length:var(--text-xl)] font-bold">
+                  Pack JEB — Pass + Tee-shirt
+                </h3>
+                <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
                   Accès 2 jours + restauration + tee-shirt officiel
                 </p>
               </div>
               <Badge variant="neutral">À confirmer</Badge>
             </div>
             <p
-              className="font-extrabold text-[var(--primary)] text-[var(--text-2xl)]"
+              className="text-[length:var(--text-2xl)] font-extrabold text-[var(--primary)]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {formatFcfa(2500)}

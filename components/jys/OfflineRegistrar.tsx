@@ -29,7 +29,7 @@ export function OfflineRegistrar() {
   return (
     <div
       role="status"
-      className="flex items-center gap-2 rounded-[var(--radius-md)] border border-[var(--jeb-amber-400)] bg-[#FFF8E6] px-4 py-2.5 font-semibold text-[var(--jeb-ink-900)] text-[var(--text-xs)]"
+      className="flex items-center gap-2 rounded-[var(--radius-md)] border border-[var(--jeb-amber-400)] bg-[#FFF8E6] px-4 py-2.5 text-[length:var(--text-xs)] font-semibold text-[var(--jeb-ink-900)]"
     >
       <WifiOff className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span>

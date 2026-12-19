@@ -31,7 +31,7 @@ export default function GaleriePage() {
           <Camera className="h-5 w-5" aria-hidden="true" />
           <h2>Bientôt disponible</h2>
         </div>
-        <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+        <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
           Les albums photo des deux journées, les moments forts culturels et le palmarès des
           distinctions seront publiés ici dans la semaine suivant l&apos;événement (5–6 février
           2027).

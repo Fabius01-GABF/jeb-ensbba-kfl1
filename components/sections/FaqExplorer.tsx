@@ -47,7 +47,7 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Rechercher une question (ex. WhatsApp, photo, pass)…"
-            className="min-h-[44px] w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] py-2 pr-4 pl-10 text-[var(--text-sm)] focus:border-[var(--primary)] focus:outline-none"
+            className="min-h-[44px] w-full rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] py-2 pr-4 pl-10 text-[length:var(--text-sm)] focus:border-[var(--primary)] focus:outline-none"
           />
         </div>
 
@@ -77,7 +77,7 @@ export function FaqExplorer({ items }: FaqExplorerProps) {
         <Accordion items={filtered} />
       ) : (
         <Card>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Aucune question trouvée pour « {query} ». Écris-nous sur WhatsApp ou via la page Contact
             !
           </p>

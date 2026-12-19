@@ -53,10 +53,10 @@ export function AdminLoginForm() {
     <Card className="mx-auto max-w-md space-y-5">
       <div className="flex items-center gap-2.5 text-[var(--primary)]">
         <Lock className="h-5 w-5" aria-hidden="true" />
-        <h1 className="font-extrabold text-[var(--text-xl)]">Administration BSFE</h1>
+        <h1 className="text-[length:var(--text-xl)] font-extrabold">Administration BSFE</h1>
       </div>
 
-      <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+      <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
         Connecte-toi avec ton compte Supabase Auth autorisé (rôle <code>owner</code> ou{" "}
         <code>staff</code> dans <code>admin_profiles</code>).
       </p>

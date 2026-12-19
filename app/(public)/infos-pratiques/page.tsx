@@ -32,7 +32,7 @@ export default function InfosPratiquesPage() {
         >
           Infos pratiques
         </h1>
-        <p className="max-w-2xl text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
           Tout ce dont tu as besoin pour préparer ta venue à l&apos;ENSBBA de Dassa-Zoumè.
         </p>
       </div>
@@ -46,10 +46,10 @@ export default function InfosPratiquesPage() {
             </span>
             <Badge variant="neutral">GPS à confirmer</Badge>
           </div>
-          <p className="font-bold text-[var(--text-base)]">
+          <p className="text-[length:var(--text-base)] font-bold">
             ENSBBA — Centre universitaire de Dassa-Zoumè
           </p>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             École Nationale Supérieure des Biosciences et Biotechnologies Appliquées (UNSTIM),
             Dassa-Zoumè, département des Collines, Bénin.
           </p>
@@ -69,10 +69,10 @@ export default function InfosPratiquesPage() {
             <Calendar className="h-5 w-5" aria-hidden="true" />
             Dates &amp; accueil
           </span>
-          <p className="font-bold text-[var(--text-base)]">
+          <p className="text-[length:var(--text-base)] font-bold">
             Vendredi 5 &amp; samedi 6 février 2027, dès 09h00
           </p>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Pré-JEB (tournoi de football inter-promotions) organisé en amont — calendrier à
             confirmer.
           </p>
@@ -86,7 +86,7 @@ export default function InfosPratiquesPage() {
             </span>
             <Badge variant="neutral">Annoncé prochainement</Badge>
           </div>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Les indications détaillées de transport depuis Cotonou, Abomey, Bohicon et Savè ainsi
             que les options d&apos;hébergement à proximité seront ajoutées dès validation par la
             commission Logistique.
@@ -98,7 +98,7 @@ export default function InfosPratiquesPage() {
             <Utensils className="h-5 w-5" aria-hidden="true" />
             Restauration
           </span>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             <strong>Vendredi :</strong> collation offerte aux participants par le BSFE.
             <br />
             <strong>Samedi :</strong> pique-nique convivial par filière et promotion.
@@ -110,7 +110,7 @@ export default function InfosPratiquesPage() {
             <Shirt className="h-5 w-5" aria-hidden="true" />
             Tenue conseillée
           </span>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Tee-shirt officiel JEB conseillé (retrait sur place sur présentation de ta référence ou
             ton QR), tenue confortable et chaussures adaptées au sport le samedi.
           </p>
@@ -121,7 +121,7 @@ export default function InfosPratiquesPage() {
             <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             Règles &amp; premiers secours
           </span>
-          <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Respect, fair-play et tolérance zéro envers toute violence. Une équipe de sécurité et de
             premiers secours (CoGeDE, AEP) est mobilisée sur le site.
           </p>

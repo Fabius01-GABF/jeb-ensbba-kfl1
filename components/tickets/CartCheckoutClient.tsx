@@ -120,7 +120,7 @@ export function CartCheckoutClient() {
     return (
       <Card className="space-y-4 text-center">
         <ShoppingBag className="mx-auto h-10 w-10 text-[var(--primary)]" aria-hidden="true" />
-        <h2 className="font-bold text-[var(--text-xl)]">Ton panier est vide</h2>
+        <h2 className="text-[length:var(--text-xl)] font-bold">Ton panier est vide</h2>
         <p className="text-sm text-[var(--text-muted)]">
           Ajoute un Pack JEB, un Pass ou un Tee-shirt depuis le catalogue.
         </p>
@@ -136,7 +136,7 @@ export function CartCheckoutClient() {
       {/* Récapitulatif panier */}
       <div className="space-y-4 lg:col-span-5">
         <Card className="space-y-4">
-          <h2 className="font-bold text-[var(--text-xl)]">Récapitulatif</h2>
+          <h2 className="text-[length:var(--text-xl)] font-bold">Récapitulatif</h2>
           <ul className="divide-y divide-[var(--border)]">
             {cart.map((item) => (
               <li key={`${item.sku}-${item.size}`} className="space-y-3 py-3 first:pt-0 last:pb-0">
@@ -193,7 +193,7 @@ export function CartCheckoutClient() {
           <div className="flex items-center justify-between border-t border-[var(--border)] pt-4">
             <span className="font-bold">Total indicatif</span>
             <span
-              className="font-extrabold text-[var(--primary)] text-[var(--text-2xl)]"
+              className="text-[length:var(--text-2xl)] font-extrabold text-[var(--primary)]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {formatFcfa(totalFcfa)}
@@ -206,7 +206,7 @@ export function CartCheckoutClient() {
       <div className="lg:col-span-7">
         <Card>
           <form onSubmit={(e) => void handleCheckout(e)} className="space-y-5">
-            <h2 className="font-bold text-[var(--text-xl)]">Tes coordonnées</h2>
+            <h2 className="text-[length:var(--text-xl)] font-bold">Tes coordonnées</h2>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <TextInput

@@ -11,6 +11,18 @@ export const metadata: Metadata = {
   title: "Billetterie JEB 2027 — Pass & tee-shirt officiel",
   description:
     "Choisis ton Pack JEB, Pass ou Tee-shirt officiel, ajoute au panier et confirme directement sur WhatsApp.",
+  openGraph: {
+    title: "Billetterie JEB 2027 — Pass & tee-shirt officiel",
+    description: "Prends ton pass et ton tee-shirt officiel pour les 5 & 6 février 2027.",
+    images: [
+      {
+        url: "/og?title=Billetterie+JEB+2027&subtitle=Pass%2C+restauration+et+tee-shirt+officiel+%C2%B7+5+%26+6+f%C3%A9vrier+2027",
+        width: 1200,
+        height: 630,
+        alt: "Billetterie JEB 2027",
+      },
+    ],
+  },
 };
 
 export default async function BilletteriePage() {
@@ -27,7 +39,7 @@ export default async function BilletteriePage() {
         >
           Prends ton pass, enfile le tee-shirt
         </h1>
-        <p className="max-w-2xl text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
           Un pass = deux jours + restauration. Le Pack inclut le tee-shirt officiel JEB. Ajoute tes
           articles au panier puis envoie ta commande sur WhatsApp au BSFE.
         </p>

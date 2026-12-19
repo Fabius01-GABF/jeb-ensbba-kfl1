@@ -56,7 +56,7 @@ export default async function JySeraiPage() {
         >
           Montre que tu y seras
         </h1>
-        <p className="text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="text-[length:var(--text-base)] text-[var(--text-muted)]">
           Ajoute ta photo, ton nom, ta filière : ton affiche personnalisée est prête en moins
           d&apos;une minute. Ta photo reste sur ton téléphone — elle n&apos;est jamais envoyée.
         </p>

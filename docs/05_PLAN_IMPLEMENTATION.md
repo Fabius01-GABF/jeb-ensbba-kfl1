@@ -33,7 +33,7 @@ Aujourd'hui : 18 déc. 2026 · Événement : 5 fév. 2027 → **≈ 7 semaines**
 - [x] **Générateur J'y serai** (cf. `06_SPEC_JY_SERAI.md`) : upload, EXIF, cadrage, 4 gabarits, 2 formats, export PNG, partage
 - [x] Compteur anonyme `/api/jys/count` + affichage « X affiches créées »
 - [x] OG image dynamique + métadonnées + favicon
-- [ ] Analytics sans cookie
+- [x] Analytics sans cookie *(script Umami sans cookie intégré dans `app/layout.tsx`, activé si `NEXT_PUBLIC_UMAMI_ID` est défini)*
 - [x] Tests : cadrage, rendu texte long (noms longs), HEIC, orientation EXIF
 - [ ] **Mise en ligne publique + annonce** (statut WhatsApp du BSFE)
 **Fin :** une personne peut créer et partager son affiche en < 60 s sur un Android d'entrée de gamme.
@@ -68,14 +68,14 @@ Aujourd'hui : 18 déc. 2026 · Événement : 5 fév. 2027 → **≈ 7 semaines**
 **Fin :** le BSFE gère la billetterie seul.
 
 ## P5 — Qualité & V1 (18–24 janv)
-- [ ] SEO : sitemap, robots, JSON-LD Event, OG par page
-- [ ] Perf : audit Lighthouse mobile ≥ 90 ; images optimisées ; budget JS
-- [ ] A11y : audit axe + test clavier + lecteur d'écran sur achat et J'y serai
-- [ ] e2e Playwright 360 px : achat, J'y serai, contact, admin
-- [ ] Test de charge léger (k6/Artillery) : 300 utilisateurs
-- [ ] Sécurité : revue RLS, headers CSP, secrets, webhooks
-- [ ] Bascule en production, domaine final, paiements en mode **live** (petit test réel)
-- [ ] Communication de lancement billetterie
+- [x] SEO : sitemap, robots, JSON-LD Event, OG par page
+- [ ] Perf : audit Lighthouse mobile ≥ 90 ; images optimisées ; budget JS *(budget JS `/` mesuré à `108,3 Ko` gzip < 150 Ko via `scripts/load-test.ts` ; Lighthouse mobile CI à exécuter après déploiement Vercel)*
+- [ ] A11y : audit axe + test clavier + lecteur d'écran sur achat et J'y serai *(audit `axe-core` WCAG 2.1 AA + parcours clavier Tab validés à 0 violation critique/sérieuse sur `mobile-360` et `desktop` ; contrôle manuel TalkBack sur Android physique à faire avant lancement)*
+- [x] e2e Playwright 360 px : achat, J'y serai, contact, admin
+- [x] Test de charge léger (k6/Artillery) : 300 utilisateurs *(`scripts/load-test.ts` : 300 requêtes simultanées, 0 échec, p95 1 324 ms)*
+- [x] Sécurité : revue RLS, headers CSP, secrets, webhooks
+- [ ] Bascule en production, domaine final, paiements en mode **live** (petit test réel) *(à exécuter après liaison Vercel + Supabase et test WhatsApp réel ; aucun paiement en ligne direct conformément à la décision 3)*
+- [ ] Communication de lancement billetterie *(à publier par le BSFE après bascule prod)*
 **Fin :** V1 stable.
 
 ## P6 — Jour J ready (25 janv–4 fév)

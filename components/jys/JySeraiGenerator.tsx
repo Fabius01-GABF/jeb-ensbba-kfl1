@@ -443,7 +443,7 @@ export function JySeraiGenerator({ initialCount, siteUrl }: JySeraiGeneratorProp
           {createdCount > 0 && (
             <p
               data-testid="jys-counter"
-              className="text-center font-bold text-[var(--primary)] text-[var(--text-sm)]"
+              className="text-center text-[length:var(--text-sm)] font-bold text-[var(--primary)]"
             >
               {createdCount === 1
                 ? "1 affiche déjà créée"
@@ -476,7 +476,7 @@ export function JySeraiGenerator({ initialCount, siteUrl }: JySeraiGeneratorProp
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-xs font-extrabold text-[var(--jeb-white)]">
                 1
               </span>
-              <h2 className="font-bold text-[var(--text-lg)]">Ta photo</h2>
+              <h2 className="text-[length:var(--text-lg)] font-bold">Ta photo</h2>
             </div>
 
             <div className="grid gap-2.5 sm:grid-cols-2">
@@ -522,7 +522,7 @@ export function JySeraiGenerator({ initialCount, siteUrl }: JySeraiGeneratorProp
               </Button>
             </div>
 
-            <p className="text-[var(--text-muted)] text-[var(--text-xs)]">
+            <p className="text-[length:var(--text-xs)] text-[var(--text-muted)]">
               Formats JPEG, PNG, WebP ou HEIC (max 15 Mo). Glisser-déposer possible sur ordinateur.
               Ta photo reste uniquement sur ton appareil.
             </p>
@@ -558,7 +558,7 @@ export function JySeraiGenerator({ initialCount, siteUrl }: JySeraiGeneratorProp
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-xs font-extrabold text-[var(--jeb-white)]">
                   2
                 </span>
-                <h2 className="font-bold text-[var(--text-lg)]">Ton cadrage</h2>
+                <h2 className="text-[length:var(--text-lg)] font-bold">Ton cadrage</h2>
               </div>
               <span className="text-xs font-bold text-[var(--primary)]">
                 {Math.round(crop.zoom * 100)}%
@@ -568,7 +568,7 @@ export function JySeraiGenerator({ initialCount, siteUrl }: JySeraiGeneratorProp
             <div className="space-y-2">
               <label
                 htmlFor="jys-zoom"
-                className="flex items-center gap-2 font-bold text-[var(--text-sm)]"
+                className="flex items-center gap-2 text-[length:var(--text-sm)] font-bold"
               >
                 <ZoomIn className="h-4 w-4 text-[var(--primary)]" aria-hidden="true" />
                 <span>Zoom</span>
@@ -618,7 +618,7 @@ export function JySeraiGenerator({ initialCount, siteUrl }: JySeraiGeneratorProp
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-xs font-extrabold text-[var(--jeb-white)]">
                 3
               </span>
-              <h2 className="font-bold text-[var(--text-lg)]">Ton nom &amp; ton style</h2>
+              <h2 className="text-[length:var(--text-lg)] font-bold">Ton nom &amp; ton style</h2>
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -694,7 +694,7 @@ export function JySeraiGenerator({ initialCount, siteUrl }: JySeraiGeneratorProp
 
             {/* Gabarit */}
             <div className="space-y-2">
-              <span className="block font-bold text-[var(--text-sm)]">Gabarit</span>
+              <span className="block text-[length:var(--text-sm)] font-bold">Gabarit</span>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {TEMPLATE_OPTIONS.map((tpl) => {
                   const selected = config.template === tpl.id;
@@ -707,7 +707,7 @@ export function JySeraiGenerator({ initialCount, siteUrl }: JySeraiGeneratorProp
                       onClick={() =>
                         setConfig((c) => ({ ...c, template: tpl.id as PosterTemplate }))
                       }
-                      className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-md)] border px-3 py-2 font-bold text-[var(--text-sm)] transition ${
+                      className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-md)] border px-3 py-2 text-[length:var(--text-sm)] font-bold transition ${
                         selected
                           ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--jeb-white)] shadow-[var(--shadow-sm)]"
                           : "border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] hover:bg-[var(--jeb-blue-100)]"
@@ -723,7 +723,7 @@ export function JySeraiGenerator({ initialCount, siteUrl }: JySeraiGeneratorProp
 
             {/* Format */}
             <div className="space-y-2">
-              <span className="block font-bold text-[var(--text-sm)]">Format</span>
+              <span className="block text-[length:var(--text-sm)] font-bold">Format</span>
               <div className="grid grid-cols-2 gap-2">
                 {(Object.keys(FORMAT_DIMENSIONS) as PosterFormat[]).map((fmt) => {
                   const selected = config.format === fmt;
@@ -734,7 +734,7 @@ export function JySeraiGenerator({ initialCount, siteUrl }: JySeraiGeneratorProp
                       data-testid={`fmt-${fmt}`}
                       aria-pressed={selected}
                       onClick={() => setConfig((c) => ({ ...c, format: fmt }))}
-                      className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-md)] border px-3 py-2 font-bold text-[var(--text-sm)] transition ${
+                      className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-[var(--radius-md)] border px-3 py-2 text-[length:var(--text-sm)] font-bold transition ${
                         selected
                           ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--jeb-white)] shadow-[var(--shadow-sm)]"
                           : "border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text)] hover:bg-[var(--jeb-blue-100)]"
@@ -828,13 +828,13 @@ export function JySeraiGenerator({ initialCount, siteUrl }: JySeraiGeneratorProp
                   )}
                 </Button>
               </div>
-              <p className="leading-relaxed text-[var(--text)] text-[var(--text-xs)]">
+              <p className="text-[length:var(--text-xs)] leading-relaxed text-[var(--text)]">
                 {shareCaption}
               </p>
             </div>
 
             <div className="flex flex-col items-start justify-between gap-3 border-t border-[var(--border)] pt-4 sm:flex-row sm:items-center">
-              <p className="font-semibold text-[var(--text-muted)] text-[var(--text-sm)]">
+              <p className="text-[length:var(--text-sm)] font-semibold text-[var(--text-muted)]">
                 Affiche prête ? Pense aussi à réserver ta place pour les 5 &amp; 6 février.
               </p>
               <ButtonLink href="/billetterie" variant="secondary" size="md">

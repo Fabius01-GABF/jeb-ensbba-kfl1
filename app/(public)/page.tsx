@@ -179,18 +179,18 @@ export default async function HomePage() {
             </h1>
 
             <p
-              className="font-semibold text-[var(--text-2xl)] sm:text-[var(--text-3xl)]"
+              className="text-[length:var(--text-2xl)] font-semibold sm:text-[length:var(--text-3xl)]"
               style={{ fontFamily: "var(--font-script)", color: "var(--jeb-red-600)" }}
             >
               Sciences au service de l&apos;Homme
             </p>
 
-            <p className="max-w-xl text-[var(--text-base)] text-[var(--text-muted)] sm:text-[var(--text-lg)]">
+            <p className="max-w-xl text-[length:var(--text-base)] text-[var(--text-muted)] sm:text-[length:var(--text-lg)]">
               Deux jours pour apprendre, partager, célébrer l&apos;excellence et faire corps :
               conférence, concours, distinctions, pique-nique, culture et bonne humeur.
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-bold text-[var(--text)] text-[var(--text-sm)]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[length:var(--text-sm)] font-bold text-[var(--text)]">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-[var(--jeb-red-600)]" aria-hidden="true" />
                 ENSBBA · Centre universitaire de Dassa-Zoumè
@@ -233,7 +233,7 @@ export default async function HomePage() {
             <InstitutionalLogoPlaceholder org="UNSTIM" tone="light" />
           </div>
           <p
-            className="font-semibold text-[var(--primary)] text-[var(--text-xl)]"
+            className="text-[length:var(--text-xl)] font-semibold text-[var(--primary)]"
             style={{ fontFamily: "var(--font-script)" }}
           >
             « Ensemble pour la science et l&apos;excellence »
@@ -266,7 +266,7 @@ export default async function HomePage() {
                     className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] p-4 text-center shadow-[var(--shadow-sm)]"
                   >
                     <div
-                      className="font-extrabold text-[var(--primary)] text-[var(--text-2xl)]"
+                      className="text-[length:var(--text-2xl)] font-extrabold text-[var(--primary)]"
                       style={{ fontFamily: "var(--font-display)" }}
                     >
                       {stat.value}
@@ -285,7 +285,7 @@ export default async function HomePage() {
                   </span>
                   <Badge variant="neutral">Annoncé prochainement</Badge>
                 </div>
-                <p className="mt-2 text-[var(--text-muted)] text-[var(--text-sm)]">
+                <p className="mt-2 text-[length:var(--text-sm)] text-[var(--text-muted)]">
                   La citation officielle du BSFE sera publiée ici dès validation.
                 </p>
               </Card>
@@ -332,8 +332,10 @@ export default async function HomePage() {
                     >
                       <Icon className="h-5 w-5" />
                     </div>
-                    <h3 className="font-bold text-[var(--text-lg)]">{goal.title}</h3>
-                    <p className="text-[var(--text-muted)] text-[var(--text-sm)]">{goal.desc}</p>
+                    <h3 className="text-[length:var(--text-lg)] font-bold">{goal.title}</h3>
+                    <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
+                      {goal.desc}
+                    </p>
                   </Card>
                 );
               })}
@@ -376,10 +378,12 @@ export default async function HomePage() {
                     className="flex h-full flex-col gap-3"
                   >
                     <Badge variant="neutral">{meta.badge}</Badge>
-                    <h3 className="font-bold text-[var(--text-xl)]">{day.label}</h3>
-                    <p className="text-[var(--text-muted)] text-[var(--text-sm)]">{meta.summary}</p>
+                    <h3 className="text-[length:var(--text-xl)] font-bold">{day.label}</h3>
+                    <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
+                      {meta.summary}
+                    </p>
                     {dayItems.length > 0 && (
-                      <ul className="mt-auto space-y-1.5 border-t border-[var(--border)] pt-3 font-semibold text-[var(--text)] text-[var(--text-xs)]">
+                      <ul className="mt-auto space-y-1.5 border-t border-[var(--border)] pt-3 text-[length:var(--text-xs)] font-semibold text-[var(--text)]">
                         {dayItems.slice(0, 4).map((item) => (
                           <li key={item.id} className="flex items-start justify-between gap-2">
                             <span>• {item.title}</span>
@@ -435,8 +439,10 @@ export default async function HomePage() {
                       {s.step}
                     </span>
                     <div>
-                      <p className="font-bold text-[var(--text-sm)]">{s.label}</p>
-                      <p className="text-[var(--text-muted)] text-[var(--text-xs)]">{s.desc}</p>
+                      <p className="text-[length:var(--text-sm)] font-bold">{s.label}</p>
+                      <p className="text-[length:var(--text-xs)] text-[var(--text-muted)]">
+                        {s.desc}
+                      </p>
                     </div>
                   </li>
                 ))}
@@ -494,8 +500,8 @@ export default async function HomePage() {
                         {product.tbc && <Badge variant="neutral">À confirmer</Badge>}
                       </div>
 
-                      <h3 className="font-bold text-[var(--text-xl)]">{product.name}</h3>
-                      <p className="text-[var(--text-muted)] text-[var(--text-sm)]">
+                      <h3 className="text-[length:var(--text-xl)] font-bold">{product.name}</h3>
+                      <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
                         {product.description}
                       </p>
 
@@ -508,7 +514,7 @@ export default async function HomePage() {
 
                     <div className="space-y-3 border-t border-[var(--border)] pt-4">
                       <p
-                        className="font-extrabold text-[var(--primary)] text-[var(--text-2xl)]"
+                        className="text-[length:var(--text-2xl)] font-extrabold text-[var(--primary)]"
                         style={{ fontFamily: "var(--font-display)" }}
                       >
                         {formatFcfa(product.priceFcfa)}
@@ -531,7 +537,7 @@ export default async function HomePage() {
           </div>
 
           <div className="rounded-[var(--radius-lg)] border border-[rgba(255,255,255,0.16)] bg-[rgba(255,255,255,0.06)] p-6">
-            <h3 className="font-bold text-[var(--jeb-amber-400)] text-[var(--text-lg)]">
+            <h3 className="text-[length:var(--text-lg)] font-bold text-[var(--jeb-amber-400)]">
               Du clic au billet
             </h3>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -544,7 +550,7 @@ export default async function HomePage() {
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--jeb-amber-400)] text-xs font-extrabold text-[var(--jeb-ink-900)]">
                     {step.n}
                   </span>
-                  <p className="text-[var(--text-sm)] opacity-90">{step.text}</p>
+                  <p className="text-[length:var(--text-sm)] opacity-90">{step.text}</p>
                 </div>
               ))}
             </div>
@@ -604,16 +610,16 @@ export default async function HomePage() {
               >
                 <div>
                   <span
-                    className="inline-block leading-none font-extrabold text-[var(--text-3xl)]"
+                    className="inline-block text-[length:var(--text-3xl)] leading-none font-extrabold"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     {filiere.code}
                   </span>
-                  <h3 className="mt-2 leading-snug font-bold text-[var(--text-base)]">
+                  <h3 className="mt-2 text-[length:var(--text-base)] leading-snug font-bold">
                     {filiere.name}
                   </h3>
                 </div>
-                <p className="mt-3 font-medium text-[var(--text-xs)] opacity-90">
+                <p className="mt-3 text-[length:var(--text-xs)] font-medium opacity-90">
                   {filiere.shortDesc}
                 </p>
               </div>
@@ -669,10 +675,10 @@ export default async function HomePage() {
                   },
                 ].map((tier) => (
                   <Card key={tier.title} className="bg-[var(--jeb-ice-50)]">
-                    <h3 className="font-bold text-[var(--primary)] text-[var(--text-base)]">
+                    <h3 className="text-[length:var(--text-base)] font-bold text-[var(--primary)]">
                       {tier.title}
                     </h3>
-                    <p className="mt-1.5 text-[var(--text-muted)] text-[var(--text-xs)]">
+                    <p className="mt-1.5 text-[length:var(--text-xs)] text-[var(--text-muted)]">
                       {tier.desc}
                     </p>
                   </Card>
@@ -683,7 +689,9 @@ export default async function HomePage() {
 
           <Card className="border-dashed">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-bold text-[var(--text-base)]">Mur des partenaires confirmés</h3>
+              <h3 className="text-[length:var(--text-base)] font-bold">
+                Mur des partenaires confirmés
+              </h3>
               <Badge variant="neutral">Dossier sponsoring : à confirmer</Badge>
             </div>
             {data.partners.length > 0 ? (
@@ -698,7 +706,7 @@ export default async function HomePage() {
                 ))}
               </div>
             ) : (
-              <p className="mt-2 text-[var(--text-muted)] text-[var(--text-sm)]">
+              <p className="mt-2 text-[length:var(--text-sm)] text-[var(--text-muted)]">
                 Les partenaires et sponsors confirmés seront affichés ici prochainement.
               </p>
             )}
@@ -755,7 +763,7 @@ export default async function HomePage() {
                         <p className="text-xs font-bold tracking-wide text-[var(--text-muted)] uppercase">
                           {info.label}
                         </p>
-                        <p className="font-semibold text-[var(--text-sm)]">{info.value}</p>
+                        <p className="text-[length:var(--text-sm)] font-semibold">{info.value}</p>
                       </div>
                     </div>
                   );
@@ -839,7 +847,7 @@ export default async function HomePage() {
         <Reveal>
           <div className="mx-auto max-w-2xl space-y-6 rounded-[var(--radius-xl)] border border-[var(--border)] bg-[var(--bg-elevated)] p-8 shadow-[var(--shadow-md)] sm:p-12">
             <p
-              className="leading-tight font-extrabold text-[var(--text)] text-[var(--text-3xl)]"
+              className="text-[length:var(--text-3xl)] leading-tight font-extrabold text-[var(--text)]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               On y va ?{" "}
@@ -850,7 +858,7 @@ export default async function HomePage() {
                 J&apos;y serai.
               </span>
             </p>
-            <p className="text-[var(--text-base)] text-[var(--text-muted)]">
+            <p className="text-[length:var(--text-base)] text-[var(--text-muted)]">
               Rendez-vous les 5 &amp; 6 février 2027 à l&apos;ENSBBA de Dassa-Zoumè.
             </p>
             <div className="flex flex-col justify-center gap-3 sm:flex-row">

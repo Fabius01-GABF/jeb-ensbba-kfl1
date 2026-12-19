@@ -11,6 +11,18 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Les 5 filières de l'ENSBBA",
   description: "Découvre les cinq filières réunies autour de la JEB 2027 : BM, BP, GBA, GBB et DN.",
+  openGraph: {
+    title: "Les 5 filières de l'ENSBBA — JEB 2027",
+    description: "BM, BP, GBA, GBB et DN réunies pour la science et l'excellence.",
+    images: [
+      {
+        url: "/og?title=Cinq+fili%C3%A8res%2C+une+m%C3%AAme+famille&subtitle=BM+%C2%B7+BP+%C2%B7+GBA+%C2%B7+GBB+%C2%B7+DN+%C2%B7+ENSBBA",
+        width: 1200,
+        height: 630,
+        alt: "Filières ENSBBA — JEB 2027",
+      },
+    ],
+  },
 };
 
 export default async function FilieresPage() {
@@ -27,7 +39,7 @@ export default async function FilieresPage() {
         >
           Cinq filières, une même famille
         </h1>
-        <p className="max-w-2xl text-[var(--text-base)] text-[var(--text-muted)]">
+        <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
           Le vendredi, chaque filière vulgarise ses savoir-faire face aux autres ; le samedi, toutes
           se retrouvent pour le pique-nique, les jeux et les compétitions inter-filières.
         </p>
@@ -49,8 +61,10 @@ export default async function FilieresPage() {
               </span>
               <Badge variant="neutral">ENSBBA</Badge>
             </div>
-            <h2 className="font-bold text-[var(--text-xl)]">{filiere.name}</h2>
-            <p className="text-[var(--text-muted)] text-[var(--text-sm)]">{filiere.shortDesc}</p>
+            <h2 className="text-[length:var(--text-xl)] font-bold">{filiere.name}</h2>
+            <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
+              {filiere.shortDesc}
+            </p>
             <div className="border-t border-[var(--border)] pt-3 text-xs font-semibold text-[var(--text-muted)]">
               Rôle JEB : présentation scientifique (ven. 5 fév.) · pique-nique &amp; jeux (sam. 6
               fév.)
