@@ -252,7 +252,17 @@ export function Footer() {
               </Link>
             ))}
           </div>
-          <span>Site conçu par gabf graphika</span>
+          <span>
+            Conçu avec ❤️ par{" "}
+            <a
+              href="https://wa.me/2290143505847"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#FFFFFF] underline decoration-[rgba(228,252,86,0.55)] underline-offset-2 transition hover:text-[#E4FC56]"
+            >
+              gabf graphika
+            </a>
+          </span>
         </div>
       </div>
     </footer>
