@@ -257,13 +257,13 @@ export function Footer() {
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
-              className="inline-block h-4 w-4 shrink-0 align-[-0.15em] drop-shadow-[0_0_8px_rgba(255,77,109,0.45)]"
+              className="inline-block h-4 w-4 shrink-0 align-[-0.15em] drop-shadow-[0_0_8px_rgba(34,180,99,0.45)]"
             >
               <defs>
                 <linearGradient id="jeb-footer-heart-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#FF2E63" />
-                  <stop offset="55%" stopColor="#FF6B6B" />
-                  <stop offset="100%" stopColor="#FFB347" />
+                  <stop offset="0%" stopColor="#0F5B31" />
+                  <stop offset="55%" stopColor="#22B463" />
+                  <stop offset="100%" stopColor="#8CE8B2" />
                 </linearGradient>
               </defs>
               <path
