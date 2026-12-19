@@ -22,12 +22,7 @@ import {
   Utensils,
 } from "lucide-react";
 import { InstitutionalLogoPlaceholder } from "@/components/brand/Logos";
-import {
-  DnaHelixDecor,
-  HeroBiotechIllustration,
-  HexGridDecor,
-  WaveDivider,
-} from "@/components/brand/Motifs";
+import { DnaHelixDecor, HexGridDecor, WaveDivider } from "@/components/brand/Motifs";
 import { AnnouncementBar } from "@/components/sections/AnnouncementBar";
 import { Countdown } from "@/components/sections/Countdown";
 import { EventLiveBanner } from "@/components/sections/EventLiveBanner";
@@ -166,8 +161,8 @@ export default async function HomePage() {
         items={data.programItems}
       />
 
-      {/* 1. Hero avec fond photo laboratoire biotechnologique */}
-      <section className="relative isolate overflow-hidden pt-8 pb-10 sm:pt-14 sm:pb-16">
+      {/* 1. Hero avec fond photo biotechnologie */}
+      <section className="relative isolate overflow-hidden bg-[#0F2838] pt-8 pb-10 text-[var(--jeb-white)] sm:pt-14 sm:pb-16">
         <Image
           src="/images/hero-biotech-lab.jpg"
           alt=""
@@ -175,19 +170,19 @@ export default async function HomePage() {
           priority
           sizes="100vw"
           aria-hidden="true"
-          className="-z-20 object-cover object-center opacity-90"
+          className="-z-20 object-cover object-[85%_48%] opacity-95"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[rgba(243,246,252,0.88)] via-[rgba(243,246,252,0.72)] to-[rgba(243,246,252,0.32)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[rgba(7,15,58,0.88)] via-[rgba(11,27,92,0.52)] to-[rgba(15,40,56,0.12)]"
         />
-        <DnaHelixDecor className="pointer-events-none absolute top-6 right-0 hidden h-80 text-[var(--primary)] lg:block" />
+        <DnaHelixDecor className="pointer-events-none absolute top-6 right-0 hidden h-80 text-[var(--jeb-white)] opacity-25 lg:block" />
         <div className="container-jeb grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="min-w-0 space-y-5 lg:col-span-7">
-            <Badge variant="neutral">1ʳᵉ ÉDITION · 5 &amp; 6 FÉVRIER 2027</Badge>
+          <div className="min-w-0 space-y-5 lg:col-span-8">
+            <Badge variant="amber">1ʳᵉ ÉDITION · 5 &amp; 6 FÉVRIER 2027</Badge>
 
             <h1
-              className="text-[clamp(1.75rem,4.8vw,4rem)] leading-[1.06] font-extrabold tracking-tight text-[var(--text)]"
+              className="text-[clamp(1.75rem,4.8vw,4rem)] leading-[1.06] font-extrabold tracking-tight text-[var(--jeb-white)]"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Journée des Étudiants{" "}
@@ -198,31 +193,40 @@ export default async function HomePage() {
 
             <p
               className="text-[length:var(--text-2xl)] font-semibold sm:text-[length:var(--text-3xl)]"
-              style={{ fontFamily: "var(--font-script)", color: "var(--jeb-red-600)" }}
+              style={{ fontFamily: "var(--font-script)", color: "var(--jeb-amber-400)" }}
             >
               Sciences au service de l&apos;Homme
             </p>
 
-            <p className="max-w-xl text-[length:var(--text-base)] text-[var(--text-muted)] sm:text-[length:var(--text-lg)]">
+            <p className="max-w-xl text-[length:var(--text-base)] text-[rgba(243,246,252,0.92)] sm:text-[length:var(--text-lg)]">
               Deux jours pour apprendre, partager, célébrer l&apos;excellence et faire corps :
               conférence, concours, distinctions, pique-nique, culture et bonne humeur.
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[length:var(--text-sm)] font-bold text-[var(--text)]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[length:var(--text-sm)] font-bold text-[var(--jeb-white)]">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-[var(--jeb-red-600)]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[var(--jeb-amber-400)]" aria-hidden="true" />
                 ENSBBA · Centre universitaire de Dassa-Zoumè
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
-                <Calendar className="h-4 w-4 text-[var(--primary)]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-[rgba(243,246,252,0.88)]">
+                <Calendar className="h-4 w-4 text-[var(--jeb-amber-400)]" aria-hidden="true" />
                 Dès 09h00
               </span>
             </div>
 
-            <Countdown startsAtIso={data.settings.startsAt} endsAtIso={data.settings.endsAt} />
+            <Countdown
+              startsAtIso={data.settings.startsAt}
+              endsAtIso={data.settings.endsAt}
+              inverse
+            />
 
             <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
-              <ButtonLink href="/billetterie" variant="primary" size="lg">
+              <ButtonLink
+                href="/billetterie"
+                variant="primary"
+                size="lg"
+                className="border border-[rgba(255,255,255,0.28)]"
+              >
                 <Ticket className="h-4 w-4" aria-hidden="true" />
                 Prendre mon pass
               </ButtonLink>
@@ -231,10 +235,6 @@ export default async function HomePage() {
                 Créer mon affiche
               </ButtonLink>
             </div>
-          </div>
-
-          <div className="min-w-0 lg:col-span-5">
-            <HeroBiotechIllustration />
           </div>
         </div>
       </section>

@@ -8,9 +8,10 @@ import { resolveEffectiveNowMs } from "@/lib/dates/live-program";
 interface CountdownProps {
   startsAtIso: string;
   endsAtIso: string;
+  inverse?: boolean;
 }
 
-export function Countdown({ startsAtIso, endsAtIso }: CountdownProps) {
+export function Countdown({ startsAtIso, endsAtIso, inverse = false }: CountdownProps) {
   const [state, setState] = useState<CountdownState | null>(null);
 
   useEffect(() => {
@@ -68,7 +69,11 @@ export function Countdown({ startsAtIso, endsAtIso }: CountdownProps) {
       aria-label="Compte à rebours jusqu'au 5 février 2027"
       className="space-y-2"
     >
-      <p className="text-[length:var(--text-xs)] font-bold tracking-wider text-[var(--text-muted)] uppercase">
+      <p
+        className={`text-[length:var(--text-xs)] font-bold tracking-wider uppercase ${
+          inverse ? "text-[rgba(243,246,252,0.88)]" : "text-[var(--text-muted)]"
+        }`}
+      >
         Plus que
       </p>
       <div className="grid max-w-sm grid-cols-4 gap-2 sm:gap-3">
