@@ -241,7 +241,7 @@ export default async function HomePage() {
               className="animate-jeb-rise jeb-delay-2 text-[length:var(--text-2xl)] font-semibold text-[var(--secondary)] sm:text-[length:var(--text-3xl)]"
               style={{ fontFamily: "var(--font-script)" }}
             >
-              Sciences au service de l&apos;Homme
+              Ensemble pour la science et l&apos;excellence
             </p>
 
             <p className="animate-jeb-rise jeb-delay-2 max-w-xl text-[length:var(--text-base)] leading-relaxed text-[var(--text-muted)] sm:text-[length:var(--text-lg)]">
