@@ -7,53 +7,59 @@ interface LogoProps {
 }
 
 /**
- * Logo principal JEB 2027 — emblème cellulaire géométrique 4 pétales & ADN.
+ * Logo principal JEB 2027 — duo officiel ENSBBA & BSFE ENSBBA + marque JEB²⁷.
  */
 export function JebLogo({
-  className = "h-8 w-8 min-[360px]:h-9 min-[360px]:w-9",
+  className = "h-7 w-7 min-[360px]:h-8 min-[360px]:w-8 sm:h-9 sm:w-9",
   inverse = false,
 }: LogoProps) {
   return (
     <span className="flex max-w-full min-w-0 items-center gap-2 min-[360px]:gap-2.5">
-      <svg
-        viewBox="0 0 40 40"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className={`${className} shrink-0`}
-        aria-hidden="true"
-      >
-        <rect
-          width="40"
-          height="40"
-          rx="12"
-          fill={inverse ? "rgba(255,255,255,0.1)" : "#121512"}
-          stroke={inverse ? "rgba(228,252,86,0.35)" : "rgba(18,21,18,0.12)"}
-          strokeWidth="1"
-        />
-        {/* 4 pétales cellulaires orientés en losange */}
-        <path d="M20 7.5C22.8 11.2 22.8 15.6 20 19.2C17.2 15.6 17.2 11.2 20 7.5Z" fill="#E4FC56" />
-        <path
-          d="M20 20.8C22.8 24.4 22.8 28.8 20 32.5C17.2 28.8 17.2 24.4 20 20.8Z"
-          fill="#22B463"
-        />
-        <path d="M7.5 20C11.2 17.2 15.6 17.2 19.2 20C15.6 22.8 11.2 22.8 7.5 20Z" fill="#5CD490" />
-        <path
-          d="M20.8 20C24.4 17.2 28.8 17.2 32.5 20C28.8 22.8 24.4 22.8 20.8 20Z"
-          fill="#E4FC56"
-        />
-        <circle cx="20" cy="20" r="2.2" fill="#FFFFFF" />
-      </svg>
+      <span className="flex shrink-0 items-center gap-1 min-[360px]:gap-1.5">
+        <span
+          className={`relative flex ${className} shrink-0 items-center justify-center overflow-hidden rounded-[9px] border bg-[#FFFFFF] p-0.5 shadow-[0_4px_12px_-3px_rgba(18,21,18,0.16)] sm:rounded-[11px] ${
+            inverse ? "border-[rgba(255,255,255,0.25)]" : "border-[rgba(18,21,18,0.06)]"
+          }`}
+        >
+          <Image
+            src="/brand/ensbba.jpg"
+            alt="Logo ENSBBA"
+            width={40}
+            height={40}
+            priority
+            className="h-full w-full object-contain"
+          />
+        </span>
+        <span
+          className={`relative flex ${className} shrink-0 items-center justify-center overflow-hidden rounded-[9px] border bg-[#FFFFFF] p-0.5 shadow-[0_4px_12px_-3px_rgba(18,21,18,0.16)] sm:rounded-[11px] ${
+            inverse ? "border-[rgba(255,255,255,0.25)]" : "border-[rgba(18,21,18,0.06)]"
+          }`}
+        >
+          <Image
+            src="/brand/bsfe.jpg"
+            alt="Logo BSFE ENSBBA"
+            width={40}
+            height={40}
+            priority
+            className="h-full w-full object-contain"
+          />
+        </span>
+      </span>
+
       <span className="flex min-w-0 flex-col leading-none">
         <span
-          className={`truncate text-[0.95rem] font-bold tracking-[-0.03em] min-[360px]:text-[1.125rem] ${
-            inverse ? "text-[#FFFFFF]" : "text-[var(--text)]"
+          className={`truncate text-[0.95rem] font-extrabold tracking-[-0.03em] min-[360px]:text-[1.125rem] sm:text-[1.2rem] ${
+            inverse ? "text-[#FFFFFF]" : "text-[#1B365D]"
           }`}
           style={{ fontFamily: "var(--font-display)" }}
         >
-          JEB{" "}
-          <span className="font-bold" style={{ color: inverse ? "#E4FC56" : "var(--secondary)" }}>
-            2027
-          </span>
+          JEB
+          <sup
+            className="ml-0.5 align-super text-[0.62em] font-extrabold"
+            style={{ color: inverse ? "#E4FC56" : "#15803D" }}
+          >
+            27
+          </sup>
         </span>
         <span
           className={`truncate text-[10px] font-medium min-[360px]:text-[11px] ${
