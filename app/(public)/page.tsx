@@ -493,7 +493,7 @@ export default async function HomePage() {
                 number={secTickets}
                 eyebrow="Pass & Tee-shirt"
                 title="Prends ton pass, enfile le tee-shirt"
-                subtitle="Un pass = deux jours + restauration. Le Pack inclut le tee-shirt officiel JEB. Commande directe sur WhatsApp, sans paiement en ligne."
+                subtitle="Tarif unique définitif : 2 500 F CFA (tee-shirt officiel JEB + restauration sur les deux jours). Commande directe sur WhatsApp, sans paiement en ligne."
               />
               <ButtonLink href="/billetterie" variant="primary" size="md">
                 Configurer ma commande
@@ -502,7 +502,11 @@ export default async function HomePage() {
             </div>
           </Reveal>
 
-          <div className="grid gap-5 md:grid-cols-3">
+          <div
+            className={`grid gap-5 ${
+              data.products.length === 1 ? "mx-auto max-w-md" : "md:grid-cols-3"
+            }`}
+          >
             {data.products.map((product, prodIdx) => {
               const isPack = product.kind === "pack";
               const waMessage = `Bonjour l'équipe JEB 2027, je souhaite réserver : ${product.name} (${formatFcfa(product.priceFcfa)}).`;
@@ -520,7 +524,11 @@ export default async function HomePage() {
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <Badge variant={isPack ? "amber" : "neutral"}>
-                          {isPack ? "Recommandé" : product.kind === "tshirt" ? "Tee-shirt" : "Pass"}
+                          {isPack
+                            ? "Tarif unique définitif"
+                            : product.kind === "tshirt"
+                              ? "Tee-shirt"
+                              : "Pass"}
                         </Badge>
                         {product.tbc && <Badge variant="neutral">À confirmer</Badge>}
                       </div>
@@ -581,7 +589,7 @@ export default async function HomePage() {
             </div>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {[
-                { n: "1", text: "Choisis ton pack et ta taille" },
+                { n: "1", text: "Choisis ta taille et la quantité (2 500 F CFA)" },
                 { n: "2", text: "Confirme ta commande sur WhatsApp auprès du BSFE" },
                 { n: "3", text: "Valide avec le comité et retire ton pass ou tee-shirt" },
               ].map((step) => (

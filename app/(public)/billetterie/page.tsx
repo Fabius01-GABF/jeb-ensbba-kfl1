@@ -32,7 +32,7 @@ export default async function BilletteriePage() {
     <section className="container-jeb space-y-8 py-8 sm:py-12">
       <div className="space-y-3">
         <Breadcrumb items={[{ label: "Billetterie" }]} />
-        <Badge variant="neutral">Tarifs indicatifs à confirmer · Validation via WhatsApp</Badge>
+        <Badge variant="amber">Tarif unique définitif : 2 500 F CFA · Commande via WhatsApp</Badge>
         <h1
           className="font-extrabold tracking-tight"
           style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-3xl)" }}
@@ -40,8 +40,8 @@ export default async function BilletteriePage() {
           Prends ton pass, enfile le tee-shirt
         </h1>
         <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
-          Un pass = deux jours + restauration. Le Pack inclut le tee-shirt officiel JEB. Ajoute tes
-          articles au panier puis envoie ta commande sur WhatsApp au BSFE.
+          Un seul tarif de 2 500 F CFA donnant droit au tee-shirt officiel JEB et à la restauration
+          sur les deux jours. Ajoute au panier puis envoie ta commande sur WhatsApp au BSFE.
         </p>
       </div>
 

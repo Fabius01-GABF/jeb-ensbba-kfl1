@@ -39,7 +39,9 @@ describe("getHomeContent fallback", () => {
     const data = await getHomeContent();
     expect(data.days.length).toBe(3);
     expect(data.filieres.length).toBe(5);
-    expect(data.products.length).toBe(3);
+    expect(data.products.length).toBe(1);
+    expect(data.products[0]?.priceFcfa).toBe(2500);
+    expect(data.products[0]?.tbc).toBe(false);
     expect(data.faqItems.length).toBe(4);
     for (const product of data.products) {
       expect(product.description).not.toContain("PLACEHOLDER");

@@ -70,7 +70,9 @@ export function CatalogClient({ products }: CatalogClientProps) {
 
   return (
     <div className="space-y-10 pb-20">
-      <div className="grid gap-5 md:grid-cols-3">
+      <div
+        className={`grid gap-5 ${products.length === 1 ? "mx-auto max-w-lg" : "md:grid-cols-3"}`}
+      >
         {products.map((product) => {
           const isPack = product.kind === "pack";
           const hasSizes = product.variants.some((v) => v.label !== "Standard");
@@ -93,7 +95,11 @@ export function CatalogClient({ products }: CatalogClientProps) {
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Badge variant={isPack ? "amber" : "neutral"}>
-                    {isPack ? "Pack complet" : product.kind === "tshirt" ? "Tee-shirt" : "Pass"}
+                    {isPack
+                      ? "Tarif unique définitif"
+                      : product.kind === "tshirt"
+                        ? "Tee-shirt"
+                        : "Pass"}
                   </Badge>
                   {product.tbc && <Badge variant="neutral">À confirmer</Badge>}
                 </div>
@@ -241,9 +247,10 @@ export function CatalogClient({ products }: CatalogClientProps) {
             <p className="text-xs font-bold tracking-wider text-[var(--primary)] uppercase">
               Étape 1
             </p>
-            <p className="mt-1 font-bold">Choisis ton pack et ta taille</p>
+            <p className="mt-1 font-bold">Choisis ta taille et ta quantité</p>
             <p className="text-xs text-[var(--text-muted)]">
-              Ajoute un ou plusieurs articles à ton panier (jusqu&apos;à 10 par commande).
+              Tarif unique de 2 500 F CFA (tee-shirt officiel + restauration), jusqu&apos;à 10 par
+              commande.
             </p>
           </div>
           <div>

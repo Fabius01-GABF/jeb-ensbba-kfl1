@@ -79,11 +79,8 @@ const FILIERE_DESCRIPTIONS: Record<string, string> = {
   DN: "Bien manger, bien vivre : la nutrition au service de la santé.",
 };
 
-const PRODUCT_PUBLIC_DESCRIPTIONS: Record<string, string> = {
-  "PACK-JEB": "Accès aux deux jours, restauration et tee-shirt officiel JEB.",
-  "PASS-JEB": "Accès aux deux jours et restauration, sans tee-shirt.",
-  "TSHIRT-JEB": "Tee-shirt officiel JEB seul, disponible de S à XXL.",
-};
+const PACK_DESCRIPTION =
+  "Tarif unique définitif : accès aux deux jours, tee-shirt officiel JEB et restauration.";
 
 const FALLBACK_FAQ: FaqItemView[] = [
   {
@@ -122,14 +119,14 @@ const FULL_FALLBACK_FAQ: FaqItemView[] = [
     id: 5,
     question: "Combien ça coûte ?",
     answer:
-      "Les tarifs indicatifs sont affichés sur la page Billetterie avec la mention « À confirmer » tant que la grille finale n'est pas arrêtée.",
+      "Le tarif unique définitif est de 2 500 F CFA, donnant droit au tee-shirt officiel JEB et à la restauration sur les deux jours.",
     category: "Billetterie",
   },
   {
     id: 6,
     question: "Que comprend le pass ?",
     answer:
-      "L'accès aux deux jours et la restauration (à confirmer) ; le Pack inclut aussi le tee-shirt officiel.",
+      "L'accès aux deux jours, le tee-shirt officiel JEB (tailles S à XXL) et la restauration.",
     category: "Billetterie",
   },
   {
@@ -141,15 +138,16 @@ const FULL_FALLBACK_FAQ: FaqItemView[] = [
   },
   {
     id: 8,
-    question: "J'ai payé mais je n'ai pas encore mon billet.",
+    question: "Comment valider ma commande ?",
     answer:
-      "Écris-nous directement sur WhatsApp avec ta référence de commande (JEB-27-XXXXX) pour vérification rapide.",
+      "Depuis la billetterie, choisis ta taille et remplis le formulaire : ton message récapitulatif s'ouvre directement sur WhatsApp auprès du BSFE.",
     category: "Billetterie",
   },
   {
     id: 9,
     question: "Comment retirer mon tee-shirt ?",
-    answer: "À l'accueil le jour J, en présentant ton QR ou ta référence validée.",
+    answer:
+      "Au campus ENSBBA auprès du BSFE après confirmation sur WhatsApp, ou en livraison à Dassa-Zoumè selon ton choix.",
     category: "Billetterie",
   },
   {
@@ -285,15 +283,21 @@ function getSeedFallback(): HomeContentData {
     useDarkText: f.code === "GBB",
   }));
 
-  const products: ProductView[] = seedData.products.map((p) => ({
-    sku: p.sku,
-    kind: p.kind as ProductView["kind"],
-    name: p.name,
-    priceFcfa: p.price_fcfa,
-    tbc: Boolean(p.tbc),
-    variants: "variants" in p && Array.isArray(p.variants) ? p.variants : [],
-    description: PRODUCT_PUBLIC_DESCRIPTIONS[p.sku] ?? p.description,
-  }));
+  const packSeed = seedData.products.find((p) => p.sku === "PACK-JEB") ?? seedData.products[0];
+  const products: ProductView[] = [
+    {
+      sku: "PACK-JEB",
+      kind: "pack",
+      name: "Pass JEB — Tee-shirt + Restauration",
+      priceFcfa: 2500,
+      tbc: false,
+      variants:
+        packSeed && "variants" in packSeed && Array.isArray(packSeed.variants)
+          ? packSeed.variants
+          : ["S", "M", "L", "XL", "XXL"],
+      description: PACK_DESCRIPTION,
+    },
+  ];
 
   return {
     settings: {
@@ -422,16 +426,17 @@ export async function getHomeContent(): Promise<HomeContentData> {
       variantsByProduct.set(v.product_id, list);
     }
 
+    const packRows = (productsRes.data ?? []).filter((p) => p.sku === "PACK-JEB");
     const products: ProductView[] =
-      productsRes.data && productsRes.data.length > 0
-        ? productsRes.data.map((p) => ({
-            sku: p.sku,
-            kind: p.kind as ProductView["kind"],
-            name: p.name,
-            priceFcfa: p.price_fcfa,
-            tbc: true,
+      packRows.length > 0
+        ? packRows.map((p) => ({
+            sku: "PACK-JEB",
+            kind: "pack",
+            name: "Pass JEB — Tee-shirt + Restauration",
+            priceFcfa: 2500,
+            tbc: false,
             variants: variantsByProduct.get(p.id) ?? [],
-            description: PRODUCT_PUBLIC_DESCRIPTIONS[p.sku] ?? p.description ?? "",
+            description: PACK_DESCRIPTION,
           }))
         : fallback.products;
 

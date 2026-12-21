@@ -345,11 +345,11 @@ export function JySeraiModelAccordion() {
     },
     {
       num: "02",
-      title: "Choisis ton pass & réserve sur WhatsApp",
-      tag: "Sans paiement en ligne",
-      desc: "Sélectionne le Pass JEB, le Pack JEB (pass + tee-shirt officiel) ou le tee-shirt seul avec ta taille. Ta commande s'ouvre directement dans WhatsApp avec un récapitulatif prêt à envoyer.",
+      title: "Choisis ta taille & réserve sur WhatsApp",
+      tag: "Tarif unique · 2 500 F CFA",
+      desc: "Un seul tarif définitif de 2 500 F CFA donnant droit au tee-shirt officiel JEB et à la restauration sur les deux jours. Ta commande s'ouvre directement dans WhatsApp.",
       ctaHref: "/billetterie",
-      ctaLabel: "Voir les pass & tarifs",
+      ctaLabel: "Prendre mon pass (2 500 F)",
       showDNAVisual: false,
     },
     {

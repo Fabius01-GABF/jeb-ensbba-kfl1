@@ -22,38 +22,39 @@ export interface CatalogProductView {
   variants: CatalogVariantView[];
 }
 
-const PRODUCT_PUBLIC_DESCRIPTIONS: Record<string, string> = {
-  "PACK-JEB": "Accès aux deux jours, restauration et tee-shirt officiel JEB.",
-  "PASS-JEB": "Accès aux deux jours et restauration, sans tee-shirt.",
-  "TSHIRT-JEB": "Tee-shirt officiel JEB seul, disponible de S à XXL.",
-};
+const PACK_DESCRIPTION =
+  "Tarif unique définitif : accès aux deux jours, tee-shirt officiel JEB et restauration.";
 
 function getSeedCatalog(): CatalogProductView[] {
-  return seedData.products.map((p, idx) => {
-    const variantLabels =
-      "variants" in p && Array.isArray(p.variants) && p.variants.length > 0
-        ? p.variants
-        : ["Standard"];
+  const packSeed = seedData.products.find((p) => p.sku === "PACK-JEB") ?? seedData.products[0];
+  const variantLabels =
+    packSeed &&
+    "variants" in packSeed &&
+    Array.isArray(packSeed.variants) &&
+    packSeed.variants.length > 0
+      ? packSeed.variants
+      : ["S", "M", "L", "XL", "XXL"];
 
-    return {
-      id: `seed-prod-${idx}`,
-      sku: p.sku as CatalogProductView["sku"],
-      kind: p.kind as CatalogProductView["kind"],
-      name: p.name,
-      description: PRODUCT_PUBLIC_DESCRIPTIONS[p.sku] ?? p.description,
-      priceFcfa: p.price_fcfa,
-      tbc: Boolean(p.tbc),
+  return [
+    {
+      id: "seed-prod-0",
+      sku: "PACK-JEB",
+      kind: "pack",
+      name: "Pass JEB — Tee-shirt + Restauration",
+      description: PACK_DESCRIPTION,
+      priceFcfa: 2500,
+      tbc: false,
       maxPerOrder: 10,
       saleEndsAt: null,
       variants: variantLabels.map((label) => ({
-        id: `seed-var-${p.sku}-${label}`,
+        id: `seed-var-PACK-JEB-${label}`,
         label,
         stock: null,
         reserved: 0,
         remaining: null,
       })),
-    };
-  });
+    },
+  ];
 }
 
 export async function getCatalogProducts(): Promise<CatalogProductView[]> {
@@ -93,14 +94,17 @@ export async function getCatalogProducts(): Promise<CatalogProductView[]> {
       varsByProd.set(v.product_id, list);
     }
 
-    return prodRows.map((p) => ({
+    const packRows = prodRows.filter((p) => p.sku === "PACK-JEB");
+    const selectedRows = packRows.length > 0 ? packRows : prodRows.slice(0, 1);
+
+    return selectedRows.map((p) => ({
       id: p.id,
-      sku: p.sku as CatalogProductView["sku"],
-      kind: p.kind as CatalogProductView["kind"],
-      name: p.name,
-      description: PRODUCT_PUBLIC_DESCRIPTIONS[p.sku] ?? p.description ?? "",
-      priceFcfa: p.price_fcfa,
-      tbc: true,
+      sku: "PACK-JEB",
+      kind: "pack",
+      name: "Pass JEB — Tee-shirt + Restauration",
+      description: PACK_DESCRIPTION,
+      priceFcfa: 2500,
+      tbc: false,
       maxPerOrder: p.max_per_order ?? 10,
       saleEndsAt: p.sale_ends_at ?? null,
       variants: varsByProd.get(p.id) ?? [

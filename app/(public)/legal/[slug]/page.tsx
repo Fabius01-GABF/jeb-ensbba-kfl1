@@ -47,19 +47,19 @@ const LEGAL_PAGES: Record<
   },
   cgv: {
     title: "Conditions générales de commande (CGV)",
-    subtitle: "Règles applicables aux précommandes de pass et tee-shirts officiels JEB 2027.",
+    subtitle: "Règles applicables aux commandes du Pass officiel JEB 2027.",
     sections: [
       {
-        heading: "Produits et tarifs",
-        body: "Les produits (Pack JEB, Pass seul, Tee-shirt seul) sont affichés en Francs CFA (F CFA). Les tarifs indiqués « À confirmer » sont provisoires jusqu'à validation finale par le BSFE.",
+        heading: "Tarif unique et contenu",
+        body: "Le Pass JEB 2027 est proposé au tarif unique définitif de 2 500 F CFA. Il donne droit à l'accès aux deux journées (5 & 6 février 2027), au tee-shirt officiel JEB (tailles S à XXL) et à la restauration.",
       },
       {
         heading: "Modalités de commande et de règlement",
-        body: "Toute commande enregistrée sur le site génère une référence unique (JEB-27-XXXXX) et renvoie vers un message WhatsApp pré-rempli auprès des numéros officiels pour finaliser la confirmation et le règlement avec le BSFE. Aucun paiement automatisé n'est effectué directement sur le site.",
+        body: "Les commandes sont formulées directement depuis la billetterie vers un message WhatsApp pré-rempli envoyé aux numéros officiels du BSFE, sans paiement automatisé sur le site.",
       },
       {
-        heading: "Retrait et annulation",
-        body: "Les billets sont nominatifs. Le retrait du tee-shirt s'effectue à l'accueil de la JEB sur présentation de la référence validée ou du QR code. Aucun remboursement n'est prévu après validation, sauf annulation officielle de l'événement (modalités finales à confirmer).",
+        heading: "Retrait, livraison et annulation",
+        body: "Après confirmation avec le BSFE sur WhatsApp, le retrait du tee-shirt s'effectue au campus ENSBBA ou par livraison à Dassa-Zoumè selon l'option choisie. Aucun remboursement n'est prévu après validation, sauf annulation officielle de l'événement.",
       },
     ],
   },
