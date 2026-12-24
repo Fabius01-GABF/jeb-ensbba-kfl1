@@ -32,7 +32,15 @@ export default function ActualitesPage() {
       icon: Newspaper,
     },
     {
-      badge: "En amont · Dates à confirmer",
+      badge: "Marraine · Annonce officielle",
+      title: "La Marraine de la 1ʳᵉ édition dévoilée",
+      desc: "La Vice-Rectrice chargée des Affaires Académiques parraine la JEB 2027 (panel, historique de l'école, projets par filière et distinctions).",
+      href: "/intervenants",
+      cta: "Découvrir l'affiche",
+      icon: Calendar,
+    },
+    {
+      badge: "En amont · Dates à venir",
       title: "Tournoi Pré-JEB inter-promotions",
       desc: "Le calendrier détaillé des rencontres sportives de préparation sera communiqué ici dès validation par la commission Sport.",
       href: "/pre-jeb-football",

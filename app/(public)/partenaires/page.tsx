@@ -74,36 +74,11 @@ export default async function PartenairesPage() {
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             {SITE_CONFIG.whatsappSecondaryDisplay}
           </ButtonLink>
-          <span className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-pill)] border border-dashed border-[var(--border)] bg-[var(--bg-elevated)] px-4 text-xs font-bold text-[var(--text-muted)]">
-            <FileText className="h-4 w-4" aria-hidden="true" />
-            Dossier de sponsoring PDF : annoncé prochainement
+          <span className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-pill)] border border-[var(--border)] bg-[var(--bg-elevated)] px-4 text-xs font-bold text-[var(--text)]">
+            <FileText className="h-4 w-4 text-[var(--secondary)]" aria-hidden="true" />
+            Dossier sponsoring PDF accessible via nos numéros WhatsApp
           </span>
         </div>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-3">
-        {[
-          {
-            title: "Partenariat financier",
-            desc: "Contribution financière aux activités scientifiques, prix d'excellence et logistique.",
-          },
-          {
-            title: "Partenariat technique / matériel",
-            desc: "Équipements, supports d'impression, dotations ou appui logistique.",
-          },
-          {
-            title: "Partenariat médiatique",
-            desc: "Couverture, diffusion et valorisation de l'événement avant, pendant et après.",
-          },
-        ].map((item) => (
-          <Card key={item.title} accentColor="var(--jeb-blue-700)" className="space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="text-[length:var(--text-lg)] font-bold">{item.title}</h2>
-              <Badge variant="neutral">À confirmer</Badge>
-            </div>
-            <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">{item.desc}</p>
-          </Card>
-        ))}
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12">
@@ -130,24 +105,45 @@ export default async function PartenairesPage() {
             </Card>
           </div>
 
-          <h2 className="text-[length:var(--text-2xl)] font-extrabold">Partenaires confirmés</h2>
-          <Card className="border-dashed">
-            {data.partners.length > 0 ? (
-              <ul className="space-y-2">
+          <h2 className="text-[length:var(--text-2xl)] font-extrabold">Partenaires</h2>
+          <Card className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[#FFFFFF] p-3">
+                <Image
+                  src="/brand/oeil-unstim.jpg"
+                  alt="Logo L'Œil de l'UNSTIM"
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 shrink-0 rounded object-contain"
+                />
+                <span className="text-sm font-bold text-[#121512]">
+                  L&apos;Œil de l&apos;UNSTIM
+                </span>
+              </div>
+              <div className="flex items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[#FFFFFF] p-3">
+                <Image
+                  src="/brand/club-rfi.jpg"
+                  alt="Logo Club RFI Dassa-Zoumè / FEUNSTIM"
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 shrink-0 rounded object-contain"
+                />
+                <span className="text-sm font-bold text-[#121512]">
+                  Club RFI Dassa-Zoumè / FEUNSTIM
+                </span>
+              </div>
+            </div>
+            {data.partners.length > 0 && (
+              <ul className="space-y-2 border-t border-[var(--border)] pt-3">
                 {data.partners.map((p) => (
                   <li
                     key={p.id}
-                    className="flex items-center justify-between rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--jeb-ice-50)] px-3.5 py-2.5 text-sm font-bold"
+                    className="flex items-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--jeb-ice-50)] px-3.5 py-2.5 text-sm font-bold"
                   >
                     <span>{p.name}</span>
-                    {p.tier && <Badge variant="neutral">{p.tier}</Badge>}
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-                Les partenaires officiels confirmés seront publiés ici prochainement.
-              </p>
             )}
           </Card>
         </div>

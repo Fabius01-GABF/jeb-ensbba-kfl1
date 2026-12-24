@@ -167,8 +167,9 @@ export function TshirtPreviewCard({
         >
           Coton blanc avec les blasons <strong>BSFE ENSBBA</strong> et <strong>ENSBBA</strong>,
           l&apos;hélice d&apos;ADN côté face, et l&apos;inscription officielle{" "}
-          <em>« Journée des Étudiants Biotechnologues — 1ʳᵉ Édition »</em> au dos. Inclus dans le
-          Pack JEB ou disponible seul (S à XXL).
+          <em>« Journée des Étudiants Biotechnologues — 1ʳᵉ Édition »</em> au dos. Inclus avec le
+          pass unique à <strong>2 500 F CFA</strong> (tee-shirt + restauration, tailles S à XXL —
+          non vendu séparément).
         </p>
 
         <div className="flex flex-wrap gap-2" role="group" aria-label="Vues du tee-shirt officiel">

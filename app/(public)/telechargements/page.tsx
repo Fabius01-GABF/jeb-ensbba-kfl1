@@ -97,20 +97,20 @@ export default function TelechargementsPage() {
           </ButtonLink>
         </Card>
 
-        <Card className="flex flex-col justify-between gap-4 border-dashed bg-[var(--bg-subtle)]">
+        <Card className="flex flex-col justify-between gap-4 bg-[var(--bg-subtle)]">
           <div className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--bg-elevated)] text-[var(--text)]">
                 <FileText className="h-5 w-5" aria-hidden="true" />
               </span>
-              <Badge variant="neutral">À confirmer</Badge>
+              <Badge variant="amber">PDF via WhatsApp</Badge>
             </div>
             <h2 className="text-[length:var(--text-lg)] font-bold">
               Dossier sponsoring &amp; brochure PDF
             </h2>
             <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-              Le dossier PDF final sera mis en ligne ici dès validation ; en attendant, demande-le
-              directement au BSFE sur WhatsApp.
+              Le dossier de sponsoring PDF est accessible directement sur demande via nos numéros
+              WhatsApp officiels.
             </p>
           </div>
           <ButtonLink

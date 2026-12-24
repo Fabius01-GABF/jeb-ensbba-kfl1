@@ -9,7 +9,6 @@ import {
   Calendar,
   Camera,
   CheckCircle2,
-  Compass,
   FlaskConical,
   HeartHandshake,
   HelpCircle,
@@ -83,7 +82,7 @@ const DAY_CARD_META: Record<
   { badge: string; summary: string; badgeVariant: "neutral" | "amber" | "green" }
 > = {
   "pre-jeb": {
-    badge: "En amont · Dates à confirmer",
+    badge: "En amont · Dates à venir",
     summary:
       "Les promotions s'affrontent sur le terrain avant les deux grands jours. Fair-play obligatoire.",
     badgeVariant: "amber",
@@ -705,31 +704,10 @@ export default async function HomePage() {
                 subtitle="+700 participants attendus : étudiants, enseignants, professionnels et habitants des Collines. Soutenez la science et la jeunesse en vous associant à l'événement."
               />
 
-              <div className="grid gap-3 sm:grid-cols-3">
-                {[
-                  {
-                    title: "Financier",
-                    desc: "Soutien direct à l'organisation, distinctions et logistique.",
-                  },
-                  {
-                    title: "Technique / matériel",
-                    desc: "Matériel de laboratoire, impression, équipement ou dotations.",
-                  },
-                  {
-                    title: "Médiatique",
-                    desc: "Couverture, diffusion et mise en avant de l'événement.",
-                  },
-                ].map((tier) => (
-                  <Card key={tier.title} interactive className="bg-[var(--bg)] p-4">
-                    <h3 className="text-[length:var(--text-base)] font-bold text-[var(--text)]">
-                      {tier.title}
-                    </h3>
-                    <p className="mt-1.5 text-[length:var(--text-xs)] text-[var(--text-muted)]">
-                      {tier.desc}
-                    </p>
-                  </Card>
-                ))}
-              </div>
+              <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
+                Soutenez la jeunesse scientifique de l&apos;ENSBBA Dassa-Zoumè. Le dossier de
+                sponsoring PDF est accessible sur demande via nos numéros WhatsApp officiels.
+              </p>
 
               <div className="flex flex-wrap gap-3 pt-1">
                 <ButtonLink href="/partenaires" variant="primary" size="md">
@@ -770,29 +748,49 @@ export default async function HomePage() {
           </div>
 
           <Reveal variant="up">
-            <Card className="border-dashed bg-[var(--bg)]">
+            <Card className="bg-[var(--bg)]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-[length:var(--text-base)] font-bold text-[var(--text)]">
-                  Mur des partenaires confirmés
+                  Partenaires de la 1ʳᵉ édition
                 </h3>
-                <Badge variant="neutral">Dossier sponsoring : à confirmer</Badge>
+                <span className="text-xs font-semibold text-[var(--secondary)]">
+                  Dossier sponsoring PDF via nos numéros WhatsApp
+                </span>
               </div>
-              {data.partners.length > 0 ? (
-                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {data.partners.map((partner) => (
-                    <div
-                      key={partner.id}
-                      className="flex min-h-[64px] items-center justify-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-center text-sm font-bold text-[var(--text)]"
-                    >
-                      {partner.name}
-                    </div>
-                  ))}
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
+                <div className="flex min-h-[72px] items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[#FFFFFF] px-3.5 py-2.5">
+                  <Image
+                    src="/brand/oeil-unstim.jpg"
+                    alt="Logo L'Œil de l'UNSTIM"
+                    width={42}
+                    height={42}
+                    className="h-10 w-10 shrink-0 rounded object-contain"
+                  />
+                  <span className="text-sm font-bold text-[#121512]">
+                    L&apos;Œil de l&apos;UNSTIM
+                  </span>
                 </div>
-              ) : (
-                <p className="mt-2 text-[length:var(--text-sm)] text-[var(--text-muted)]">
-                  Les partenaires et sponsors confirmés seront affichés ici prochainement.
-                </p>
-              )}
+                <div className="flex min-h-[72px] items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[#FFFFFF] px-3.5 py-2.5">
+                  <Image
+                    src="/brand/club-rfi.jpg"
+                    alt="Logo Club RFI Dassa-Zoumè / FEUNSTIM"
+                    width={42}
+                    height={42}
+                    className="h-10 w-10 shrink-0 rounded object-contain"
+                  />
+                  <span className="text-sm font-bold text-[#121512]">
+                    Club RFI Dassa-Zoumè / FEUNSTIM
+                  </span>
+                </div>
+                {data.partners.map((partner) => (
+                  <div
+                    key={partner.id}
+                    className="flex min-h-[72px] items-center justify-center rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-center text-sm font-bold text-[var(--text)]"
+                  >
+                    {partner.name}
+                  </div>
+                ))}
+              </div>
             </Card>
           </Reveal>
         </div>
@@ -819,11 +817,6 @@ export default async function HomePage() {
                     icon: MapPin,
                     label: "Lieu",
                     value: "ENSBBA, Centre universitaire de Dassa-Zoumè",
-                  },
-                  {
-                    icon: Compass,
-                    label: "Accès (Cotonou / Abomey / Bohicon / Savè)",
-                    value: "Itinéraires détaillés annoncés prochainement",
                   },
                   {
                     icon: Utensils,

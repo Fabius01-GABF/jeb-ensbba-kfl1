@@ -181,7 +181,7 @@ const FULL_FALLBACK_FAQ: FaqItemView[] = [
   {
     id: 14,
     question: "Y a-t-il un remboursement ?",
-    answer: "Non, sauf annulation de l'événement (conditions à confirmer).",
+    answer: "Non, sauf annulation de l'événement (conditions à venir).",
     category: "Billetterie",
   },
   {
@@ -270,7 +270,7 @@ function getSeedFallback(): HomeContentData {
     title: item.title,
     type: item.type,
     description: item.description,
-    timeLabel: "Horaire à confirmer",
+    timeLabel: "Horaire à venir",
     location: null,
     isTimeConfirmed: false,
   }));
@@ -319,7 +319,7 @@ function getSeedFallback(): HomeContentData {
 }
 
 function formatSqlTime(time: string | null): string {
-  if (!time) return "Horaire à confirmer";
+  if (!time) return "Horaire à venir";
   const parts = time.split(":");
   if (parts.length >= 2) {
     return `${parts[0]}h${parts[1]}`;
@@ -398,9 +398,7 @@ export async function getHomeContent(): Promise<HomeContentData> {
             title: item.title,
             type: item.type ?? "autre",
             description: item.description ?? "",
-            timeLabel: item.is_time_confirmed
-              ? formatSqlTime(item.start_time)
-              : "Horaire à confirmer",
+            timeLabel: item.is_time_confirmed ? formatSqlTime(item.start_time) : "Horaire à venir",
             location: item.location,
             isTimeConfirmed: Boolean(item.is_time_confirmed),
           }))

@@ -1,14 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
-import {
-  Calendar,
-  Compass,
-  ExternalLink,
-  MapPin,
-  ShieldCheck,
-  Shirt,
-  Utensils,
-} from "lucide-react";
+import { Calendar, ExternalLink, MapPin, ShieldCheck, Shirt, Utensils } from "lucide-react";
 import { Breadcrumb } from "@/components/sections/Breadcrumb";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
@@ -44,7 +36,6 @@ export default function InfosPratiquesPage() {
               <MapPin className="h-5 w-5" aria-hidden="true" />
               Lieu exact
             </span>
-            <Badge variant="neutral">GPS à confirmer</Badge>
           </div>
           <p className="text-[length:var(--text-base)] font-bold">
             ENSBBA — Centre universitaire de Dassa-Zoumè
@@ -73,23 +64,7 @@ export default function InfosPratiquesPage() {
             Vendredi 5 &amp; samedi 6 février 2027, dès 09h00
           </p>
           <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-            Pré-JEB (tournoi de football inter-promotions) organisé en amont — calendrier à
-            confirmer.
-          </p>
-        </Card>
-
-        <Card className="space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-2 font-bold text-[var(--primary)]">
-              <Compass className="h-5 w-5" aria-hidden="true" />
-              Accès &amp; hébergement
-            </span>
-            <Badge variant="neutral">Annoncé prochainement</Badge>
-          </div>
-          <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-            Les indications détaillées de transport depuis Cotonou, Abomey, Bohicon et Savè ainsi
-            que les options d&apos;hébergement à proximité seront ajoutées dès validation par la
-            commission Logistique.
+            Pré-JEB (tournoi de football inter-promotions) organisé en amont — calendrier à venir.
           </p>
         </Card>
 

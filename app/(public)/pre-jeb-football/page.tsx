@@ -48,7 +48,7 @@ export default function PreJebFootballPage() {
         <Card accentColor="var(--jeb-green-700)" className="space-y-2.5">
           <ShieldCheck className="h-5 w-5 text-[var(--secondary)]" aria-hidden="true" />
           <h2 className="text-[length:var(--text-lg)] font-bold">Règlement &amp; fair-play</h2>
-          <Badge variant="neutral">À confirmer</Badge>
+          <Badge variant="neutral">À venir</Badge>
           <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
             Fair-play obligatoire et respect strict des consignes de sécurité et de la commission
             Sport.

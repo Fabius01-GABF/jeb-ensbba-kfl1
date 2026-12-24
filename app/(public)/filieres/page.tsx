@@ -32,7 +32,7 @@ export default async function FilieresPage() {
     <section className="container-jeb space-y-8 py-8 sm:py-12">
       <div className="space-y-3">
         <Breadcrumb items={[{ label: "Filières" }]} />
-        <Badge variant="neutral">Descriptions à confirmer par les responsables</Badge>
+        <Badge variant="neutral">Descriptions complémentaires à venir</Badge>
         <h1
           className="font-extrabold tracking-tight"
           style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-3xl)" }}

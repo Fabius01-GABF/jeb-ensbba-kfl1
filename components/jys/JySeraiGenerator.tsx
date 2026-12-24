@@ -7,14 +7,11 @@ import {
   Check,
   Copy,
   Download,
-  FlipHorizontal2,
   ImagePlus,
   Lock,
   MessageCircle,
-  RotateCcw,
   Share2,
   Ticket,
-  ZoomIn,
 } from "lucide-react";
 import { OfflineRegistrar } from "@/components/jys/OfflineRegistrar";
 import { Badge } from "@/components/ui/Badge";
@@ -551,72 +548,11 @@ export function JySeraiGenerator({ initialCount, siteUrl }: JySeraiGeneratorProp
             )}
           </Card>
 
-          {/* ÉTAPE 2 — Cadrage */}
-          <Card className="space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-xs font-extrabold text-[var(--jeb-white)]">
-                  2
-                </span>
-                <h2 className="text-[length:var(--text-lg)] font-bold">Ton cadrage</h2>
-              </div>
-              <span className="text-xs font-bold text-[var(--primary)]">
-                {Math.round(crop.zoom * 100)}%
-              </span>
-            </div>
-
-            <div className="space-y-2">
-              <label
-                htmlFor="jys-zoom"
-                className="flex items-center gap-2 text-[length:var(--text-sm)] font-bold"
-              >
-                <ZoomIn className="h-4 w-4 text-[var(--primary)]" aria-hidden="true" />
-                <span>Zoom</span>
-              </label>
-              <input
-                id="jys-zoom"
-                type="range"
-                min={100}
-                max={300}
-                step={5}
-                value={Math.round(crop.zoom * 100)}
-                disabled={!photo}
-                onChange={(e) => {
-                  const z = Number(e.target.value) / 100;
-                  setCrop((curr) => clampCrop({ ...curr, zoom: z }));
-                }}
-                className="h-10 w-full cursor-pointer accent-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-45"
-              />
-            </div>
-
-            <div className="flex flex-wrap gap-2.5">
-              <Button
-                variant="secondary"
-                disabled={!photo}
-                onClick={() => setCrop(DEFAULT_CROP)}
-                className="!min-h-[44px]"
-              >
-                <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                Recentrer
-              </Button>
-              <Button
-                variant={crop.mirror ? "primary" : "secondary"}
-                disabled={!photo}
-                aria-pressed={crop.mirror}
-                onClick={() => setCrop((curr) => ({ ...curr, mirror: !curr.mirror }))}
-                className="!min-h-[44px]"
-              >
-                <FlipHorizontal2 className="h-4 w-4" aria-hidden="true" />
-                Miroir
-              </Button>
-            </div>
-          </Card>
-
-          {/* ÉTAPE 3 — Infos & Style */}
+          {/* ÉTAPE 2 — Infos & Style */}
           <Card className="space-y-5">
             <div className="flex items-center gap-2.5">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-xs font-extrabold text-[var(--jeb-white)]">
-                3
+                2
               </span>
               <h2 className="text-[length:var(--text-lg)] font-bold">Ton nom &amp; ton style</h2>
             </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
+import Image from "next/image";
 import { Users } from "lucide-react";
 import { Breadcrumb } from "@/components/sections/Breadcrumb";
 import { Badge } from "@/components/ui/Badge";
@@ -51,15 +52,42 @@ export default async function ComitePage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {COMMISSIONS.map((c) => (
-          <Card key={c.name} className="space-y-1.5">
-            <div className="flex items-center gap-2 font-bold text-[var(--primary)]">
-              <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <h2>{c.name}</h2>
-            </div>
-            <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">{c.detail}</p>
-          </Card>
-        ))}
+        {COMMISSIONS.map((c) => {
+          const isMedia = c.name === "Communication & Médias";
+          return (
+            <Card key={c.name} className="space-y-2.5">
+              <div className="flex items-center gap-2 font-bold text-[var(--primary)]">
+                <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <h2>{c.name}</h2>
+              </div>
+              <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">{c.detail}</p>
+              {isMedia && (
+                <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-2.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[#FFFFFF] px-2 py-1 text-[11px] font-bold text-[#121512]">
+                    <Image
+                      src="/brand/oeil-unstim.jpg"
+                      alt="Logo L'Œil de l'UNSTIM"
+                      width={24}
+                      height={24}
+                      className="h-6 w-6 rounded object-contain"
+                    />
+                    L&apos;Œil de l&apos;UNSTIM
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[#FFFFFF] px-2 py-1 text-[11px] font-bold text-[#121512]">
+                    <Image
+                      src="/brand/club-rfi.jpg"
+                      alt="Logo Club RFI"
+                      width={24}
+                      height={24}
+                      className="h-6 w-6 rounded object-contain"
+                    />
+                    Club RFI
+                  </span>
+                </div>
+              )}
+            </Card>
+          );
+        })}
       </div>
 
       <Card className="border-dashed">

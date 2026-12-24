@@ -53,13 +53,7 @@ export function JebLogo({
           }`}
           style={{ fontFamily: "var(--font-display)" }}
         >
-          JEB
-          <sup
-            className="ml-0.5 align-super text-[0.62em] font-extrabold"
-            style={{ color: inverse ? "#E4FC56" : "#15803D" }}
-          >
-            27
-          </sup>
+          JEB <span style={{ color: inverse ? "#E4FC56" : "#15803D" }}>2027</span>
         </span>
         <span
           className={`truncate text-[10px] font-medium min-[360px]:text-[11px] ${

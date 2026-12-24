@@ -21,6 +21,12 @@ const AVAILABLE_POSTERS = [
     alt: "Affiche 3D JEB 2027 avec double hélice ADN et badges des filières DN, BM, BP, GBA, GBB",
   },
   {
+    title: "Affiche La Marraine — JEB 2027",
+    caption: "Vice-Rectrice chargée des Affaires Académiques · 5–6 février 2027 dès 09h",
+    src: "/images/affiche-marraine-jeb.jpg",
+    alt: "Affiche officielle La Marraine de la JEB 2027",
+  },
+  {
     title: "Appel aux Sponsors & Partenaires",
     caption: "Flyer officiel BSFE ENSBBA (+700 participants attendus)",
     src: "/images/flyer-sponsors-jeb.jpg",
@@ -52,7 +58,7 @@ export default function GaleriePage() {
         </p>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {AVAILABLE_POSTERS.map((poster) => (
           <Card key={poster.src} interactive className="flex flex-col gap-3 p-3.5">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] bg-[#FFFFFF]">
