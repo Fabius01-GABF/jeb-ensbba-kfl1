@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, Minus, Plus, Sparkles } from "lucide-react";
-import { HeroBiotechIllustration } from "@/components/brand/Motifs";
 import { ButtonLink } from "@/components/ui/Button";
 
 export interface HeroFiliereItem {
@@ -426,8 +425,16 @@ export function JySeraiModelAccordion() {
                 </p>
 
                 {step.showDNAVisual && (
-                  <div className="w-full max-w-sm transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.015]">
-                    <HeroBiotechIllustration />
+                  <div className="w-full max-w-sm overflow-hidden rounded-[var(--radius-lg)] border border-[var(--border)] bg-[#FFFFFF] p-2 shadow-[var(--shadow-sm)] transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.015]">
+                    <div className="relative aspect-square w-full overflow-hidden rounded-[var(--radius-md)]">
+                      <Image
+                        src="/images/affiche-officielle-jeb.jpg"
+                        alt="Affiche officielle de la Journée des Étudiants Biotechnologues (JEB) — ENSBBA"
+                        fill
+                        sizes="(max-width: 640px) 86vw, 360px"
+                        className="object-contain"
+                      />
+                    </div>
                   </div>
                 )}
 
