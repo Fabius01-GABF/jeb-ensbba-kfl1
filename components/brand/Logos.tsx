@@ -48,12 +48,18 @@ export function JebLogo({
 
       <span className="flex min-w-0 flex-col leading-none">
         <span
-          className={`truncate text-[0.95rem] font-extrabold tracking-[-0.03em] min-[360px]:text-[1.125rem] sm:text-[1.2rem] ${
+          className={`truncate pt-1 text-[0.95rem] font-extrabold tracking-[-0.03em] min-[360px]:text-[1.125rem] sm:text-[1.2rem] ${
             inverse ? "text-[#FFFFFF]" : "text-[#1B365D]"
           }`}
           style={{ fontFamily: "var(--font-display)" }}
         >
-          JEB <span style={{ color: inverse ? "#E4FC56" : "#15803D" }}>2027</span>
+          JEB
+          <sup
+            className="relative -top-1.5 ml-0.5 text-[0.64em] font-extrabold tracking-tight"
+            style={{ color: inverse ? "#E4FC56" : "#15803D" }}
+          >
+            2027
+          </sup>
         </span>
         <span
           className={`truncate text-[10px] font-medium min-[360px]:text-[11px] ${
