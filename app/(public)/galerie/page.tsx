@@ -15,10 +15,11 @@ export const metadata: Metadata = {
 
 const AVAILABLE_POSTERS = [
   {
-    title: "Affiche officielle — 5 & 6 février 2027",
-    caption: "Illustration 3D ADN & les cinq filières de l'ENSBBA Dassa-Zoumè",
-    src: "/images/hero-biotech-card.jpg",
-    alt: "Affiche 3D JEB 2027 avec double hélice ADN et badges des filières DN, BM, BP, GBA, GBB",
+    title: "Affiche officielle — JEB 2027",
+    caption:
+      "La Journée des Étudiants Biotechnologues · ENSBBA · Ensemble pour la science et l'excellence",
+    src: "/images/affiche-officielle-jeb.jpg",
+    alt: "Affiche officielle de la Journée des Étudiants Biotechnologues (JEB) — ENSBBA",
   },
   {
     title: "Affiche La Marraine — JEB 2027",
