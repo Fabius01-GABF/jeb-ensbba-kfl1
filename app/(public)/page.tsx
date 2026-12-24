@@ -365,16 +365,17 @@ export default async function HomePage() {
                 })}
               </div>
 
-              <Card className="border-dashed bg-[var(--bg-subtle)]">
+              <Card className="bg-[var(--bg-subtle)]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold tracking-wider text-[var(--text-muted)] uppercase">
                     Mot du comité d&apos;organisation
                   </span>
-                  <Badge variant="neutral">Annoncé prochainement</Badge>
+                  <Badge variant="green">BSFE ENSBBA</Badge>
                 </div>
-                <p className="mt-2 text-[length:var(--text-sm)] text-[var(--text-muted)]">
-                  La citation officielle du BSFE sera publiée ici dès validation.
-                </p>
+                <blockquote className="mt-2.5 text-[length:var(--text-sm)] leading-relaxed font-medium text-[var(--text)] italic">
+                  « La JEB est le rendez-vous où nos cinq filières s&apos;unissent pour faire
+                  briller la science, l&apos;innovation et la fraternité à l&apos;ENSBBA. »
+                </blockquote>
               </Card>
             </Reveal>
 
