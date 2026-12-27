@@ -6,8 +6,17 @@ import { usePathname } from "next/navigation";
 import { MessageCircle, X } from "lucide-react";
 import { JebLogo } from "@/components/brand/Logos";
 import { ButtonLink } from "@/components/ui/Button";
-import { MAIN_NAV_LINKS, SITE_CONFIG } from "@/lib/site";
+import { LEGAL_LINKS, MAIN_NAV_LINKS, SITE_CONFIG } from "@/lib/site";
 import { buildWhatsAppUrl } from "@/lib/format/whatsapp";
+
+const MOBILE_EXTRA_LINKS = [
+  { href: "/#a-propos", label: "À propos" },
+  { href: "/galerie", label: "Galerie" },
+  { href: "/actualites", label: "Actualités" },
+  { href: "/telechargements", label: "Téléchargements" },
+  { href: "/comite", label: "Comité" },
+  { href: "/contact", label: "Contact" },
+] as const;
 
 export function Header() {
   const pathname = usePathname();
@@ -156,6 +165,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  onClick={() => setMenuOpen(false)}
                   className={`flex min-h-[44px] items-center rounded-[var(--radius-pill)] px-4 text-[length:var(--text-base)] font-semibold ${
                     active
                       ? "bg-[#121512] text-[#FFFFFF]"
@@ -166,12 +176,23 @@ export function Header() {
                 </Link>
               );
             })}
-            <Link
-              href="/contact"
-              className="flex min-h-[44px] items-center rounded-[var(--radius-pill)] px-4 text-[length:var(--text-base)] font-semibold text-[var(--text)] hover:bg-[var(--bg-subtle)]"
-            >
-              Contact
-            </Link>
+            {MOBILE_EXTRA_LINKS.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex min-h-[44px] items-center rounded-[var(--radius-pill)] px-4 text-[length:var(--text-base)] font-semibold ${
+                    active
+                      ? "bg-[#121512] text-[#FFFFFF]"
+                      : "text-[var(--text)] hover:bg-[var(--bg-subtle)]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="mt-5 flex flex-col gap-2.5 border-t border-[var(--border)] pt-5">
@@ -194,6 +215,19 @@ export function Header() {
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               Écrire sur WhatsApp
             </ButtonLink>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-[var(--border)] pt-4 text-xs font-medium text-[var(--text-muted)]">
+            {LEGAL_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="py-1 transition hover:text-[var(--text)] hover:underline"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
         </div>
       )}
