@@ -19,6 +19,7 @@ export const SITE_CONFIG = {
 
 export const MAIN_NAV_LINKS = [
   { href: "/programme", label: "Programme" },
+  { href: "/intervenants", label: "Intervenants & Marraine" },
   { href: "/filieres", label: "Filières" },
   { href: "/infos-pratiques", label: "Infos pratiques" },
   { href: "/partenaires", label: "Partenaires" },
@@ -27,6 +28,7 @@ export const MAIN_NAV_LINKS = [
 
 export const FOOTER_NAV_LINKS = [
   { href: "/programme", label: "Programme" },
+  { href: "/intervenants", label: "Intervenants & Marraine" },
   { href: "/billetterie", label: "Billetterie" },
   { href: "/j-y-serai", label: "J'y serai" },
   { href: "/partenaires", label: "Partenaires" },

@@ -131,6 +131,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/intervenants"
+                  className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
+                >
+                  Intervenants &amp; Marraine
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/billetterie"
                   className="inline-flex min-h-[36px] items-center text-[rgba(255,255,255,0.86)] transition hover:text-[#E4FC56] hover:underline"
                 >

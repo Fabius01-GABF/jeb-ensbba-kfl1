@@ -90,7 +90,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-[var(--radius-pill)] px-3.5 py-1.5 text-[length:var(--text-sm)] font-semibold transition duration-[var(--dur-fast)] ${
+                className={`rounded-[var(--radius-pill)] px-2.5 py-1.5 text-[length:var(--text-sm)] font-semibold whitespace-nowrap transition duration-[var(--dur-fast)] xl:px-3.5 ${
                   active
                     ? "bg-[#121512] text-[#FFFFFF]"
                     : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]"
