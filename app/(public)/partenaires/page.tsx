@@ -171,6 +171,24 @@ export default async function PartenairesPage() {
               title: "Club RFI D-Z / FEUNSTIM",
               role: "Partenaire médiatique",
             },
+            {
+              src: "/images/partenaire-eternel-encre.jpg",
+              alt: "Affiche officielle Éternel Encre (Poème / Slam) — Partenaire de prestation",
+              title: "Éternel Encre",
+              role: "Partenaire de prestation · Poème / Slam",
+            },
+            {
+              src: "/images/partenaire-shakespeares-corner.jpg",
+              alt: "Affiche officielle Shakespeare's Corner — Partenaire",
+              title: "Shakespeare's Corner",
+              role: "Partenaire · Talk Your Style",
+            },
+            {
+              src: "/images/partenaire-rotaract-hills.jpg",
+              alt: "Affiche officielle Club Rotaract Hills fraternity — Partenaire",
+              title: "Club Rotaract Hills fraternity",
+              role: "Partenaire",
+            },
           ].map((poster) => (
             <Card key={poster.src} interactive className="flex flex-col gap-3 p-3.5">
               <div className="relative aspect-square w-full overflow-hidden rounded-[var(--radius-md)] bg-[#FFFFFF]">

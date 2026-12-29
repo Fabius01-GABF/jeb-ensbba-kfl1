@@ -46,6 +46,24 @@ const AVAILABLE_POSTERS = [
     alt: "Affiche officielle Club RFI D-Z / FEUNSTIM, partenaire médiatique de la JEB 2027",
   },
   {
+    title: "Partenaire de prestation — Éternel Encre",
+    caption: "Poème / Slam · 5–6 février 2027 à l'ENSBBA",
+    src: "/images/partenaire-eternel-encre.jpg",
+    alt: "Affiche officielle Éternel Encre, partenaire de prestation de la JEB 2027",
+  },
+  {
+    title: "Partenaire — Shakespeare's Corner",
+    caption: "Talk Your Style · 5–6 février 2027 à l'ENSBBA",
+    src: "/images/partenaire-shakespeares-corner.jpg",
+    alt: "Affiche officielle Shakespeare's Corner, partenaire de la JEB 2027",
+  },
+  {
+    title: "Partenaire — Club Rotaract Hills fraternity",
+    caption: "Partenaire officiel de la JEB 2027 · 5–6 février 2027",
+    src: "/images/partenaire-rotaract-hills.jpg",
+    alt: "Affiche officielle Club Rotaract Hills fraternity, partenaire de la JEB 2027",
+  },
+  {
     title: "Grand Championnat Inter-Filières de Football",
     caption: "Pelouse de Vèdji · Juste à la reprise (janvier) · 5 Filières - 1 Trophée",
     src: "/images/affiche-championnat-football-jeb.jpg",
