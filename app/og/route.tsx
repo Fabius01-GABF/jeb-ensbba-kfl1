@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
   const title = searchParams.get("title")?.slice(0, 70) || "Journée des Étudiants Biotechnologues";
   const subtitle =
     searchParams.get("subtitle")?.slice(0, 90) ||
-    "Sciences au service de l'Homme · 5 & 6 février 2027 · ENSBBA Dassa-Zoumè";
+    "Science et technologie au service de l'Homme · 5 & 6 février 2027 · ENSBBA Dassa-Zoumè";
 
   return new ImageResponse(
     <div

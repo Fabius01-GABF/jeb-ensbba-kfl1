@@ -23,7 +23,7 @@ const COMMISSIONS = [
   { name: "Commission Logistique", detail: "Campus, accueil, son, matériel et espaces" },
   { name: "Communication & Médias", detail: "Avec L'Œil de l'UNSTIM et le Club RFI" },
   { name: "Finances & Sponsoring", detail: "Partenariats, billetterie et budget" },
-  { name: "Restauration", detail: "Collation du vendredi et logistique pique-nique" },
+  { name: "Restauration", detail: "Restauration du vendredi et logistique pique-nique" },
   { name: "Sport", detail: "Tournoi de football Pré-JEB et épreuves inter-filières" },
   { name: "Jeux", detail: "Avec Club RFI et Cellule Jeux FEUA" },
   { name: "Culture & Animation", detail: "Prestations des associations culturelles" },

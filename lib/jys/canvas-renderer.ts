@@ -394,9 +394,9 @@ export function renderPosterToCanvas({
   // Thème script
   const themeY = bannerY + bannerH + 14;
   ctx.fillStyle = isDarkBg ? "#F5B83D" : "#1B3FB8";
-  ctx.font = `600 42px ${scriptFont}`;
+  ctx.font = `600 32px ${scriptFont}`;
   ctx.textBaseline = "top";
-  ctx.fillText("« Sciences au service de l'Homme »", margin, themeY);
+  ctx.fillText("« Science et technologie au service de l'Homme »", margin, themeY);
 
   // 4. Zone Photo & Texte identité (adaptée Carré vs Story)
   const fullNameInput = [config.firstName.trim(), config.lastName.trim().toUpperCase()]

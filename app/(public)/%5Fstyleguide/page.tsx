@@ -114,7 +114,7 @@ export default function StyleguidePage() {
               className="mt-1 font-semibold text-[var(--jeb-red-600)]"
               style={{ fontFamily: "var(--font-script)", fontSize: "var(--text-2xl)" }}
             >
-              Sciences au service de l&apos;Homme
+              Science et technologie au service de l&apos;Homme
             </p>
           </div>
           <div>

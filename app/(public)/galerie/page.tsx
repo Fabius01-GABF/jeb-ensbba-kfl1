@@ -28,6 +28,24 @@ const AVAILABLE_POSTERS = [
     alt: "Affiche officielle La Marraine de la JEB 2027",
   },
   {
+    title: "Partenaire Médiatique — L'Œil de l'UNSTIM",
+    caption: "Avec nous, l'information est à votre portée · 5–6 février 2027",
+    src: "/images/partenaire-oeil-unstim.jpg",
+    alt: "Affiche officielle L'Œil de l'UNSTIM, partenaire médiatique de la JEB 2027",
+  },
+  {
+    title: "Partenaire d'Organisation — Dr ADJE Bienvenue",
+    caption: "Entrepreneur, fondateur de l'entreprise ABC Grower · 5–6 février 2027",
+    src: "/images/partenaire-dr-adje-bienvenue.jpg",
+    alt: "Affiche officielle Dr ADJE Bienvenue (ABC Grower), partenaire d'organisation de la JEB 2027",
+  },
+  {
+    title: "Partenaire Médiatique — Club RFI D-Z / FEUNSTIM",
+    caption: "Avec la FEUNSTIM, l'histoire s'écrit au présent · 5–6 février 2027",
+    src: "/images/partenaire-club-rfi.jpg",
+    alt: "Affiche officielle Club RFI D-Z / FEUNSTIM, partenaire médiatique de la JEB 2027",
+  },
+  {
     title: "Appel aux Sponsors & Partenaires",
     caption: "Flyer officiel BSFE ENSBBA (+700 participants attendus)",
     src: "/images/flyer-sponsors-jeb.jpg",

@@ -24,7 +24,7 @@ export function generateJebIcs(siteUrl = "https://jeb2027.vercel.app"): string {
     "DTSTART:20270205T080000Z",
     "DTEND:20270205T170000Z",
     `SUMMARY:${escapeIcsText("JEB 2027 — Jour 1 : Journée scientifique")}`,
-    `DESCRIPTION:${escapeIcsText("Conférence/panel, présentations des filières, concours scientifiques, cérémonie de distinction et collation. Programme complet : " + siteUrl + "/programme")}`,
+    `DESCRIPTION:${escapeIcsText("Conférence/panel, présentations des filières, concours scientifiques, cérémonie de distinction, jeux (Jeu de Dame, jeux de cartes, Ludo, Baby-foot) et restauration. Programme complet : " + siteUrl + "/programme")}`,
     `LOCATION:${escapeIcsText("ENSBBA — Centre universitaire de Dassa-Zoumè, Bénin")}`,
     "END:VEVENT",
     "BEGIN:VEVENT",

@@ -9,9 +9,9 @@ import { buildWhatsAppUrl } from "@/lib/format/whatsapp";
 import { SITE_CONFIG } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Pré-JEB — Tournoi de football inter-promotions",
+  title: "Pré-JEB — Tournoi de football inter-filières",
   description:
-    "Compétition de football inter-promotions organisée en amont de la JEB 2027 à Dassa-Zoumè.",
+    "Compétition de football inter-filières organisée en amont de la JEB 2027 à Dassa-Zoumè.",
 };
 
 export default function PreJebFootballPage() {
@@ -26,10 +26,10 @@ export default function PreJebFootballPage() {
           className="font-extrabold tracking-tight"
           style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-3xl)" }}
         >
-          Tournoi de football inter-promotions
+          Tournoi de football inter-filières
         </h1>
         <p className="max-w-2xl text-[length:var(--text-base)] text-[var(--text-muted)]">
-          Avant les deux grands jours de la JEB, les promotions de l&apos;ENSBBA s&apos;affrontent
+          Avant les deux grands jours de la JEB, les filières de l&apos;ENSBBA s&apos;affrontent
           sur le terrain pour lancer la dynamique collective dans un esprit de fair-play.
         </p>
       </div>
@@ -57,9 +57,9 @@ export default function PreJebFootballPage() {
 
         <Card accentColor="var(--jeb-blue-700)" className="space-y-2.5">
           <Trophy className="h-5 w-5 text-[var(--primary)]" aria-hidden="true" />
-          <h2 className="text-[length:var(--text-lg)] font-bold">Inscrire une promotion</h2>
+          <h2 className="text-[length:var(--text-lg)] font-bold">Inscrire une filière</h2>
           <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-            Tu représentes une promotion et veux obtenir les modalités ? Contacte la commission
+            Tu représentes une filière et veux obtenir les modalités ? Contacte la commission
             Sport sur WhatsApp.
           </p>
           <ButtonLink

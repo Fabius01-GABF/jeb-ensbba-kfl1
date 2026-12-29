@@ -64,7 +64,7 @@ export default function InfosPratiquesPage() {
             Vendredi 5 &amp; samedi 6 février 2027, dès 09h00
           </p>
           <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-            Pré-JEB (tournoi de football inter-promotions) organisé en amont — calendrier à venir.
+            Pré-JEB (tournoi de football inter-filières) organisé en amont — calendrier à venir.
           </p>
         </Card>
 
@@ -74,7 +74,7 @@ export default function InfosPratiquesPage() {
             Restauration
           </span>
           <p className="text-[length:var(--text-sm)] text-[var(--text-muted)]">
-            <strong>Vendredi :</strong> collation offerte aux participants par le BSFE.
+            <strong>Vendredi :</strong> restauration offerte aux participants par le BSFE.
             <br />
             <strong>Samedi :</strong> pique-nique convivial par filière et promotion.
           </p>

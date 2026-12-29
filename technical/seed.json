@@ -4,7 +4,7 @@
     "event_name": "Journée des Étudiants Biotechnologues",
     "event_short": "JEB",
     "edition": "1ère édition",
-    "theme": "Sciences au service de l'Homme",
+    "theme": "Science et technologie au service de l'Homme",
     "tagline": "Ensemble pour la science et l'excellence",
     "starts_at": "2027-02-05T09:00:00+01:00",
     "ends_at": "2027-02-06T18:00:00+01:00",
@@ -44,9 +44,9 @@
   "program_items": [
     {
       "day": "pre-jeb",
-      "title": "Tournoi de football inter-promotions",
+      "title": "Tournoi de football inter-filières",
       "type": "sport",
-      "description": "Compétition entre promotions pour lancer la JEB : esprit d'équipe, fair-play, cohésion. Calendrier et règlement à venir."
+      "description": "Compétition entre filières pour lancer la JEB : esprit d'équipe, fair-play, cohésion. Calendrier et règlement à venir."
     },
     {
       "day": "vendredi",
@@ -74,9 +74,15 @@
     },
     {
       "day": "vendredi",
-      "title": "Collation offerte",
+      "title": "Jeux et détente",
+      "type": "jeux",
+      "description": "Jeu de Dame, Jeux de cartes, Ludo, Baby-foot et animations ludiques."
+    },
+    {
+      "day": "vendredi",
+      "title": "Restauration offerte",
       "type": "repas",
-      "description": "Collation offerte aux participants par le BSFE."
+      "description": "Restauration offerte aux participants par le BSFE."
     },
     {
       "day": "samedi",
@@ -88,7 +94,7 @@
       "day": "samedi",
       "title": "Jeux et activités récréatives",
       "type": "jeux",
-      "description": "Jeux collectifs animés (Club RFI, Cellule Jeux FEUA)."
+      "description": "Jeu de Dame, Jeux de cartes, Ludo, Baby-foot et jeux collectifs animés (Club RFI, Cellule Jeux FEUA)."
     },
     {
       "day": "samedi",

@@ -390,7 +390,7 @@ export async function getHomeContent(): Promise<HomeContentData> {
           })
         : fallback.days;
 
-    const programItems: ProgramItemView[] =
+    const rawProgramItems: ProgramItemView[] =
       programRes.data && programRes.data.length > 0
         ? programRes.data.map((item) => ({
             id: item.id,
@@ -403,6 +403,44 @@ export async function getHomeContent(): Promise<HomeContentData> {
             isTimeConfirmed: Boolean(item.is_time_confirmed),
           }))
         : fallback.programItems;
+
+    const programItems: ProgramItemView[] = rawProgramItems.map((item) => {
+      if (/collation/i.test(item.title) || /collation/i.test(item.description)) {
+        return {
+          ...item,
+          title: item.title.replace(/collation/gi, "Restauration"),
+          description: item.description.replace(/collation/gi, "Restauration"),
+        };
+      }
+      if (/inter-promotions/i.test(item.title) || /entre promotions/i.test(item.description)) {
+        return {
+          ...item,
+          title: item.title.replace(/inter-promotions/gi, "inter-filières"),
+          description: item.description.replace(/entre promotions/gi, "entre filières"),
+        };
+      }
+      if (item.type === "jeux" && !/Baby-foot/i.test(item.description)) {
+        return {
+          ...item,
+          description:
+            "Jeu de Dame, Jeux de cartes, Ludo, Baby-foot et jeux collectifs animés (Club RFI, Cellule Jeux FEUA).",
+        };
+      }
+      return item;
+    });
+
+    if (!programItems.some((item) => item.daySlug === "vendredi" && item.type === "jeux")) {
+      programItems.push({
+        id: "jeux-vendredi",
+        daySlug: "vendredi",
+        title: "Jeux et détente",
+        type: "jeux",
+        description: "Jeu de Dame, Jeux de cartes, Ludo, Baby-foot et animations ludiques.",
+        timeLabel: "Horaire à venir",
+        location: null,
+        isTimeConfirmed: false,
+      });
+    }
 
     const filieres: FiliereView[] =
       filieresRes.data && filieresRes.data.length > 0

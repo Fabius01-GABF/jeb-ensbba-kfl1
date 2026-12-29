@@ -84,18 +84,19 @@ const DAY_CARD_META: Record<
   "pre-jeb": {
     badge: "En amont · Dates à venir",
     summary:
-      "Les promotions s'affrontent sur le terrain avant les deux grands jours. Fair-play obligatoire.",
+      "Les filières s'affrontent sur le terrain avant les deux grands jours. Fair-play obligatoire.",
     badgeVariant: "amber",
   },
   vendredi: {
     badge: "Vendredi 5 février",
     summary:
-      "Panel, présentations des filières, concours scientifiques, distinction des meilleurs étudiants. Collation offerte.",
+      "Panel, présentations des filières, concours scientifiques, distinction des meilleurs étudiants, jeux et restauration offerte.",
     badgeVariant: "green",
   },
   samedi: {
     badge: "Samedi 6 février",
-    summary: "Pique-nique, jeux, compétitions inter-filières et prestations culturelles.",
+    summary:
+      "Pique-nique, jeux (Jeu de Dame, jeux de cartes, Ludo, Baby-foot), compétitions inter-filières et prestations culturelles.",
     badgeVariant: "neutral",
   },
 };
@@ -822,7 +823,7 @@ export default async function HomePage() {
                   {
                     icon: Utensils,
                     label: "Restauration",
-                    value: "Collation vendredi offerte ; pique-nique samedi par filière/promotion",
+                    value: "Restauration vendredi offerte ; pique-nique samedi par filière/promotion",
                   },
                   {
                     icon: ShieldCheck,

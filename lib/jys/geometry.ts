@@ -133,5 +133,5 @@ export function buildPosterFilename(firstName: string, lastName: string): string
 }
 
 export function buildShareCaption(siteUrl: string): string {
-  return `🧬 J'y serai ! Rendez-vous à la 1ʳᵉ Journée des Étudiants Biotechnologues de l'ENSBBA, les 5 et 6 février 2027 à Dassa-Zoumè. Sciences au service de l'Homme. Crée ton affiche et prends ton pass 👉 ${siteUrl} #JeSeraiALaJEB #JEB2027`;
+  return `🧬 J'y serai ! Rendez-vous à la 1ʳᵉ Journée des Étudiants Biotechnologues de l'ENSBBA, les 5 et 6 février 2027 à Dassa-Zoumè. Science et technologie au service de l'Homme. Crée ton affiche et prends ton pass 👉 ${siteUrl} #JeSeraiALaJEB #JEB2027`;
 }

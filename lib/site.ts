@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   name: "JEB 2027",
   fullName: "Journée des Étudiants Biotechnologues",
   edition: "1ʳᵉ édition",
-  theme: "Sciences au service de l'Homme",
+  theme: "Science et technologie au service de l'Homme",
   tagline: "Ensemble pour la science et l'excellence",
   datesLabel: "5 & 6 février 2027",
   startsAtIso: "2027-02-05T09:00:00+01:00",

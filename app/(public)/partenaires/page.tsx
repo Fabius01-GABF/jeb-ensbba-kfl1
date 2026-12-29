@@ -148,6 +148,52 @@ export default async function PartenairesPage() {
           </Card>
         </div>
       </div>
+
+      <div className="space-y-4">
+        <h2 className="text-[length:var(--text-2xl)] font-extrabold">Affiches des partenaires</h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              src: "/images/partenaire-oeil-unstim.jpg",
+              alt: "Affiche officielle L'Œil de l'UNSTIM — Partenaire médiatique",
+              title: "L'Œil de l'UNSTIM",
+              role: "Partenaire médiatique",
+            },
+            {
+              src: "/images/partenaire-dr-adje-bienvenue.jpg",
+              alt: "Affiche officielle Dr ADJE Bienvenue (ABC Grower) — Partenaire d'organisation",
+              title: "Dr ADJE Bienvenue · ABC Grower",
+              role: "Partenaire d'organisation",
+            },
+            {
+              src: "/images/partenaire-club-rfi.jpg",
+              alt: "Affiche officielle Club RFI D-Z / FEUNSTIM — Partenaire médiatique",
+              title: "Club RFI D-Z / FEUNSTIM",
+              role: "Partenaire médiatique",
+            },
+          ].map((poster) => (
+            <Card key={poster.src} interactive className="flex flex-col gap-3 p-3.5">
+              <div className="relative aspect-square w-full overflow-hidden rounded-[var(--radius-md)] bg-[#FFFFFF]">
+                <Image
+                  src={poster.src}
+                  alt={poster.alt}
+                  fill
+                  sizes="(max-width: 768px) 92vw, 380px"
+                  className="object-contain p-1 transition-transform duration-500 ease-[var(--ease-out)] hover:scale-[1.03]"
+                />
+              </div>
+              <div className="space-y-0.5 px-1">
+                <h3 className="text-[length:var(--text-base)] font-bold text-[var(--text)]">
+                  {poster.title}
+                </h3>
+                <p className="text-[length:var(--text-xs)] text-[var(--text-muted)]">
+                  {poster.role}
+                </p>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

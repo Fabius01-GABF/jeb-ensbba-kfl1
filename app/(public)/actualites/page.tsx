@@ -41,7 +41,7 @@ export default function ActualitesPage() {
     },
     {
       badge: "En amont · Dates à venir",
-      title: "Tournoi Pré-JEB inter-promotions",
+      title: "Tournoi Pré-JEB inter-filières",
       desc: "Le calendrier détaillé des rencontres sportives de préparation sera communiqué ici dès validation par la commission Sport.",
       href: "/pre-jeb-football",
       cta: "Voir le tournoi Pré-JEB",
