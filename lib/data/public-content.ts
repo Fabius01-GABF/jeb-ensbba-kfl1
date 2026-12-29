@@ -415,8 +415,10 @@ export async function getHomeContent(): Promise<HomeContentData> {
       if (/inter-promotions/i.test(item.title) || /entre promotions/i.test(item.description)) {
         return {
           ...item,
-          title: item.title.replace(/inter-promotions/gi, "inter-filières"),
-          description: item.description.replace(/entre promotions/gi, "entre filières"),
+          title: "Grand Championnat Inter-Filières de Football",
+          description:
+            "5 filières, 1 trophée sur la pelouse de Vèdji, juste à la reprise (janvier). Que la meilleure filière gagne !",
+          location: "Pelouse de Vèdji",
         };
       }
       if (item.type === "jeux" && !/Baby-foot/i.test(item.description)) {

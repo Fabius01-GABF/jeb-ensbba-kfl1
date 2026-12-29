@@ -46,6 +46,12 @@ const AVAILABLE_POSTERS = [
     alt: "Affiche officielle Club RFI D-Z / FEUNSTIM, partenaire médiatique de la JEB 2027",
   },
   {
+    title: "Grand Championnat Inter-Filières de Football",
+    caption: "Pelouse de Vèdji · Juste à la reprise (janvier) · 5 Filières - 1 Trophée",
+    src: "/images/affiche-championnat-football-jeb.jpg",
+    alt: "Affiche officielle du Grand Championnat Inter-Filières de Football — JEB 2027",
+  },
+  {
     title: "Appel aux Sponsors & Partenaires",
     caption: "Flyer officiel BSFE ENSBBA (+700 participants attendus)",
     src: "/images/flyer-sponsors-jeb.jpg",
