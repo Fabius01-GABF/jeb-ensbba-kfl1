@@ -1,68 +1,80 @@
 import type { Metadata } from "next";
 import React from "react";
-import { createClient } from "@supabase/supabase-js";
-import { JySeraiGenerator } from "@/components/jys/JySeraiGenerator";
+import { ArrowRight, Clock, Ticket } from "lucide-react";
+import { Breadcrumb } from "@/components/sections/Breadcrumb";
 import { Badge } from "@/components/ui/Badge";
+import { ButtonLink } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Crée ton affiche J'y serai",
+  title: "J'y serai — Prochainement | JEB 2027",
   description:
-    "Importe ta photo, choisis ton style et télécharge ton affiche personnalisée JEB 2027 en moins d'une minute.",
+    "Le générateur d'affiches personnalisées « J'y serai » de la JEB 2027 sera disponible très prochainement dès publication de l'affiche officielle de référence.",
   openGraph: {
-    title: "Crée ton affiche J'y serai — JEB 2027",
-    description: "5 & 6 février 2027 · ENSBBA Dassa-Zoumè. Montre que tu y seras !",
+    title: "J'y serai — Prochainement | JEB 2027",
+    description: "5 & 6 février 2027 · ENSBBA Dassa-Zoumè. Affiche personnalisée à venir !",
     images: [
       {
-        url: "/og?title=Montre+que+tu+y+seras+!&subtitle=Cr%C3%A9e+ton+affiche+JEB+2027+en+moins+d'une+minute",
+        url: "/og?title=J'y+serai+—+Prochainement&subtitle=L'affiche+officielle+de+r%C3%A9f%C3%A9rence+arrive+tr%C3%A8s+bient%C3%B4t+%C2%B7+JEB+2027",
         width: 1200,
         height: 630,
-        alt: "Générateur d'affiches J'y serai — JEB 2027",
+        alt: "J'y serai — JEB 2027 (à venir)",
       },
     ],
   },
 };
 
-async function getInitialPosterCount(): Promise<number> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) return 0;
-
-  try {
-    const supabase = createClient(url, serviceKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-    const { count } = await supabase
-      .from("jys_events")
-      .select("id", { count: "exact", head: true });
-    return count ?? 0;
-  } catch {
-    return 0;
-  }
-}
-
-export default async function JySeraiPage() {
-  const initialCount = await getInitialPosterCount();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://jeb2027.vercel.app";
-
+export default function JySeraiPage() {
   return (
-    <section className="container-jeb space-y-8 py-8 sm:py-12">
-      <div className="max-w-2xl space-y-3">
-        <Badge variant="red">#JeSeraiALaJEB · 5 &amp; 6 février 2027</Badge>
+    <section className="container-jeb max-w-3xl space-y-8 py-10 sm:py-16">
+      <div className="space-y-3">
+        <Breadcrumb items={[{ label: "J'y serai" }]} />
+        <Badge variant="amber">À venir · Prochainement</Badge>
         <h1
           className="font-extrabold tracking-tight"
           style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-3xl)" }}
         >
-          Montre que tu y seras
+          J&apos;y serai — Prochainement
         </h1>
         <p className="text-[length:var(--text-base)] text-[var(--text-muted)]">
-          Ajoute ta photo, ton nom, ta filière : ton affiche personnalisée est prête en moins
-          d&apos;une minute. Ta photo reste sur ton téléphone — elle n&apos;est jamais envoyée.
+          Le studio de génération d&apos;affiches personnalisées est actuellement en attente de
+          l&apos;affiche officielle de référence.
         </p>
       </div>
 
-      <JySeraiGenerator initialCount={initialCount} siteUrl={siteUrl} />
+      <Card className="space-y-5 border-dashed p-6 sm:p-8">
+        <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--jeb-amber-100,rgba(245,184,61,0.18))] text-[var(--jeb-amber-700,#9A6700)]">
+          <Clock className="h-6 w-6" aria-hidden="true" />
+        </div>
+        <div className="space-y-2">
+          <h2
+            className="text-[length:var(--text-2xl)] font-extrabold tracking-tight"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Ouverture prévue très bientôt
+          </h2>
+          <p className="text-[length:var(--text-sm)] leading-relaxed text-[var(--text-muted)]">
+            Dès que le visuel officiel de référence sera validé par le comité d&apos;organisation, tu
+            pourras importer ta photo et télécharger ton affiche « J&apos;y serai » directement
+            ici, sans envoi de photo sur serveur.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3 pt-1">
+          <ButtonLink href="/billetterie" variant="primary" size="md">
+            <Ticket className="h-4 w-4" aria-hidden="true" />
+            Prendre mon pass (2 500 F)
+          </ButtonLink>
+          <ButtonLink href="/programme" variant="secondary" size="md">
+            Voir le programme
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </ButtonLink>
+          <ButtonLink href="/galerie" variant="secondary" size="md">
+            Voir les affiches officielles
+          </ButtonLink>
+        </div>
+      </Card>
     </section>
   );
 }
