@@ -11,16 +11,16 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "J'y serai — Prochainement | JEB 2027",
   description:
-    "Le générateur d'affiches personnalisées « J'y serai » de la JEB 2027 sera disponible très prochainement dès publication de l'affiche officielle de référence.",
+    "La section « J'y serai » de la JEB 2027 sera disponible très prochainement.",
   openGraph: {
     title: "J'y serai — Prochainement | JEB 2027",
-    description: "5 & 6 février 2027 · ENSBBA Dassa-Zoumè. Affiche personnalisée à venir !",
+    description: "5 & 6 février 2027 · ENSBBA Dassa-Zoumè. Disponible très prochainement !",
     images: [
       {
-        url: "/og?title=J'y+serai+—+Prochainement&subtitle=L'affiche+officielle+de+r%C3%A9f%C3%A9rence+arrive+tr%C3%A8s+bient%C3%B4t+%C2%B7+JEB+2027",
+        url: "/og?title=J'y+serai+—+Prochainement&subtitle=Disponible+tr%C3%A8s+bient%C3%B4t+%C2%B7+JEB+2027",
         width: 1200,
         height: 630,
-        alt: "J'y serai — JEB 2027 (à venir)",
+        alt: "J'y serai — JEB 2027 (prochainement)",
       },
     ],
   },
@@ -39,8 +39,7 @@ export default function JySeraiPage() {
           J&apos;y serai — Prochainement
         </h1>
         <p className="text-[length:var(--text-base)] text-[var(--text-muted)]">
-          Le studio de génération d&apos;affiches personnalisées est actuellement en attente de
-          l&apos;affiche officielle de référence.
+          Cette section arrive très bientôt.
         </p>
       </div>
 
@@ -53,12 +52,10 @@ export default function JySeraiPage() {
             className="text-[length:var(--text-2xl)] font-extrabold tracking-tight"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Ouverture prévue très bientôt
+            Bientôt disponible
           </h2>
           <p className="text-[length:var(--text-sm)] leading-relaxed text-[var(--text-muted)]">
-            Dès que le visuel officiel de référence sera validé par le comité d&apos;organisation, tu
-            pourras importer ta photo et télécharger ton affiche « J&apos;y serai » directement
-            ici, sans envoi de photo sur serveur.
+            La section « J&apos;y serai » sera accessible très prochainement. Reste connecté !
           </p>
         </div>
         <div className="flex flex-wrap gap-3 pt-1">
