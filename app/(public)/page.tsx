@@ -49,11 +49,11 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "JEB 2027 — Journée des Étudiants Biotechnologues | ENSBBA Dassa-Zoumè",
   description:
-    "1ʳᵉ édition les 5 & 6 février 2027. Pass, tee-shirt officiel, programme, filières. Crée ton affiche J'y serai.",
+    "1ʳᵉ édition les 5 & 6 février 2027. Pass (2 500 F CFA), tee-shirt officiel, programme, championnat inter-filières, partenaires et filières ENSBBA.",
   openGraph: {
     title: "JEB 2027 — Journée des Étudiants Biotechnologues",
     description:
-      "5 & 6 février 2027 · ENSBBA Dassa-Zoumè. Crée ton affiche J'y serai et réserve ton pass.",
+      "5 & 6 février 2027 · ENSBBA Dassa-Zoumè. Programme, championnat inter-filières, partenaires et billetterie.",
     type: "website",
     locale: "fr_BJ",
     images: [
@@ -273,7 +273,7 @@ export default async function HomePage() {
               </ButtonLink>
               <ButtonLink href="/j-y-serai" variant="secondary" size="lg">
                 <Camera className="h-4 w-4" aria-hidden="true" />
-                Créer mon affiche
+                J&apos;y serai · Bientôt
               </ButtonLink>
             </div>
           </div>
@@ -343,7 +343,7 @@ export default async function HomePage() {
                   {
                     icon: Trophy,
                     title: "Faire corps",
-                    desc: "Tournoi pré-JEB, pique-nique convivial, jeux collectifs et prestations culturelles.",
+                    desc: "Grand Championnat Inter-Filières de Football (Pelouse de Vèdji), pique-nique, jeux (Dame, cartes, Ludo, Baby-foot) et prestations culturelles.",
                   },
                 ].map((goal) => {
                   const Icon = goal.icon;
@@ -469,7 +469,7 @@ export default async function HomePage() {
                 number={secJys}
                 eyebrow="Notre parcours"
                 title="Montre que tu y seras"
-                subtitle="Trois étapes simples : crée ton affiche personnalisée, commande ton pass sur WhatsApp et retire ton tee-shirt au campus."
+                subtitle="Trois étapes simples : découvre l'espace J'y serai (bientôt disponible), commande ton pass sur WhatsApp et retire ton tee-shirt au campus."
               />
 
               <JySeraiModelAccordion />
@@ -759,31 +759,62 @@ export default async function HomePage() {
                   Dossier sponsoring PDF via nos numéros WhatsApp
                 </span>
               </div>
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
-                <div className="flex min-h-[72px] items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[#FFFFFF] px-3.5 py-2.5">
-                  <Image
-                    src="/brand/oeil-unstim.jpg"
-                    alt="Logo L'Œil de l'UNSTIM"
-                    width={42}
-                    height={42}
-                    className="h-10 w-10 shrink-0 rounded object-contain"
-                  />
-                  <span className="text-sm font-bold text-[#121512]">
-                    L&apos;Œil de l&apos;UNSTIM
-                  </span>
-                </div>
-                <div className="flex min-h-[72px] items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[#FFFFFF] px-3.5 py-2.5">
-                  <Image
-                    src="/brand/club-rfi.jpg"
-                    alt="Logo Club RFI Dassa-Zoumè / FEUNSTIM"
-                    width={42}
-                    height={42}
-                    className="h-10 w-10 shrink-0 rounded object-contain"
-                  />
-                  <span className="text-sm font-bold text-[#121512]">
-                    Club RFI Dassa-Zoumè / FEUNSTIM
-                  </span>
-                </div>
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+                {[
+                  {
+                    src: "/brand/oeil-unstim.jpg",
+                    alt: "Logo L'Œil de l'UNSTIM",
+                    name: "L'Œil de l'UNSTIM",
+                    role: "Partenaire médiatique",
+                  },
+                  {
+                    src: "/brand/club-rfi.jpg",
+                    alt: "Logo Club RFI Dassa-Zoumè / FEUNSTIM",
+                    name: "Club RFI D-Z / FEUNSTIM",
+                    role: "Partenaire médiatique",
+                  },
+                  {
+                    src: "/images/partenaire-dr-adje-bienvenue.jpg",
+                    alt: "Affiche Dr ADJE Bienvenue · ABC Grower",
+                    name: "Dr ADJE Bienvenue · ABC Grower",
+                    role: "Partenaire d'organisation",
+                  },
+                  {
+                    src: "/images/partenaire-eternel-encre.jpg",
+                    alt: "Affiche Éternel Encre",
+                    name: "Éternel Encre",
+                    role: "Partenaire de prestation · Slam",
+                  },
+                  {
+                    src: "/images/partenaire-shakespeares-corner.jpg",
+                    alt: "Affiche Shakespeare's Corner",
+                    name: "Shakespeare's Corner",
+                    role: "Partenaire · Talk Your Style",
+                  },
+                  {
+                    src: "/images/partenaire-rotaract-hills.jpg",
+                    alt: "Affiche Club Rotaract Hills fraternity",
+                    name: "Club Rotaract Hills fraternity",
+                    role: "Partenaire",
+                  },
+                ].map((partner) => (
+                  <div
+                    key={partner.name}
+                    className="flex min-h-[72px] items-center gap-3 rounded-[var(--radius-md)] border border-[var(--border)] bg-[#FFFFFF] px-3.5 py-2.5"
+                  >
+                    <Image
+                      src={partner.src}
+                      alt={partner.alt}
+                      width={44}
+                      height={44}
+                      className="h-11 w-11 shrink-0 rounded object-contain"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-[#121512]">{partner.name}</p>
+                      <p className="text-[11px] font-medium text-[#526056]">{partner.role}</p>
+                    </div>
+                  </div>
+                ))}
                 {data.partners.map((partner) => (
                   <div
                     key={partner.id}
@@ -946,7 +977,7 @@ export default async function HomePage() {
                   Prendre mon pass
                 </ButtonLink>
                 <ButtonLink href="/j-y-serai" variant="secondary" size="lg">
-                  Créer mon affiche
+                  J&apos;y serai · Bientôt
                 </ButtonLink>
               </div>
             </div>

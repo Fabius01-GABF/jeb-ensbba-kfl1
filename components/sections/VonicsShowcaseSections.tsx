@@ -335,11 +335,11 @@ export function JySeraiModelAccordion() {
   const steps = [
     {
       num: "01",
-      title: "Crée ton affiche « J'y serai »",
-      tag: "100 % privé sur ton téléphone",
-      desc: "Importe ta photo ou prends un selfie, ajuste le cadrage, ajoute ton nom et ta filière. Tout se calcule dans ton navigateur sans jamais envoyer ta photo sur un serveur.",
+      title: "Espace « J'y serai » — Prochainement",
+      tag: "À venir · Bientôt disponible",
+      desc: "La section « J'y serai » sera disponible très prochainement. En attendant, découvre les affiches officielles dans la galerie ou réserve ton pass sur la billetterie.",
       ctaHref: "/j-y-serai",
-      ctaLabel: "Ouvrir le studio d'affiche",
+      ctaLabel: "Voir l'espace J'y serai",
       showDNAVisual: true,
     },
     {
