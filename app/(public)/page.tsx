@@ -9,6 +9,7 @@ import {
   Calendar,
   Camera,
   CheckCircle2,
+  Clock,
   FlaskConical,
   HeartHandshake,
   HelpCircle,
@@ -24,7 +25,6 @@ import { InstitutionalLogoPlaceholder } from "@/components/brand/Logos";
 import { AnnouncementBar } from "@/components/sections/AnnouncementBar";
 import { Countdown } from "@/components/sections/Countdown";
 import { EventLiveBanner } from "@/components/sections/EventLiveBanner";
-import { JysPreviewTeaser } from "@/components/sections/JysPreviewTeaser";
 import {
   FiliereImpactBars,
   HeroBiotechStage,
@@ -82,9 +82,9 @@ const DAY_CARD_META: Record<
   { badge: string; summary: string; badgeVariant: "neutral" | "amber" | "green" }
 > = {
   "pre-jeb": {
-    badge: "En amont · Dates à venir",
+    badge: "En amont · Janvier (reprise)",
     summary:
-      "Les filières s'affrontent sur le terrain avant les deux grands jours. Fair-play obligatoire.",
+      "Grand Championnat Inter-Filières de Football sur la pelouse de Vèdji (5 filières, 1 trophée). Que la meilleure filière gagne !",
     badgeVariant: "amber",
   },
   vendredi: {
@@ -443,7 +443,11 @@ export default async function HomePage() {
                           <li key={item.id} className="flex items-start justify-between gap-2">
                             <span>• {item.title}</span>
                             <span className="shrink-0 rounded-[var(--radius-pill)] bg-[rgba(255,255,255,0.8)] px-2 py-0.5 text-[11px] font-bold text-[var(--text-muted)]">
-                              {item.isTimeConfirmed ? item.timeLabel : "À confirmer"}
+                              {item.isTimeConfirmed
+                                ? item.timeLabel
+                                : day.slug === "pre-jeb"
+                                  ? "Janvier · Vèdji"
+                                  : "À venir"}
                             </span>
                           </li>
                         ))}
@@ -476,7 +480,27 @@ export default async function HomePage() {
             </Reveal>
 
             <Reveal variant="right" delayMs={110} className="min-w-0 lg:col-span-5">
-              <JysPreviewTeaser />
+              <Card className="space-y-4 border-dashed p-6 sm:p-8">
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--jeb-amber-100,rgba(245,184,61,0.18))] text-[var(--jeb-amber-700,#9A6700)]">
+                  <Clock className="h-6 w-6" aria-hidden="true" />
+                </div>
+                <Badge variant="amber">À venir · Prochainement</Badge>
+                <h3
+                  className="text-[length:var(--text-2xl)] font-extrabold tracking-tight"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  J&apos;y serai — Bientôt disponible
+                </h3>
+                <p className="text-[length:var(--text-sm)] leading-relaxed text-[var(--text-muted)]">
+                  Cette section arrive très bientôt. Reste connecté !
+                </p>
+                <div className="pt-1">
+                  <ButtonLink href="/billetterie" variant="primary" size="md">
+                    <Ticket className="h-4 w-4" aria-hidden="true" />
+                    Prendre mon pass (2 500 F)
+                  </ButtonLink>
+                </div>
+              </Card>
             </Reveal>
           </div>
         </div>
