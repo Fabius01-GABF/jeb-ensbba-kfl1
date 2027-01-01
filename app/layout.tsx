@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Bricolage_Grotesque, Caveat, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { SITE_CONFIG } from "@/lib/site";
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "1ʳᵉ édition les 5 & 6 février 2027 à l'ENSBBA Dassa-Zoumè. Pass, tee-shirt officiel, programme, filières. Crée ton affiche J'y serai.",
+    "1ʳᵉ édition les 5 & 6 février 2027 à l'ENSBBA Dassa-Zoumè. Pass (2 500 F CFA), tee-shirt officiel, programme, championnat inter-filières et partenaires.",
   openGraph: {
     type: "website",
     locale: "fr_BJ",
@@ -56,6 +57,7 @@ export default function RootLayout({
     <html lang="fr" className={`${bricolage.variable} ${plusJakarta.variable} ${caveat.variable}`}>
       <body>
         {children}
+        <Analytics />
         {umamiId && (
           <Script
             src="https://cloud.umami.is/script.js"
